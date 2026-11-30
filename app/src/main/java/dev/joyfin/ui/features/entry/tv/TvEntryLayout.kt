@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -16,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import dev.joyfin.ui.features.entry.components.*
+import dev.joyfin.ui.components.PageTitle
 import dev.joyfin.ui.theme.Palette
 
 @Composable
@@ -23,6 +23,7 @@ internal fun TvEntryLayout(
     step: String,
     title: String?,
     subtitle: String?,
+    showFooter: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(
@@ -118,13 +119,7 @@ internal fun TvEntryLayout(
                     .padding(horizontal = 32.dp, vertical = if (compact) 16.dp else 20.dp),
             ) {
                 if (title != null) {
-                    Text(
-                        title,
-                        color = Palette.Text,
-                        fontSize = 26.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = (-0.5).sp,
-                    )
+                    PageTitle(title)
                     if (subtitle != null && !compact) {
                         Spacer(Modifier.height(6.dp))
                         Text(
@@ -144,7 +139,7 @@ internal fun TvEntryLayout(
                     arrangement = Arrangement.Top,
                     content = content,
                 )
-                if (!imeVisible) {
+                if (showFooter && !imeVisible) {
                     EntryFooter(step, bottomPadding = 4.dp)
                 }
             }

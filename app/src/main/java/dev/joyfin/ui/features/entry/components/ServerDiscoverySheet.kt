@@ -74,7 +74,7 @@ internal fun ServerDiscoverySheet(
                         { onSelect(server) }, Modifier.fillMaxWidth().heightIn(min = 72.dp)
                             .focusTarget("discovery:server:${server.id}"),
                         selected = server.address == selectedAddress,
-                        focusedScale = dev.joyfin.ui.theme.MotionTokens.FixedScale,
+                        transparent = true,
                     ) {
                         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -84,7 +84,6 @@ internal fun ServerDiscoverySheet(
                                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Caption(server.address, maxLines = 2)
                             }
-                            if (server.address == selectedAddress) AppIcon(Glyph.CheckCircle, Modifier.size(20.dp))
                         }
                     }
                 } }

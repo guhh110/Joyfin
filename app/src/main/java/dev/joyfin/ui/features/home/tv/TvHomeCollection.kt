@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import dev.joyfin.browse.HomeRegion
@@ -179,9 +180,7 @@ private fun TvHomeFocusCard(item: Media, images: ArtworkSource, unit: Dp, expand
         .semantics { selected = expanded }
         .stableAction(true, onLongClick = onLongClick, onClick = onClick).alpha(opacity)) {
         Box(Modifier.fillMaxWidth().height(imageHeight)
-            .actionVisualFeedback(focused = focused, borderOnly = true, shape = shape,
-                overrideBorderColor = if (focused) Palette.BorderFocus.copy(alpha = .8f)
-                    else Color.Transparent)) {
+            .actionVisualFeedback(focused = focused, borderOnly = true, shape = shape)) {
             if (item.type == "Episode") TvHomeEpisodeArtwork(item, images, unit, Modifier.fillMaxSize())
             else {
                 Artwork(images.poster(item), images, Modifier.fillMaxSize(), item.name)
@@ -233,7 +232,7 @@ private fun TvHomeCollectionAction(text: String, glyph: Glyph, unit: Dp, modifie
             progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
         }
     }.actionVisualFeedback(focused = focused, enabled = !loading, transparent = true,
-        focusedBackground = false, shape = RoundedCornerShape(unit * 12), interactionSource = interactionSource)
+        shape = RoundedCornerShape(unit * 12), interactionSource = interactionSource)
         .stableAction(!loading, interactionSource, onClick = onClick), contentAlignment = Alignment.Center) {
         Row(Modifier.fillMaxWidth().padding(horizontal = unit * 28),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {

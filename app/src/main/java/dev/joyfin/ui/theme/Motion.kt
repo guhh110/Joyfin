@@ -25,10 +25,6 @@ object MotionTokens {
     const val ControlEnterDurationMs: Int = 180
     const val ControlExitDurationMs: Int = 140
 
-    const val ButtonFocusedScale: Float = 1.02f
-    const val CardFocusedScale: Float = 1.03f
-    const val FixedScale: Float = 1.00f
-
     val MediaCardVerticalReserve: Dp = 6.dp
     val PeopleCardVerticalReserve: Dp = 3.dp
     val TvSheetSlideDistance: Dp = 12.dp

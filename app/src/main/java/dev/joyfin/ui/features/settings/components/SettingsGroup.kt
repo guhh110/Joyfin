@@ -16,7 +16,7 @@ internal fun SettingsGroup(title: String, icon: Glyph, content: @Composable Colu
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppIcon(icon, Modifier.size(17.dp), color = Palette.Muted)
-            Caption(title, color = Palette.Text)
+            SectionTitle(title)
         }
         Column(
             Modifier.fillMaxWidth()
@@ -33,12 +33,12 @@ internal fun SettingsGroup(title: String, icon: Glyph, content: @Composable Colu
 internal fun SettingsSwitch(checked: Boolean) {
     Box(
         Modifier.size(38.dp, 22.dp)
-            .background(if (checked) Palette.Accent else Palette.Elevated, RoundedCornerShape(11.dp))
+            .background(Palette.Elevated, RoundedCornerShape(11.dp))
             .padding(3.dp),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         Box(Modifier.size(16.dp).background(
-            if (checked) Palette.Background else Palette.Muted, RoundedCornerShape(8.dp),
+            if (checked) Palette.Text else Palette.Muted, RoundedCornerShape(8.dp),
         ))
     }
 }

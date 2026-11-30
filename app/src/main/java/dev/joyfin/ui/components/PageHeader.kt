@@ -38,15 +38,9 @@ fun PageHeader(
         ) {
             if (onBack != null) IconButton("返回", Glyph.Back, onBack, Modifier.focusTarget(backFocusKey))
             leading()
-            Text(
+            PageTitle(
                 title,
-                Modifier.weight(1f).semantics { heading() },
-                color = Palette.Text,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-.3).sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                Modifier.weight(1f),
             )
             Row(
                 Modifier.widthIn(max = toolsWidth)

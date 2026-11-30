@@ -138,7 +138,7 @@ internal fun ColumnScope.SettingsContent(
                     toggleableState = ToggleableState(autoNext)
                     stateDescription = if (autoNext) "已开启" else "已关闭"
                 }, transparent = true,
-                focusedScale = dev.joyfin.ui.theme.MotionTokens.FixedScale) {
+                ) {
                 Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

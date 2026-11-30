@@ -27,7 +27,6 @@ import kotlinx.coroutines.delay
 fun PlayerHeader(
     ui: PlayerUiState,
     actions: PlayerActions,
-    onPanel: (PlayerPanel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -45,15 +44,8 @@ fun PlayerHeader(
         if (!LocalDeviceLayout.current.television) {
             PlayerBattery()
         }
-        PlayerChromeButton(
-            "播放设置",
-            Glyph.Settings,
-            { onPanel(PlayerPanel.Settings) },
-            Modifier.focusTarget("player:settings"),
-        )
     }
 }
-
 @Composable
 fun PlayerClock(modifier: Modifier = Modifier) {
     var timeText by remember { mutableStateOf(currentClockText()) }
@@ -90,21 +82,6 @@ fun PlayerBottomBar(
     onInteraction: () -> Unit = {},
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        ui.playbackNotice?.let { Caption(it, maxLines = 2) }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val method = playerMethodLabel(ui.method)
-            if (method.isNotBlank()) {
-                Caption(method, color = Palette.Text.copy(alpha = .75f))
-                Caption("·", color = Palette.Text.copy(alpha = .4f))
-            }
-            Caption(if (ui.bitrate == dev.joyfin.data.PlaybackQuality.ORIGINAL) "原画" else "${ui.bitrate / 1_000_000f} Mbps",
-                color = Palette.Text.copy(alpha = .75f))
-            Spacer(Modifier.weight(1f))
-            if (ui.durationMs > 0) {
-                Caption("剩余 ${timeLabel((ui.durationMs - ui.positionMs).coerceAtLeast(0))}", maxLines = 1)
-            }
-        }
         SeekBar(
             ui.positionMs,
             ui.durationMs,
@@ -129,18 +106,11 @@ fun PlayerBottomBar(
                     }
                 }
             }
-            PlayerChromeButton("更多", Glyph.List, {
+            PlayerChromeButton("更多", Glyph.More, {
                 onInteraction()
                 onPanel(PlayerPanel.More)
             },
-                Modifier.focusTarget("player:more"), text = "更多")
+                Modifier.focusTarget("player:more"), toolbar = true, expandToStart = true)
         }
     }
-}
-
-internal fun playerMethodLabel(method: String): String = when (method) {
-    "DirectPlay" -> "直接播放"
-    "DirectStream" -> "直接串流"
-    "Transcode" -> "转码播放"
-    else -> ""
 }

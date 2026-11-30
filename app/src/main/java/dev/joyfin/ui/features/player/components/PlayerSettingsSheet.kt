@@ -31,10 +31,9 @@ import dev.joyfin.ui.theme.Palette
 import kotlinx.coroutines.flow.first
 
 enum class PlayerPanel(val title: String) {
-    More("更多操作"),
+    More("播放设置"),
     Toolbar("自定义控制栏"),
     Settings("播放设置"),
-    Advanced("高级设置"),
     Skip("片头与片尾"),
     PlaybackMode("播放方式"),
     Quality("画质"),
@@ -64,7 +63,7 @@ fun PlayerSettingsSheet(
     imageCacheNamespace: String = "",
 ) {
     if (panel == PlayerPanel.Diagnostics) {
-        PlaybackDiagnosticsSheet(onDismiss)
+        PlaybackDiagnosticsSheet(ui.playbackNotice, onDismiss)
         return
     }
     if (panel == PlayerPanel.Episodes || panel == PlayerPanel.Seasons) {
@@ -88,8 +87,7 @@ fun PlayerSettingsSheet(
                 when (panel) {
                     PlayerPanel.More -> PlayerMoreContent(ui, actions, onPanel, onDismiss)
                     PlayerPanel.Toolbar -> PlayerToolbarSettings(ui, actions)
-                    PlayerPanel.Settings -> PlayerSettingsContent(ui, onPanel)
-                    PlayerPanel.Advanced -> PlayerAdvancedSettings(ui, onPanel)
+                    PlayerPanel.Settings -> PlayerSettingsContent(ui, actions, onPanel, onDismiss)
                     PlayerPanel.Skip -> PlaybackSkipSettings(ui, actions)
                     PlayerPanel.PlaybackMode -> listOf(false to "自动", true to "兼容转码").forEach { (compatible, label) ->
                         ChoiceRow(label, Modifier.focusTarget(panel.choiceKey(compatible)), selected = ui.compatible == compatible) {
@@ -130,7 +128,7 @@ fun PlayerSettingsSheet(
                     PlayerPanel.VideoScale -> {
                         VideoScaleMode.entries.forEach { mode ->
                             ChoiceRow(mode.label, Modifier.focusTarget(panel.choiceKey(mode.name)),
-                                subtitle = mode.description, selected = mode == ui.videoScaleMode) {
+                                selected = mode == ui.videoScaleMode) {
                                 actions.setVideoScaleMode(mode)
                                 onDismiss()
                             }
@@ -138,9 +136,6 @@ fun PlayerSettingsSheet(
                     }
                     PlayerPanel.AudioOutput -> dev.joyfin.data.AudioOutputMode.entries.forEach { mode ->
                         ChoiceRow(mode.label, Modifier.focusTarget(panel.choiceKey(mode.name)),
-                            subtitle = if (mode == dev.joyfin.data.AudioOutputMode.AUTO)
-                                "优先编码输出，不可用时自动解码或转换"
-                                else "关闭编码直通，使用本机解码或服务器转换",
                             selected = mode == ui.audioOutputMode) {
                             onDismiss()
                             actions.setAudioOutputMode(mode)

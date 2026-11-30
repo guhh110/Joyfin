@@ -19,8 +19,8 @@ import dev.joyfin.ui.components.LoadingSpinner
 import dev.joyfin.ui.components.stableAction
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.actionVisualFeedback
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
+import dev.joyfin.ui.theme.primaryActionContentColor
 
 @Composable
 internal fun EntryButton(
@@ -33,24 +33,11 @@ internal fun EntryButton(
     enabledWhileBusy: Boolean = false,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    val canvasBackground = Palette.Background
     val tv = LocalDeviceLayout.current.television
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(8.dp)
     val actionEnabled = enabled && (!busy || enabledWhileBusy)
-    val focusedScale = if (tv && !quiet) MotionTokens.ButtonFocusedScale else MotionTokens.FixedScale
-    val borderCol =
-        if (focused) Palette.Text
-        else if (!quiet) Palette.BorderSubtle
-        else androidx.compose.ui.graphics.Color.Transparent
-    val bgCol =
-        if (quiet) {
-            if (focused) Palette.Surface else androidx.compose.ui.graphics.Color.Transparent
-        } else if (busy && !enabledWhileBusy) {
-            Palette.Text.copy(alpha = .6f)
-        } else {
-            Palette.Text
-        }
+    val primaryContent = primaryActionContentColor(actionEnabled)
 
     Box(
         modifier
@@ -65,11 +52,8 @@ internal fun EntryButton(
                 enabled = actionEnabled,
                 primary = !quiet,
                 transparent = quiet,
-                focusedScale = focusedScale,
                 shape = shape,
                 interactionSource = interactionSource,
-                overrideBorderColor = borderCol,
-                overrideBackgroundColor = bgCol,
             )
             .semantics {
                 if (busy) {
@@ -78,7 +62,10 @@ internal fun EntryButton(
                     progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
                 }
             }
-            .stableAction(actionEnabled, interactionSource, onClick)
+            .let { visual ->
+                if (!quiet) visual.then(Modifier.stableAction(actionEnabled, interactionSource, onClick))
+                else visual.stableAction(actionEnabled, interactionSource, onClick)
+            }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -101,14 +88,14 @@ internal fun EntryButton(
                             }
                         drawPath(
                             path,
-                            canvasBackground,
+                            primaryContent,
                             style = androidx.compose.ui.graphics.drawscope.Stroke(1.3.dp.toPx()),
                         )
                     }
                 }
             Text(
                 label,
-                color = if (quiet) Palette.Muted else canvasBackground,
+                color = if (quiet) Palette.Muted else primaryContent,
                 fontSize = if (LocalDeviceLayout.current.television) 15.sp else 13.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -117,6 +104,6 @@ internal fun EntryButton(
             )
         }
         if (busy)
-            LoadingSpinner(diameter = 20.dp, tint = if (quiet) Palette.Text else canvasBackground)
+            LoadingSpinner(diameter = 20.dp, tint = if (quiet) Palette.Text else primaryContent)
     }
 }

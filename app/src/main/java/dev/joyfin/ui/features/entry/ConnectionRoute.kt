@@ -95,7 +95,8 @@ fun ConnectionRoute(ui: EntryState, actions: EntryActions, login: Boolean = fals
         login,
         title = if (login && ui.quickConnect) "快速登录" else if (login) "账号登录" else "连接媒体库",
         subtitle = if (login) "登录你的 Jellyfin 账号，同步媒体收藏与观影记录。"
-        else "输入 Jellyfin 服务器地址，或查找同一局域网中的服务器。",
+        else null,
+        showFooter = login,
     ) {
         if (login && ui.quickConnect) QuickConnectForm(ui, actions)
         else if (login) {

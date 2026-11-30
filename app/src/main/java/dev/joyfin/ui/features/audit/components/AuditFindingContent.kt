@@ -18,7 +18,6 @@ import androidx.tv.material3.Text
 import dev.joyfin.audit.*
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.interaction.focusTarget
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
 
 private val AuditTarget.episodeMarker: String get() = " · S${season ?: "?"}E${episode ?: "?"} · "
@@ -42,7 +41,7 @@ internal fun AuditFindingRow(finding: AuditFinding, ignored: Boolean, onClick: (
     FocusSurface(onClick, Modifier.fillMaxWidth().focusTarget("audit:row:${finding.key}")
         .background(Palette.Surface.copy(alpha = .6f), RoundedCornerShape(10.dp))
         .border(.5.dp, Palette.Line, RoundedCornerShape(10.dp)),
-        transparent = true, focusedScale = MotionTokens.FixedScale) {
+        transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -102,14 +101,14 @@ internal fun AuditFindingDetails(
         Box(Modifier.fillMaxWidth().padding(vertical = 12.dp).height(.5.dp).background(Palette.Line))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ActionButton("查看作品", onOpen, Modifier.fillMaxWidth().focusTarget("audit:detail:open"),
-                Glyph.Film, primary = true, enabled = available, focusedScale = MotionTokens.FixedScale)
+                Glyph.Film, primary = true, enabled = available)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionButton("重新检查", onRecheck, Modifier.weight(1f).focusTarget("audit:detail:recheck"), Glyph.Refresh,
                     enabled = !ui.running && (ui.rechecking == null || ui.rechecking == finding.key),
-                    loading = ui.rechecking == finding.key, focusedScale = MotionTokens.FixedScale)
+                    loading = ui.rechecking == finding.key)
                 ActionButton(if (finding.fingerprint in ui.ignored) "恢复提示" else "忽略提示", onIgnore,
                     Modifier.weight(1f).focusTarget("audit:detail:ignore"), Glyph.CheckCircle,
-                    enabled = available, focusedScale = MotionTokens.FixedScale)
+                    enabled = available)
             }
         }
     }

@@ -18,11 +18,9 @@ internal fun PlayerPanel.choiceKey(value: Any) = "player-choice:$name:$value"
 /** Only resolve to a row that exists; a missing selection falls back to the first choice. */
 internal fun PlayerPanel.initialFocus(ui: PlayerUiState): String =
     when (this) {
-        PlayerPanel.More -> ui.toolbar.moreActions().firstOrNull { it.enabled(ui) }?.moreFocusKey
-            ?: "player:more-customize"
+        PlayerPanel.More -> "player:settings-quality"
         PlayerPanel.Toolbar -> (ui.toolbar.pinned.firstOrNull() ?: dev.joyfin.data.PlayerToolbarAction.entries.first()).toggleFocusKey
         PlayerPanel.Settings -> "player:settings-quality"
-        PlayerPanel.Advanced -> "player:settings-versions"
         PlayerPanel.Skip -> if (ui.navigation.canConfigure) "player:skip-auto"
             else if (ui.navigation.timelineAvailable) "player:skip-retry" else "sheet:close"
         PlayerPanel.PlaybackMode -> choiceKey(ui.compatible)

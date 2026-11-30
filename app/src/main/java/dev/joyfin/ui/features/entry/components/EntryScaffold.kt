@@ -13,8 +13,9 @@ fun EntryScaffold(
     login: Boolean = false,
     title: String? = null,
     subtitle: String? = null,
+    showFooter: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (LocalDeviceLayout.current.television) TvEntryLayout(step, title, subtitle, content)
-    else MobileEntryLayout(step, login, content)
+    if (LocalDeviceLayout.current.television) TvEntryLayout(step, title, subtitle, showFooter, content)
+    else MobileEntryLayout(step, login, showFooter, content)
 }

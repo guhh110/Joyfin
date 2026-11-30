@@ -48,7 +48,6 @@ fun PeopleRail(
                         .padding(vertical = MotionTokens.PeopleCardVerticalReserve)
                         .width(104.dp),
                     transparent = true,
-                    focusedScale = if (tv) MotionTokens.CardFocusedScale else MotionTokens.FixedScale,
                 ) {
                     Column(
                         Modifier.padding(5.dp),

@@ -1,23 +1,15 @@
 package dev.joyfin.ui.features.home.tv
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -40,11 +32,10 @@ import dev.joyfin.data.Home
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.interaction.LocalScreenFocus
 import dev.joyfin.ui.interaction.focusTarget
+import dev.joyfin.ui.interaction.actionVisualFeedback
 import dev.joyfin.ui.model.ArtworkSource
 import dev.joyfin.ui.model.BrowseActions
 import dev.joyfin.ui.theme.Palette
-import dev.joyfin.ui.theme.MotionTokens
-import dev.joyfin.ui.theme.rememberMotionSpec
 
 @Composable
 private fun rememberFeaturedActionWidth(labels: List<String>, weight: FontWeight, namespace: String): Dp {
@@ -217,35 +208,14 @@ internal fun TvHomeFeaturedHero(
         state.items.forEach { item -> key(item.key) {
             val selected = item.key == current?.key
             var focused by remember { mutableStateOf(false) }
-            val lift by animateFloatAsState(if (focused) 1f else 0f,
-                animationSpec = rememberMotionSpec(MotionTokens.FocusDurationMs), label = "featured-focus")
-            val tint = state.artwork?.tint?.takeIf { it.alpha > 0f } ?: Palette.Text
             val shape = RoundedCornerShape(unit * 10)
             Column(target("hero:candidate:${item.key}").width(unit * 268)
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) state.select(item.key) }
                 .semantics { this.selected = selected; contentDescription = "${item.title}，${item.reason.label}" }
-                .stableAction(true) { execute(item) }.zIndex(if (focused) 1f else 0f)
-                .graphicsLayer {
-                    scaleX = 1f + .025f * lift
-                    scaleY = 1f + .025f * lift
-                    translationY = -(unit * 6).toPx() * lift
-                }) {
-                Box(Modifier.fillMaxWidth().height(unit * 12), contentAlignment = Alignment.TopCenter) {
-                    if (selected && !focused) Box(Modifier.width(unit * 32).height(unit * 3)
-                        .background(Palette.Text, RoundedCornerShape(unit * 2))
-                        .testTag("hero:selection:${item.key}"))
-                }
+                .stableAction(true) { execute(item) }.zIndex(if (focused) 1f else 0f)) {
+                Spacer(Modifier.height(unit * 12))
                 Box(Modifier.fillMaxWidth().height(unit * 151).testTag("hero:artwork:${item.key}")
-                    .drawWithCache {
-                        val spread = (unit * 24).toPx()
-                        val glow = Brush.radialGradient(listOf(tint.copy(alpha = .24f * lift), Color.Transparent),
-                            center = Offset(size.width / 2, size.height / 2), radius = size.width * .7f)
-                        onDrawBehind {
-                            drawRect(glow, topLeft = Offset(-spread, -spread),
-                                size = Size(size.width + spread * 2, size.height + spread * 2))
-                        }
-                    }
-                    .border(unit * 4, if (focused) Palette.BorderFocus else Color.Transparent, shape)
+                    .actionVisualFeedback(focused = focused, borderOnly = true, shape = shape)
                     .padding(unit * 5).clip(shape)) {
                     val horizontal = item.media.backdropTag.isNotBlank()
                     Artwork(if (horizontal) images.thumbnail(item.media) else images.poster(item.media), images,

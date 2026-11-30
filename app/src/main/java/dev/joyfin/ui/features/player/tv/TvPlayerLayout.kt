@@ -16,7 +16,6 @@ import dev.joyfin.ui.theme.Palette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Color
 
 @Composable
 internal fun TvPlayerLayout(
@@ -32,7 +31,7 @@ internal fun TvPlayerLayout(
         onPanel,
         onInteraction,
         32.dp,
-        showTransport = ui.nextSeconds == 0 && panel == null,
+        showTransport = ui.error == null && ui.nextSeconds == 0 && panel == null,
     ) {
         if (ui.error != null && panel == null)
             Column(

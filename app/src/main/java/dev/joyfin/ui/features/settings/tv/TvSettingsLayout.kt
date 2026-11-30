@@ -39,7 +39,7 @@ internal fun TvSettingsLayout(
                 categories.forEach { (id, label) ->
                     ChoiceRow(label, Modifier.focusTarget("settings:category:$id")
                         .onFocusChanged { if (it.isFocused) category = id },
-                        selected = category == id) { category = id }
+                        selected = category == id, selectionFeedback = false) { category = id }
                 }
             }
             val shape = RoundedCornerShape(12.dp)

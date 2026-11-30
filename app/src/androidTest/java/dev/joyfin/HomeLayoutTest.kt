@@ -7,6 +7,8 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.text.TextLayoutResult
@@ -26,6 +28,7 @@ import dev.joyfin.ui.interaction.RememberScreenFocus
 import dev.joyfin.ui.model.ArtworkSource
 import dev.joyfin.ui.model.BrowseActions
 import dev.joyfin.ui.theme.BoundlessTheme
+import dev.joyfin.ui.theme.LocalMotionScale
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -35,14 +38,12 @@ import org.junit.runner.RunWith
 class HomeLayoutTest {
     @get:Rule val compose = createEmptyComposeRule()
 
-    private fun assertFocusOutline(tag: String, visible: Boolean, useUnmergedTree: Boolean = false,
-        minimumBrightness: Float = .85f) {
+    private fun assertFocusOutline(tag: String, visible: Boolean, useUnmergedTree: Boolean = false) {
         val pixels = compose.onNodeWithTag(tag, useUnmergedTree).captureToImage().toPixelMap()
         val edge = pixels[pixels.width / 2, 0]
         assertEquals("Focus outline on $tag", visible,
-            edge.red > minimumBrightness && edge.green > minimumBrightness && edge.blue > minimumBrightness)
-        if (visible && minimumBrightness < .85f)
-            assertTrue("Collection focus outline stays softer than solid white", edge.red < .9f)
+            edge.red > .7f && edge.green > .7f && edge.blue > .7f)
+        if (visible) assertEquals("All controls share the silver focus outline", 205f / 255f, edge.red, .08f)
     }
 
     private fun awaitFocused(tag: String): SemanticsNodeInteraction {
@@ -54,6 +55,88 @@ class HomeLayoutTest {
             throw AssertionError("Expected focus on $tag. ${compose.onAllNodes(isFocused()).printToString()}", timeout)
         }
         return compose.onNodeWithTag(tag).assertIsFocused()
+    }
+
+    private fun withPagingHome(motionScale: Float = 1f, verify: () -> Unit) {
+        val library = Media("library", "媒体库", "CollectionFolder")
+        val latest = listOf(Media("latest", "最近加入影片", "Movie"))
+        val home = Home(listOf(Media("resume", "续看影片", "Movie", ticks = 100, resumeTicks = 20)),
+            latest, listOf(library), rails = listOf(LibraryRailState(library,
+                listOf(Media("film", "库中影片", "Movie")), loading = false)))
+        val actions = BrowseActions(back = {}, home = {}, open = {}, openPerson = {}, selectEpisode = {},
+            retryLibrary = {}, selectSeason = {}, library = { _, _ -> }, search = {}, submitSearch = {},
+            loadMore = {}, settings = {}, favorite = {}, play = { _, _, _ -> }, retry = {}, logout = {}, setAutoNext = {})
+        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        try {
+            scenario.onActivity { activity -> activity.setContent {
+                BoundlessTheme {
+                    CompositionLocalProvider(LocalDeviceLayout provides DeviceLayout(true, 960),
+                        LocalMotionScale provides motionScale) {
+                        val input = LocalInputModeManager.current
+                        LaunchedEffect(Unit) { input.requestInputMode(InputMode.Keyboard) }
+                        RememberScreenFocus("hero:play") {
+                            HomeRoute(HomeUiState(content = home), actions,
+                                ArtworkSource({ "" }, { "" }, { null }, { null }, ""),
+                                discovery = TvHomeDiscoveryUiState(latest, loaded = true))
+                        }
+                    }
+                }
+            } }
+            awaitFocused("hero:play")
+            verify()
+        } finally {
+            compose.mainClock.autoAdvance = true
+            scenario.close()
+        }
+    }
+
+    @Test fun tvPageAnimationTransfersFocusWithoutVisitingToolbar() = withPagingHome {
+        awaitFocused("hero:play").performKeyInput { pressKey(Key.DirectionDown) }
+        awaitFocused("hero:candidate:resume")
+        compose.mainClock.autoAdvance = false
+        fun transition(from: String, key: Key, to: String, interrupt: Boolean = false) {
+            compose.onNodeWithTag(from).assertIsFocused().performKeyInput { pressKey(key) }
+            repeat(24) { frame ->
+                compose.mainClock.advanceTimeByFrame()
+                val focused = compose.onAllNodes(isFocused()).fetchSemanticsNodes()
+                    .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+                assertEquals("A page transition always retains exactly one content focus at frame $frame: $focused",
+                    1, focused.size)
+                assertFalse("Page animation must not focus the toolbar at frame $frame: $focused",
+                    focused.any { it.startsWith("header:") })
+                if (frame < 4) assertEquals("Source retains focus during the animation", listOf(from), focused)
+                if (interrupt && frame == 5) compose.onRoot().performKeyInput {
+                    pressKey(Key.DirectionUp)
+                    pressKey(Key.DirectionDown)
+                }
+            }
+            compose.onNodeWithTag(to).assertIsFocused()
+        }
+        transition("hero:candidate:resume", Key.DirectionDown, "继续观看:resume", interrupt = true)
+        transition("继续观看:resume", Key.DirectionDown, "最近加入:latest")
+        transition("最近加入:latest", Key.DirectionDown, "library:library:film")
+        compose.onNodeWithTag("library:library:film").performKeyInput { pressKey(Key.DirectionUp) }
+        compose.onNodeWithTag("home:library:library:more").assertIsFocused()
+        transition("home:library:library:more", Key.DirectionUp, "最近加入:latest")
+        compose.onNodeWithTag("最近加入:latest").performKeyInput { pressKey(Key.DirectionUp) }
+        compose.onNodeWithTag("home:latest:more").assertIsFocused()
+        transition("home:latest:more", Key.DirectionUp, "继续观看:resume")
+        transition("继续观看:resume", Key.DirectionUp, "hero:play")
+        compose.onNodeWithTag("hero:play").performKeyInput { pressKey(Key.DirectionUp) }
+        compose.onNodeWithTag("header:home").assertIsFocused()
+        compose.onNodeWithTag("header:home").performKeyInput { pressKey(Key.DirectionDown) }
+        compose.onNodeWithTag("hero:play").assertIsFocused()
+    }
+
+    @Test fun tvPagingWithAnimationsOffKeepsContentAndExplicitHeaderNavigation() = withPagingHome(motionScale = 0f) {
+        awaitFocused("hero:play").performKeyInput { pressKey(Key.DirectionDown) }
+        awaitFocused("hero:candidate:resume").performKeyInput { pressKey(Key.DirectionDown) }
+        awaitFocused("继续观看:resume").performKeyInput { pressKey(Key.DirectionDown) }
+        awaitFocused("最近加入:latest").performKeyInput { pressKey(Key.PageUp) }
+        awaitFocused("继续观看:resume").performKeyInput { pressKey(Key.PageUp) }
+        awaitFocused("hero:play").performKeyInput { pressKey(Key.DirectionUp) }
+        awaitFocused("header:home").performKeyInput { pressKey(Key.DirectionDown) }
+        awaitFocused("hero:play")
     }
 
     @Test
@@ -102,7 +185,7 @@ class HomeLayoutTest {
             compose.onNodeWithTag("home:card-metadata:first", useUnmergedTree = true).assertDoesNotExist()
             compose.onNodeWithTag("home:card-metadata:second", useUnmergedTree = true)
                 .assertIsDisplayed().assertTextEquals("2026 · 8.8 分 · 120 分钟")
-            assertFocusOutline("最近加入:second", true, minimumBrightness = .65f)
+            assertFocusOutline("最近加入:second", true)
             val expanded = compose.onNodeWithTag("最近加入:second").getUnclippedBoundsInRoot()
 
             compose.onNodeWithTag("最近加入:second").performKeyInput { pressKey(Key.DirectionRight) }
@@ -125,7 +208,7 @@ class HomeLayoutTest {
 
             compose.onNodeWithTag("home:latest:more").performKeyInput { pressKey(Key.DirectionDown) }
             awaitFocused("最近加入:second")
-            assertFocusOutline("最近加入:second", true, minimumBrightness = .65f)
+            assertFocusOutline("最近加入:second", true)
             assertFocusOutline("home:latest:more", false)
             compose.onNodeWithTag("最近加入:second").performKeyInput { pressKey(Key.DirectionUp) }
             awaitFocused("home:latest:more").performKeyInput { pressKey(Key.Enter); pressKey(Key.DirectionDown) }
@@ -333,8 +416,7 @@ class HomeLayoutTest {
             assertTrue(overviewBounds.right < contentBounds.right)
             fun assertFeaturedSelection(key: String, focused: Boolean) {
                 compose.onNodeWithTag("hero:candidate:$key").assertIsSelected()
-                if (focused) compose.onNodeWithTag("hero:selection:$key", useUnmergedTree = true).assertDoesNotExist()
-                else compose.onNodeWithTag("hero:selection:$key", useUnmergedTree = true).assertIsDisplayed()
+                compose.onNodeWithTag("hero:selection:$key", useUnmergedTree = true).assertDoesNotExist()
                 assertFocusOutline("hero:artwork:$key", focused, useUnmergedTree = true)
             }
             fun assertActionTextFits(label: String) {

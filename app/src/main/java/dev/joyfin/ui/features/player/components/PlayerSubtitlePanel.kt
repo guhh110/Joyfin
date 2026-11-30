@@ -21,7 +21,6 @@ import dev.joyfin.playback.PlayerActions
 import dev.joyfin.playback.PlayerUiState
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.interaction.focusTarget
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
 
 @Composable
@@ -50,7 +49,7 @@ internal fun PlayerSubtitleContent(
             Caption("本地字幕", Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp))
             local?.let {
                 SubtitleOptionRow(it.label, Modifier.focusTarget("player:local-subtitle"),
-                    detail = "偏移 ${it.offsetMs / 1000.0} 秒", isSelected = true, chevron = true) {
+                    detail = if (it.offsetMs != 0L) "偏移 ${it.offsetMs / 1000.0} 秒" else "", isSelected = true, chevron = true) {
                     onPanel(PlayerPanel.SubtitleOffset)
                 }
             }
@@ -89,16 +88,16 @@ internal fun PlayerSubtitleStyleContent(ui: PlayerUiState, actions: PlayerAction
                     role = Role.Switch
                     toggleableState = ToggleableState(ui.subtitleBackground)
                 },
-            transparent = true, focusedScale = MotionTokens.FixedScale) {
+            transparent = true) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Text("字幕背景", Modifier.weight(1f), color = Palette.Text, fontSize = 15.sp)
                 Box(Modifier.size(38.dp, 22.dp)
-                    .background(if (ui.subtitleBackground) Palette.Text else Palette.Elevated, CircleShape)
+                    .background(Palette.Elevated, CircleShape)
                     .padding(3.dp),
                     contentAlignment = if (ui.subtitleBackground) Alignment.CenterEnd else Alignment.CenterStart) {
                     Box(Modifier.size(16.dp).background(
-                        if (ui.subtitleBackground) Palette.Background else Palette.Muted, CircleShape))
+                        if (ui.subtitleBackground) Palette.Text else Palette.Muted, CircleShape))
                 }
             }
         }
@@ -116,7 +115,7 @@ private fun SubtitleTool(
     FocusSurface(onClick, modifier.heightIn(min = 52.dp)
         .background(Palette.Text.copy(alpha = .04f), RoundedCornerShape(10.dp))
         .border(.5.dp, Palette.Line, RoundedCornerShape(10.dp)),
-        enabled = enabled, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        enabled = enabled, transparent = true) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppIcon(glyph, Modifier.size(18.dp), color = if (enabled) Palette.Text else Palette.Muted)
@@ -137,19 +136,17 @@ private fun SubtitleOptionRow(
 ) {
     FocusSurface(onClick, modifier.fillMaxWidth().heightIn(min = 64.dp)
         .semantics { selected = isSelected },
-        selected = isSelected, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        selected = isSelected, transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, color = Palette.Text, fontSize = 15.sp, lineHeight = 21.sp,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (detail.isNotBlank()) Text(detail, color = Palette.Muted, fontSize = 12.sp,
                     lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (chevron) AppIcon(Glyph.Next, Modifier.size(18.dp), color = Palette.Muted)
-            if (isSelected) AppIcon(Glyph.CheckCircle, Modifier.size(20.dp))
-            else Box(Modifier.size(20.dp).border(1.dp, Palette.Muted.copy(alpha = .45f), CircleShape))
         }
     }
 }

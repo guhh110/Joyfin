@@ -19,15 +19,13 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.actionVisualFeedback
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
+import dev.joyfin.ui.theme.primaryActionContentColor
 
-private val LocalActionFocusedScale = staticCompositionLocalOf<Float?> { null }
-
-/** Fixed footer actions keep their measured and drawn size, including retry/loading states. */
+/** Layout grouping for footer actions; focus never changes their measured slots. */
 @Composable
 fun FixedActionArea(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalActionFocusedScale provides MotionTokens.FixedScale, content = content)
+    content()
 }
 
 @Composable
@@ -38,33 +36,33 @@ fun FocusSurface(
     primary: Boolean = false,
     selected: Boolean = false,
     transparent: Boolean = false,
-    focusedScale: Float? = null,
-    focusedBackground: Boolean = true,
     borderOnly: Boolean = false,
+    selectionFeedback: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val tv = LocalDeviceLayout.current.television
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(8.dp)
-    val scale = focusedScale ?: if (tv && !transparent) MotionTokens.ButtonFocusedScale else MotionTokens.FixedScale
     Box(
         modifier
             .onFocusChanged { focused = it.isFocused }
             .actionVisualFeedback(
                 focused = focused,
                 enabled = enabled,
-                selected = selected,
+                selected = selected && selectionFeedback,
                 primary = primary,
                 transparent = transparent,
-                focusedScale = scale,
-                focusedBackground = focusedBackground,
                 borderOnly = borderOnly,
                 shape = shape,
                 interactionSource = interactionSource,
             )
-            .stableAction(enabled, interactionSource, onLongClick, onClick)
+            .semantics { this.selected = selected }
+            .let { visual ->
+                // Do not append the primary drawing layer twice on the touch path.
+                if (primary) visual.then(Modifier.stableAction(enabled, interactionSource, onLongClick, onClick))
+                else visual.stableAction(enabled, interactionSource, onLongClick, onClick)
+            }
             .padding(3.dp),
         contentAlignment = Alignment.Center,
         content = content,
@@ -85,11 +83,10 @@ fun ActionButton(
     loading: Boolean = false,
     enabledWhileLoading: Boolean = false,
     loadingLabel: String = "正在加载",
-    focusedScale: Float? = LocalActionFocusedScale.current,
 ) {
     val color =
-        if (!enabled && !loading) Palette.Muted
-        else if (primary) Palette.Background else Palette.Text
+        if (primary) primaryActionContentColor(enabled && (!loading || enabledWhileLoading))
+        else if (!enabled && !loading) Palette.Muted else Palette.Text
     FocusSurface(
         onClick,
         modifier
@@ -102,10 +99,9 @@ fun ActionButton(
                 }
             },
         enabled && (!loading || enabledWhileLoading),
-        primary && (enabled || loading),
+        primary,
         selected,
         quiet || (LocalDeviceLayout.current.television && !primary),
-        focusedScale = focusedScale,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Row(
@@ -156,6 +152,6 @@ fun IconButton(
         transparent = true,
     ) {
         if (loading) LoadingSpinner()
-        else AppIcon(glyph, color = if (enabled) Palette.Text else Palette.Muted)
+        else AppIcon(glyph, color = if (!enabled) Palette.Muted else Palette.Text)
     }
 }

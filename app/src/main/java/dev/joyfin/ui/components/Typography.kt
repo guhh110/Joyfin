@@ -6,9 +6,28 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import dev.joyfin.ui.theme.Palette
+import dev.joyfin.ui.device.LocalDeviceLayout
+
+@Composable
+fun PageTitle(text: String, modifier: Modifier = Modifier) {
+    val tv = LocalDeviceLayout.current.television
+    Text(text, modifier.semantics { heading() }, color = Palette.Text,
+        fontFamily = FontFamily.SansSerif, fontSize = if (tv) 20.sp else 18.sp,
+        fontWeight = if (tv) FontWeight.Normal else FontWeight.Medium,
+        maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+@Composable
+fun PanelTitle(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier.semantics { heading() }, color = Palette.Text,
+        fontFamily = FontFamily.SansSerif, fontSize = 20.sp, fontWeight = FontWeight.Medium,
+        maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
 
 @Composable
 fun Caption(
@@ -37,8 +56,8 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
         modifier,
         color = Palette.Text,
         fontFamily = FontFamily.SansSerif,
-        fontSize = 20.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Medium,
         letterSpacing = (-0.3).sp,
     )
 }

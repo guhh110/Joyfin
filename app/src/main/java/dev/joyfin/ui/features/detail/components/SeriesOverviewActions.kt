@@ -81,7 +81,7 @@ internal fun SeriesFavoriteAction(content: SeriesOverviewContent, modifier: Modi
         if (content.ui.item?.favorite == true) "已收藏" else "收藏",
         content.actions.favorite,
         modifier.seriesFocus("favorite", content.focus),
-        icon = if (content.ui.item?.favorite == true) Glyph.Check else Glyph.Heart,
+        icon = Glyph.Heart,
         selected = content.ui.item?.favorite == true,
         enabled = content.ui.ready,
         loading = content.ui.favoriteBusy,

@@ -1,7 +1,5 @@
 package dev.joyfin.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -53,25 +51,18 @@ fun ChoiceRow(
     enabled: Boolean = true,
     chevron: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
+    selectionFeedback: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val rowShape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
     FocusSurface(
         onClick,
         modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .then(
-                if (selected) {
-                    Modifier
-                        .background(if (LocalDeviceLayout.current.television) Palette.Selected else androidx.compose.ui.graphics.Color(0xFF161A26), rowShape)
-                        .border(0.5.dp, if (LocalDeviceLayout.current.television) Palette.Accent.copy(alpha = .35f) else Palette.Line, rowShape)
-                } else Modifier
-            ),
+            .heightIn(min = 60.dp),
         selected = selected,
+        selectionFeedback = selectionFeedback,
         enabled = enabled,
         transparent = true,
-        focusedScale = dev.joyfin.ui.theme.MotionTokens.FixedScale,
     ) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
@@ -83,12 +74,11 @@ fun ChoiceRow(
                 androidx.tv.material3.Text(
                     title,
                     color = if (enabled) Palette.Text else Palette.Muted,
-                    fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.SemiBold else androidx.compose.ui.text.font.FontWeight.Normal,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
                 )
                 if (subtitle.isNotBlank()) Caption(subtitle)
             }
-            if (selected) AppIcon(Glyph.CheckCircle, Modifier.size(20.dp), color = Palette.Accent)
-            else if (chevron) AppIcon(Glyph.Next, Modifier.size(18.dp), color = Palette.Muted)
+            if (chevron) AppIcon(Glyph.Next, Modifier.size(18.dp), color = Palette.Muted)
         }
     }
 }

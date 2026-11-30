@@ -19,7 +19,6 @@ import dev.joyfin.audit.*
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.focusTarget
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
 import java.time.Instant
 import java.time.ZoneId
@@ -40,7 +39,7 @@ internal fun AuditControls(
     val scope: @Composable () -> Unit = {
       FocusSurface(onScope, Modifier.fillMaxWidth().heightIn(min = 48.dp).focusTarget("audit:scope")
         .background(Palette.Surface, RoundedCornerShape(10.dp)),
-        enabled = available, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        enabled = available, transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             AppIcon(Glyph.Library, Modifier.size(17.dp), color = Palette.Muted)
@@ -54,7 +53,7 @@ internal fun AuditControls(
       ActionButton(if (ui.running) "取消扫描" else if (ui.report.status == AuditStatus.READY) "开始扫描" else "重新扫描",
         onScan, Modifier.fillMaxWidth().focusTarget("audit:start"), Glyph.Refresh, primary = true,
         enabled = !ui.loading && ui.rechecking == null, loading = ui.running, enabledWhileLoading = true,
-        loadingLabel = "取消扫描", focusedScale = MotionTokens.FixedScale, maxLines = 1)
+        loadingLabel = "取消扫描", maxLines = 1)
     }
     if (tv) { scope(); scan() }
     else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -72,7 +71,7 @@ internal fun AuditControls(
     }
     if (ui.report.warnings.isNotEmpty()) ActionButton("${ui.report.warnings.size} 项未完成", onWarnings,
         Modifier.fillMaxWidth().focusTarget("audit:warnings"), Glyph.Info, quiet = true,
-        focusedScale = MotionTokens.FixedScale)
+        )
     if (ui.report.futureEpisodes > 0) Caption("未播出 ${ui.report.futureEpisodes} 集")
     ui.cacheError?.let { Caption(it) }
     if (tv) {
@@ -96,16 +95,13 @@ internal fun AuditControls(
     }
     FocusSurface(onIgnored, Modifier.fillMaxWidth().heightIn(min = if (tv) 36.dp else 44.dp)
         .focusTarget("audit:ignored").semantics {
-            role = Role.Checkbox
+            role = Role.Switch
             toggleableState = ToggleableState(ui.showIgnored)
-        }, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        }, transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Caption("显示已忽略", Modifier.weight(1f), color = Palette.Text)
-            Box(Modifier.size(18.dp).border(1.dp, Palette.Muted, RoundedCornerShape(4.dp)),
-                contentAlignment = Alignment.Center) {
-                if (ui.showIgnored) AppIcon(Glyph.Check, Modifier.size(13.dp))
-            }
+            dev.joyfin.ui.features.settings.components.SettingsSwitch(ui.showIgnored)
         }
     }
 }
@@ -113,7 +109,7 @@ internal fun AuditControls(
 @Composable
 private fun AuditFilter(title: String, count: Int, isSelected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(onClick, modifier.fillMaxWidth().heightIn(min = 32.dp).semantics { selected = isSelected },
-        selected = isSelected, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        selected = isSelected, transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f), color = Palette.Text, fontSize = 13.sp, lineHeight = 18.sp)

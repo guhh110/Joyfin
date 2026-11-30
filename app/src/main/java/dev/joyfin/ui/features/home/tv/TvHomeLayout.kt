@@ -39,6 +39,9 @@ import dev.joyfin.ui.model.BrowseActions
 import dev.joyfin.ui.theme.Palette
 import dev.joyfin.ui.theme.rememberMotionSpec
 import kotlinx.coroutines.launch
+import kotlin.math.abs
+
+private data class HomePageFocusTransfer(val sourceKey: String?, val targetKey: String)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -61,6 +64,8 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
     val scope = rememberCoroutineScope()
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     val pageAnimation = rememberMotionSpec<Float>(240)
+    var focusTransfer by remember { mutableStateOf<HomePageFocusTransfer?>(null) }
+    val currentInteractionBlocked by rememberUpdatedState(interactionBlocked)
     // Page changes are explicit. Default bring-into-view must not reveal half of another page.
     val pageScroll = remember { object : BringIntoViewSpec {
         override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float) = 0f
@@ -84,6 +89,7 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
     val currentWindowFocused by rememberUpdatedState(windowFocused)
     var initialFocusRequested by rememberSaveable(images.cacheNamespace) { mutableStateOf(false) }
     fun focusContent() {
+        if (!currentWindowFocused || currentInteractionBlocked) return
         val section = latestSections.getOrNull(pager.settledPage) ?: return
         val remembered = focus?.target?.invoke().orEmpty()
         val belongs = if (section.key == "featured") remembered.startsWith("hero:")
@@ -95,19 +101,38 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
         requester?.requestFocus()
     }
     fun goToPage(index: Int) {
-        if (pager.isScrollInProgress) return
+        if (focusTransfer != null || pager.isScrollInProgress) return
         val target = index.coerceIn(0, latestSections.lastIndex)
-        focus?.rememberTarget?.invoke(latestEntryTarget(latestSections[target]))
-        scope.launch {
-            pager.animateScrollToPage(target, animationSpec = pageAnimation)
-            withFrameNanos {}
+        if (target == pager.settledPage) {
             focusContent()
+            return
+        }
+        // Keep the real source focused. Updating focus memory before the destination is
+        // attached lets automatic restoration compete with the page transition.
+        val transfer = HomePageFocusTransfer(
+            latestSections[pager.settledPage].key.takeUnless { focus?.target?.invoke()?.startsWith("header:") == true },
+            latestSections[target].key,
+        )
+        focusTransfer = transfer
+        scope.launch {
+            try {
+                pager.animateScrollToPage(target, animationSpec = pageAnimation)
+                // Both pages remain focusable for this frame: attach the destination,
+                // transfer directly, and only then release the source.
+                withFrameNanos {}
+                if (currentWindowFocused && !currentInteractionBlocked) focusContent()
+                else latestSections.getOrNull(pager.settledPage)?.let {
+                    focus?.rememberTarget?.invoke(latestEntryTarget(it))
+                }
+            } finally {
+                if (focusTransfer == transfer) focusTransfer = null
+            }
         }
     }
 
     LaunchedEffect(windowFocused, featured.current?.key, featured.interacted, discovery.loaded,
         discovery.error, interactionBlocked) {
-        if (!initialFocusRequested && windowFocused && !interactionBlocked &&
+        if (!initialFocusRequested && windowFocused && !interactionBlocked && focusTransfer == null &&
             (featured.current != null || discovery.loaded || discovery.error != null)) {
             if (!featured.interacted && pager.settledPage == 0) {
                 withFrameNanos {}
@@ -119,7 +144,8 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
 
     val featuredFocusBeforeUpdate = focus?.target?.invoke()?.takeIf { it.startsWith("hero:") }
     LaunchedEffect(featured.current?.key) {
-        if (featuredFocusBeforeUpdate != null && pager.settledPage == 0 && windowFocused && !interactionBlocked) {
+        if (featuredFocusBeforeUpdate != null && pager.settledPage == 0 && windowFocused &&
+            !interactionBlocked && focusTransfer == null) {
             withFrameNanos {}
             val fallback = if (featuredFocusBeforeUpdate.startsWith("hero:candidate:") && featured.current != null)
                 "hero:candidate:${featured.current?.key}" else "hero:play"
@@ -145,8 +171,14 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.collect { index ->
             activeKey = latestSections.getOrNull(index)?.key ?: "featured"
-            withFrameNanos {}
-            if (currentWindowFocused && focus?.target?.invoke()?.startsWith("header:") == false) focusContent()
+            // Explicit page changes own their focus handoff in goToPage. Do not
+            // issue another request here while the destination is attaching;
+            // retain restoration for non-keyboard pager changes.
+            if (focusTransfer == null) {
+                withFrameNanos {}
+                if (focusTransfer == null && currentWindowFocused &&
+                    focus?.target?.invoke()?.startsWith("header:") == false) focusContent()
+            }
         }
     }
     // A refresh may remove a focused item or a successful retry button. Repair only a lost target.
@@ -154,10 +186,11 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
         if (!windowFocused) return@LaunchedEffect
         withFrameNanos {}
         val target = focus?.target?.invoke() ?: return@LaunchedEffect
-        if (!pager.isScrollInProgress && !focus.requesters.containsKey(target)) focusContent()
+        if (focusTransfer == null && !pager.isScrollInProgress && !focus.requesters.containsKey(target)) focusContent()
     }
 
-    BackHandler(enabled = pager.settledPage == 0 && windowFocused && !interactionBlocked &&
+    BackHandler(enabled = focusTransfer != null && windowFocused && !interactionBlocked) {}
+    BackHandler(enabled = focusTransfer == null && pager.settledPage == 0 && windowFocused && !interactionBlocked &&
         focus?.target?.invoke()?.startsWith("hero:") == true) {
         featured.onInput()
         val target = if (focus?.target?.invoke()?.startsWith("hero:candidate:") == true) "hero:play" else "header:home"
@@ -165,13 +198,23 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Palette.Background).onPreviewKeyEvent { event ->
+        if (focusTransfer != null && event.key in listOf(Key.DirectionUp, Key.DirectionDown,
+                Key.DirectionLeft, Key.DirectionRight, Key.PageUp, Key.PageDown, Key.DirectionCenter, Key.Enter))
+            return@onPreviewKeyEvent true
         if (event.type == KeyEventType.KeyDown) featured.onInput()
         false
     }) {
         val unit = minOf(maxWidth / 1920, maxHeight / 1080)
         val stage = Modifier.size(unit * 1920, unit * 1080)
         CompositionLocalProvider(LocalBringIntoViewSpec provides pageScroll) {
-            VerticalPager(pager, key = { latestSections[it].key },
+            // Adjacent pages stay mounted through the handoff. A direct jump also
+            // retains its source until focus has left it, then drops the extra pages.
+            val retainedDistance = focusTransfer?.let { transfer ->
+                val source = latestSections.indexOfFirst { it.key == transfer.sourceKey }
+                val target = latestSections.indexOfFirst { it.key == transfer.targetKey }
+                if (source >= 0 && target >= 0) abs(target - source) else 1
+            } ?: 0
+            VerticalPager(pager, key = { latestSections[it].key }, beyondViewportPageCount = retainedDistance,
                 modifier = Modifier.fillMaxSize().testTag("home:scroll").onPreviewKeyEvent { event ->
                     if (pager.settledPage == 0 && event.key in listOf(Key.DirectionDown, Key.DirectionUp))
                         return@onPreviewKeyEvent false
@@ -200,7 +243,7 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
                     }
                 }) { index ->
                 val section = latestSections[index]
-                val active = index == pager.settledPage && !pager.isScrollInProgress
+                val active = index == pager.settledPage || section.key == focusTransfer?.sourceKey
                 val selected = selectedItem(section)
                 Box(Modifier.fillMaxSize().testTag("home:section:${section.key}")) {
                     if (section.key == "featured") TvHomeFeaturedBackdrop(featured, unit)

@@ -12,17 +12,12 @@ import dev.joyfin.ui.interaction.focusTarget
 import java.util.Locale
 
 internal val PlayerToolbarAction.focusKey get() = "player:${name.lowercase(Locale.ROOT).replace('_', '-')}"
-internal val PlayerToolbarAction.moreFocusKey get() = "player:more:$name"
 internal val PlayerToolbarAction.toggleFocusKey get() = "player:toolbar:$name:toggle"
 
 /** A nested menu restores its launching row instead of requesting focus during ordinary redraws. */
 internal fun PlayerPanel.returnFocusFor(destination: PlayerPanel): String? = when (this) {
-    PlayerPanel.More -> when (destination) {
-        PlayerPanel.Toolbar -> "player:more-customize"
-        PlayerPanel.Settings -> "player:more-settings"
-        else -> PlayerToolbarAction.entries.firstOrNull { it.panel == destination }?.moreFocusKey
-    }
-    PlayerPanel.Settings -> when (destination) {
+    PlayerPanel.More, PlayerPanel.Settings -> when (destination) {
+        PlayerPanel.Episodes -> "player:settings-episodes"
         PlayerPanel.Quality -> "player:settings-quality"
         PlayerPanel.Subtitle -> "player:settings-subtitle"
         PlayerPanel.VideoScale -> "player:settings-video-scale"
@@ -31,10 +26,6 @@ internal fun PlayerPanel.returnFocusFor(destination: PlayerPanel): String? = whe
         PlayerPanel.Speed -> "player:settings-speed"
         PlayerPanel.Chapters -> "player:settings-chapters"
         PlayerPanel.Skip -> "player:settings-skip"
-        PlayerPanel.Advanced -> "player:settings-advanced"
-        else -> null
-    }
-    PlayerPanel.Advanced -> when (destination) {
         PlayerPanel.Versions -> "player:settings-versions"
         PlayerPanel.PlaybackMode -> "player:settings-playback-mode"
         PlayerPanel.Toolbar -> "player:settings-toolbar"
@@ -64,9 +55,13 @@ internal val PlayerToolbarAction.panel: PlayerPanel? get() = when (this) {
 
 internal val PlayerToolbarAction.glyph: Glyph get() = when (this) {
     PlayerToolbarAction.SUBTITLE -> Glyph.Subtitle
-    PlayerToolbarAction.SPEED, PlayerToolbarAction.MARK_INTRO, PlayerToolbarAction.MARK_OUTRO -> Glyph.Clock
-    PlayerToolbarAction.EPISODES, PlayerToolbarAction.CHAPTERS -> Glyph.List
-    PlayerToolbarAction.QUALITY, PlayerToolbarAction.VIDEO_SCALE -> Glyph.Film
+    PlayerToolbarAction.SPEED -> Glyph.Speed
+    PlayerToolbarAction.MARK_INTRO -> Glyph.MarkIntro
+    PlayerToolbarAction.MARK_OUTRO -> Glyph.MarkOutro
+    PlayerToolbarAction.EPISODES -> Glyph.Episodes
+    PlayerToolbarAction.CHAPTERS -> Glyph.Chapters
+    PlayerToolbarAction.QUALITY -> Glyph.Quality
+    PlayerToolbarAction.VIDEO_SCALE -> Glyph.VideoScale
     PlayerToolbarAction.AUDIO -> Glyph.Audio
     PlayerToolbarAction.NEXT -> Glyph.Next
     PlayerToolbarAction.VERSIONS -> Glyph.Library
@@ -93,19 +88,18 @@ internal fun PlayerToolbarAction.enabled(ui: PlayerUiState): Boolean {
 
 internal fun PlayerToolbarAction.detail(ui: PlayerUiState): String = when (this) {
     PlayerToolbarAction.SUBTITLE -> ui.localSubtitle?.label
-        ?: ui.subtitles.firstOrNull { it.index == ui.subtitleIndex }?.title ?: "字幕关闭 · 可搜索或选择字幕"
+        ?: ui.subtitles.firstOrNull { it.index == ui.subtitleIndex }?.title ?: "关闭"
     PlayerToolbarAction.SPEED -> "${ui.speed.toString().removeSuffix(".0")}×"
-    PlayerToolbarAction.EPISODES -> if (enabled(ui)) "切换集数或季" else "当前视频没有可选剧集"
-    PlayerToolbarAction.QUALITY -> if (ui.bitrate == PlaybackQuality.ORIGINAL) "原画 · 不限码率"
-        else "${ui.bitrate / 1_000_000f} Mbps 上限"
+    PlayerToolbarAction.EPISODES -> if (enabled(ui)) "选集" else "无剧集"
+    PlayerToolbarAction.QUALITY -> if (ui.bitrate == PlaybackQuality.ORIGINAL) "原画"
+        else "${ui.bitrate / 1_000_000f} Mbps"
     PlayerToolbarAction.AUDIO -> ui.audio.firstOrNull { it.index == ui.audioIndex }?.title ?: "没有可选音轨"
     PlayerToolbarAction.NEXT -> ui.nextItem?.label ?: "暂无下一集"
     PlayerToolbarAction.CHAPTERS -> "${ui.navigation.chapters.size} 个章节"
     PlayerToolbarAction.VERSIONS -> ui.versions.firstOrNull { it.id == ui.sourceId }?.title ?: "当前媒体版本"
     PlayerToolbarAction.VIDEO_SCALE -> ui.videoScaleMode.label
-    PlayerToolbarAction.MARK_INTRO -> "以当前播放位置为片头结束点 · ${timeLabel(ui.positionMs)}"
-    PlayerToolbarAction.MARK_OUTRO -> "以当前播放位置为片尾开始点 · ${timeLabel(ui.positionMs)}"
-    PlayerToolbarAction.UNDO_MARK -> if (ui.navigation.canUndoMark) "恢复上次标记前的设置" else "暂无可撤销的标记"
+    PlayerToolbarAction.MARK_INTRO, PlayerToolbarAction.MARK_OUTRO -> timeLabel(ui.positionMs)
+    PlayerToolbarAction.UNDO_MARK -> if (ui.navigation.canUndoMark) "可撤销" else "无标记"
 }
 
 internal fun PlayerToolbarAction.perform(
@@ -135,11 +129,6 @@ internal fun PlayerToolbarButton(
     onPanel: (PlayerPanel) -> Unit,
     onInteraction: () -> Unit,
 ) {
-    val label = when (action) {
-        PlayerToolbarAction.SPEED -> action.detail(ui)
-        PlayerToolbarAction.QUALITY -> if (ui.bitrate == PlaybackQuality.ORIGINAL) "原画" else "画质"
-        else -> action.label
-    }
     val selected = when (action) {
         PlayerToolbarAction.MARK_INTRO -> ui.navigation.preferences.introEndMs != null
         PlayerToolbarAction.MARK_OUTRO -> ui.navigation.preferences.outroDurationMs != null
@@ -153,8 +142,9 @@ internal fun PlayerToolbarButton(
             action.perform(actions, onPanel, {})
         },
         Modifier.focusTarget(action.focusKey),
-        text = label,
+        hint = action.label,
         enabled = action.enabled(ui),
         selected = selected,
+        toolbar = true,
     )
 }

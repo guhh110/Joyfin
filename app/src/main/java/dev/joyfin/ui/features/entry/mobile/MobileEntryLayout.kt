@@ -3,7 +3,6 @@ package dev.joyfin.ui.features.entry.mobile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -16,6 +15,7 @@ import dev.joyfin.ui.theme.Palette
 internal fun MobileEntryLayout(
     step: String,
     login: Boolean,
+    showFooter: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     BoxWithConstraints(
@@ -52,7 +52,7 @@ internal fun MobileEntryLayout(
                 content = content,
             )
 
-            if (!imeVisible) {
+            if (showFooter && !imeVisible) {
                 EntryFooter(step, bottomPadding = 16.dp)
             }
         }

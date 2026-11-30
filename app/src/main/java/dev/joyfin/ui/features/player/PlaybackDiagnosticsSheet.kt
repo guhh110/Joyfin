@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 @Suppress("DEPRECATION")
-internal fun PlaybackDiagnosticsSheet(onDismiss: () -> Unit) {
+internal fun PlaybackDiagnosticsSheet(playbackNotice: String? = null, onDismiss: () -> Unit) {
     val ui by PlaybackDiagnostics.state.collectAsState()
     val clipboard = LocalClipboardManager.current
     val tv = LocalDeviceLayout.current.television
@@ -64,6 +64,7 @@ internal fun PlaybackDiagnosticsSheet(onDismiss: () -> Unit) {
                 } else false
             }.focusTarget("diagnostics:content").focusable(enabled = tv),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                playbackNotice?.takeIf { it.isNotBlank() }?.let { Caption(it, maxLines = 6) }
                 if (ui.id == 0L) {
                     Caption("暂无播放诊断")
                     Caption("尝试播放后，这里会保留最近一次播放的格式、协商结果与失败阶段。记录仅保存在当前应用进程内。", maxLines = 4)

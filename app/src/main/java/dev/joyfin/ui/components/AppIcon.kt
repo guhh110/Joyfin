@@ -13,6 +13,14 @@ import androidx.compose.ui.unit.dp
 import dev.joyfin.ui.theme.Palette
 
 enum class Glyph {
+    More,
+    Speed,
+    Episodes,
+    Chapters,
+    Quality,
+    VideoScale,
+    MarkIntro,
+    MarkOutro,
     Home,
     Library,
     Heart,
@@ -51,6 +59,44 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
         ) {
             val p = Path()
             when (glyph) {
+                Glyph.More -> {
+                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(5f, 12f))
+                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(12f, 12f))
+                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(19f, 12f))
+                }
+                Glyph.Speed -> {
+                    p.moveTo(3f, 18f); p.cubicTo(-1f, 2f, 25f, 2f, 21f, 18f)
+                    p.moveTo(12f, 15f); p.lineTo(17f, 9f)
+                    p.moveTo(7f, 18f); p.lineTo(17f, 18f)
+                }
+                Glyph.Episodes -> {
+                    p.moveTo(5f, 3f); p.lineTo(19f, 3f)
+                    p.moveTo(3f, 7f); p.lineTo(21f, 7f); p.lineTo(21f, 21f); p.lineTo(3f, 21f); p.close()
+                    p.moveTo(10f, 11f); p.lineTo(15f, 14f); p.lineTo(10f, 17f); p.close()
+                }
+                Glyph.Chapters -> {
+                    for (row in listOf(5f, 12f, 19f)) {
+                        p.moveTo(3f, row); p.lineTo(5f, row)
+                        p.moveTo(9f, row); p.lineTo(21f, row)
+                    }
+                }
+                Glyph.Quality -> {
+                    p.moveTo(3f, 4f); p.lineTo(21f, 4f); p.lineTo(21f, 20f); p.lineTo(3f, 20f); p.close()
+                    p.moveTo(7f, 9f); p.lineTo(7f, 15f); p.moveTo(11f, 9f); p.lineTo(11f, 15f)
+                    p.moveTo(7f, 12f); p.lineTo(11f, 12f)
+                    p.moveTo(15f, 9f); p.lineTo(15f, 15f); p.cubicTo(21f, 15f, 21f, 9f, 15f, 9f)
+                }
+                Glyph.VideoScale -> {
+                    p.moveTo(9f, 3f); p.lineTo(3f, 3f); p.lineTo(3f, 9f)
+                    p.moveTo(15f, 3f); p.lineTo(21f, 3f); p.lineTo(21f, 9f)
+                    p.moveTo(3f, 15f); p.lineTo(3f, 21f); p.lineTo(9f, 21f)
+                    p.moveTo(21f, 15f); p.lineTo(21f, 21f); p.lineTo(15f, 21f)
+                }
+                Glyph.MarkIntro, Glyph.MarkOutro -> {
+                    val marker = if (glyph == Glyph.MarkIntro) 5f else 19f
+                    p.moveTo(marker, 3f); p.lineTo(marker, 21f)
+                    p.moveTo(9f, 7f); p.lineTo(16f, 12f); p.lineTo(9f, 17f); p.close()
+                }
                 Glyph.Home -> {
                     p.moveTo(3f, 10f); p.lineTo(12f, 3f); p.lineTo(21f, 10f)
                     p.moveTo(5f, 9f); p.lineTo(5f, 21f); p.lineTo(10f, 21f)

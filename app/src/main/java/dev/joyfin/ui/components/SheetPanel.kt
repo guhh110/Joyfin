@@ -61,12 +61,13 @@ internal fun SheetPanel(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             if (header != null) header()
-            else SectionTitle(title, Modifier.weight(1f).then(dragModifier))
+            else PanelTitle(title, Modifier.weight(1f).then(dragModifier))
             IconButton("关闭", Glyph.Close, onDismiss, Modifier.focusTarget("sheet:close"))
         }
         Column(
             Modifier.weight(1f, fill = false)
-                .then(if (scrollContent) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+                // Fixed clearance inside the viewport keeps first/last primary focus scales intact.
+                .then(if (scrollContent) Modifier.verticalScroll(rememberScrollState()).padding(vertical = 4.dp) else Modifier),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             content = content,
         )

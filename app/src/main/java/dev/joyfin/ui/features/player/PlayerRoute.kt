@@ -74,7 +74,7 @@ fun PlayerRoute(
     var lockControlsVisible by remember { mutableStateOf(false) }
     var lockInteraction by remember { mutableIntStateOf(0) }
     var focusReturn by remember { mutableIntStateOf(0) }
-    var panel by remember { mutableStateOf(initialPanel) }
+    var panel by remember { mutableStateOf(initialPanel?.let { if (it == PlayerPanel.Settings) PlayerPanel.More else it }) }
     var panelHistory by remember { mutableStateOf(emptyList<Pair<PlayerPanel, String>>()) }
     var panelReturnFocus by remember { mutableStateOf<String?>(null) }
     var interaction by remember { mutableIntStateOf(0) }
@@ -116,7 +116,7 @@ fun PlayerRoute(
         panelHistory = emptyList()
         panelReturnFocus = null
         subtitleSearchReturn = false
-        panel = next
+        panel = if (next == PlayerPanel.Settings) PlayerPanel.More else next
         touch()
     }
     fun navigatePanel(next: PlayerPanel) {

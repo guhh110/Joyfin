@@ -118,7 +118,7 @@ adb shell am start -S -W -n dev.joyfin/.scenario.UiScenarioActivity --es page au
 adb shell am start -S -W -n dev.joyfin/.scenario.UiScenarioActivity --es page player
 # 直接展开播放设置侧边栏
 adb shell am start -S -W -n dev.joyfin/.scenario.UiScenarioActivity --es page player-sidebar
-# 指定子面板：Audio、Subtitle、Episodes、Quality、Speed、Chapters、Versions、Skip、Advanced、PlaybackMode 等
+# 指定子面板：Audio、Subtitle、Episodes、Quality、Speed、Chapters、Versions、Skip、PlaybackMode 等
 adb shell am start -S -W -n dev.joyfin/.scenario.UiScenarioActivity --es page player-sidebar --es panel Episodes
 # 空音轨、字幕、剧集与章节，以及模拟播放错误
 adb shell am start -S -W -n dev.joyfin/.scenario.UiScenarioActivity --es page player-sidebar --es panel Audio --es scenario empty

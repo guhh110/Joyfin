@@ -18,9 +18,7 @@ internal fun ColumnScope.ServerConnectionForm(
 ) {
     val tv = LocalDeviceLayout.current.television
     if (!tv) {
-        EntryStep("01", "连接服务器")
         EntryTitle("连接媒体库")
-        EntryText("输入 Jellyfin 服务器地址，或查找同一局域网中的服务器。")
     }
     EntryTextField(
         "服务器地址",
@@ -33,8 +31,7 @@ internal fun ColumnScope.ServerConnectionForm(
         showErrorText = false,
         onSubmit = onConnect,
     )
-    EntryText("支持局域网 IP（如 192.168.1.8:8096）或公网域名反向代理", subdued = true)
-    EntryRequestFeedback(busy, error)
+    if (!busy && error != null) EntryRequestFeedback(busy = false, error = error)
     EntryButton(
         if (busy) "取消连接" else "连接服务器",
         { if (busy) onCancel() else onConnect() },
@@ -44,5 +41,4 @@ internal fun ColumnScope.ServerConnectionForm(
     )
     if (onDiscover != null) EntryButton("查找局域网服务器", onDiscover,
         Modifier.focusTarget("auth:discover"), quiet = true, enabled = !busy)
-    EntryText("端到端直连你的私有 Jellyfin 服务器，凭据仅安全保存在本地", subdued = true)
 }

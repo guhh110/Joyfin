@@ -10,9 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import dev.joyfin.playback.SeekPreviewActions
@@ -23,6 +25,7 @@ import dev.joyfin.ui.components.timeLabel
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.focusTarget
 import dev.joyfin.ui.theme.Palette
+import dev.joyfin.ui.theme.InteractionStyle
 
 @Composable
 fun SeekBar(
@@ -40,6 +43,7 @@ fun SeekBar(
     val tv = LocalDeviceLayout.current.television
     var width by remember { mutableIntStateOf(1) }
     var focused by remember { mutableStateOf(false) }
+    val activeFocus = focused && LocalWindowInfo.current.isWindowFocused
     val currentActions by rememberUpdatedState(actions)
     val knownDuration = durationMs > 0
     val draft =
@@ -116,7 +120,7 @@ fun SeekBar(
         ) {
             val y = size.height / 2
             val end = size.width
-            val trackHeight = (if (focused || preview != null) 4.dp else 3.dp).toPx()
+            val trackHeight = (if (activeFocus || preview != null) 3.dp else 2.dp).toPx()
             val radius = trackHeight / 2
 
             // 底槽
@@ -158,13 +162,10 @@ fun SeekBar(
             // Keep segment highlights inside the main track and below the playhead.
             drawSkipTimeline(skipRanges, durationMs, preview?.targetMs ?: positionMs, y, trackHeight)
 
-            // 微光滑块
-            if (focused) {
-                // 外层发光晕环
-                drawCircle(canvasText.copy(alpha = 0.16f), 10.dp.toPx(), Offset(currentX, y))
-                // 中层光圈
-                drawCircle(canvasText, 6.dp.toPx(), Offset(currentX, y))
-                // 核心纯白实心
+            // The playhead shares the neutral, thin focus outline used by buttons.
+            if (activeFocus) {
+                drawCircle(InteractionStyle.Focus, 8.dp.toPx(), Offset(currentX, y),
+                    style = Stroke(InteractionStyle.FocusWidth.toPx()))
                 drawCircle(canvasText, 3.5.dp.toPx(), Offset(currentX, y))
             } else if (preview != null) {
                 drawCircle(canvasText.copy(alpha = 0.40f), 7.dp.toPx(), Offset(currentX, y))

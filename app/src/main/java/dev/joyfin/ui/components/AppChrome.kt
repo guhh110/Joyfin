@@ -1,19 +1,12 @@
 package dev.joyfin.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -26,7 +19,6 @@ import androidx.tv.material3.Text
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.focusTarget
 import dev.joyfin.ui.model.BrowseActions
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
 
 @Composable
@@ -80,7 +72,7 @@ fun AppHeader(actions: BrowseActions, back: Boolean = false, statusBarInset: Boo
     }
 }
 
-/** Modern, refined bottom navigation for mobile with active pill indicator and smooth color animation. */
+/** Persistent mobile labels; a quiet fill carries the current destination. */
 @Composable
 fun MobileBrowseNavigation(actions: BrowseActions, active: String) {
     val destinations = listOf(
@@ -110,61 +102,39 @@ fun MobileBrowseNavigation(actions: BrowseActions, active: String) {
         ) {
             destinations.forEach { (id, label, glyph) ->
                 val current = active == id
-                val itemBgColor by animateColorAsState(
-                    targetValue = if (current) Color.White.copy(alpha = 0.12f) else Color.Transparent,
-                    animationSpec = tween(durationMillis = 180, easing = MotionTokens.Easing),
-                    label = "navTabBg",
-                )
-                val contentColor by animateColorAsState(
-                    targetValue = if (current) Palette.Text else Palette.Muted,
-                    animationSpec = tween(durationMillis = 180, easing = MotionTokens.Easing),
-                    label = "navTabContent",
-                )
+                val contentColor = Palette.Muted
 
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable {
-                            if (!current) when (id) {
-                                "home" -> actions.home()
-                                "tracking" -> actions.tracking()
-                                "library" -> actions.library(null, "媒体库")
-                                else -> actions.search()
-                            }
+                FocusSurface(
+                    onClick = {
+                        if (!current) when (id) {
+                            "home" -> actions.home()
+                            "tracking" -> actions.tracking()
+                            "library" -> actions.library(null, "媒体库")
+                            else -> actions.search()
                         }
-                        .padding(vertical = 4.dp)
+                    },
+                    modifier = Modifier.weight(1f)
                         .semantics {
                             role = Role.Tab
                             selected = current
                         },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    selected = current, transparent = true,
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .width(56.dp)
-                            .height(30.dp)
-                            .background(itemBgColor, RoundedCornerShape(15.dp)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        AppIcon(glyph, color = contentColor)
+                    Column(Modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.width(56.dp).height(30.dp), contentAlignment = Alignment.Center) {
+                            AppIcon(glyph, color = contentColor)
+                        }
+                        Text(label, color = contentColor, fontSize = 11.sp, lineHeight = 15.sp,
+                            fontWeight = FontWeight.Medium, maxLines = 1)
                     }
-                    Text(
-                        text = label,
-                        color = contentColor,
-                        fontSize = 11.sp,
-                        lineHeight = 15.sp,
-                        fontWeight = if (current) FontWeight.SemiBold else FontWeight.Medium,
-                        maxLines = 1,
-                    )
                 }
             }
         }
     }
 }
 
-/** Modern segmented pill & filter chip; independent white outline carries TV focus without underline clash. */
+/** A quiet current-value fill and independent thin focus outline. */
 @Composable
 fun TextTab(
     text: String,
@@ -175,8 +145,6 @@ fun TextTab(
     compact: Boolean = false,
 ) {
     val active = selected
-    val tv = LocalDeviceLayout.current.television
-    val pillShape = androidx.compose.foundation.shape.RoundedCornerShape(if (compact) 14.dp else 20.dp)
     FocusSurface(
         onClick,
         modifier
@@ -186,23 +154,11 @@ fun TextTab(
                 this.selected = active
             },
         enabled = enabled,
+        selected = active,
         transparent = true,
-        focusedScale = MotionTokens.FixedScale,
     ) {
         Box(
-            modifier = Modifier
-                .then(
-                    if (active) {
-                        Modifier
-                            .background(if (tv) Palette.Selected else Color(0xFF1B202D), pillShape)
-                            .border(0.5.dp, if (tv) Palette.Accent.copy(alpha = .4f) else Palette.Line, pillShape)
-                    } else if (compact) {
-                        Modifier
-                            .background(Color(0xFF0F1118), pillShape)
-                            .border(0.5.dp, Color(0xFF1A1C24), pillShape)
-                    } else Modifier
-                )
-                .padding(
+            modifier = Modifier.padding(
                     horizontal = if (compact) 10.dp else 16.dp,
                     vertical = if (compact) 6.dp else 8.dp,
                 ),
@@ -210,9 +166,9 @@ fun TextTab(
         ) {
             Text(
                 text,
-                color = if (active && tv) Palette.Accent else if (active) Palette.Text else Palette.Muted,
+                color = if (!enabled) Palette.Muted else Palette.Text,
                 fontSize = if (compact) 12.sp else 14.sp,
-                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

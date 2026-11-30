@@ -78,7 +78,7 @@ internal fun MobileMovieDetailLayout(
                             if (media?.favorite == true) "已收藏" else "收藏",
                             actions.favorite,
                             Modifier.width(favoriteWidth).fillMaxHeight(),
-                            icon = if (media?.favorite == true) Glyph.Check else Glyph.Heart,
+                            icon = Glyph.Heart,
                             selected = media?.favorite == true,
                             enabled = ui.ready && media != null,
                             loading = ui.favoriteBusy,

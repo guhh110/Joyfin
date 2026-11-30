@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
+import dev.joyfin.ui.interaction.actionVisualFeedback
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -100,12 +101,11 @@ internal fun EntryTextField(
         Row(
             Modifier.fillMaxWidth()
                 .heightIn(min = 52.dp)
-                .clip(shape)
+                .actionVisualFeedback(focused = focused, enabled = enabled, borderOnly = true, shape = shape)
                 .background(androidx.compose.ui.graphics.Color(0xFF12151F))
                 .border(
-                    if (focused) 1.5.dp else 0.5.dp,
-                    if (focused) androidx.compose.ui.graphics.Color.White
-                    else if (error != null) Palette.Error.copy(alpha = .8f)
+                    0.5.dp,
+                    if (error != null) Palette.Error.copy(alpha = .8f)
                     else Palette.Line,
                     shape,
                 ),
@@ -213,12 +213,8 @@ internal fun EntryTextField(
                     visibilityModifier
                         .size(48.dp)
                         .onFocusChanged { eyeFocused = it.isFocused }
-                        .border(
-                            1.dp,
-                            if (eyeFocused) canvasText
-                            else androidx.compose.ui.graphics.Color.Transparent,
-                            shape,
-                        )
+                        .actionVisualFeedback(focused = eyeFocused, enabled = enabled,
+                            transparent = true, shape = shape)
                         .focusTarget("auth:password-visibility", enabled || tv)
                         .semantics {
                             contentDescription = if (revealed) "隐藏密码" else "显示密码"

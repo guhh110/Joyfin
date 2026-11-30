@@ -15,16 +15,16 @@ object Palette {
     val Background: Color @Composable @ReadOnlyComposable get() = if (tv) CinemaStyle.Background else Color(0xFF0B0B0D)
     val Surface: Color @Composable @ReadOnlyComposable get() = if (tv) CinemaStyle.Surface else Color(0xFF19191D)
     val Elevated: Color @Composable @ReadOnlyComposable get() = if (tv) Color(0xFF1B252B) else Color(0xFF29292F)
-    val Text: Color @Composable @ReadOnlyComposable get() = if (tv) Color(0xFFECEEEB) else Color(0xFFF4F4F6)
-    val Muted: Color @Composable @ReadOnlyComposable get() = if (tv) CinemaStyle.Muted else Color(0xFFA6A6AF)
-    val Selected: Color @Composable @ReadOnlyComposable get() = if (tv) Color(0xFF102B25) else Color(0xFF2B2B31)
-    val Pressed: Color @Composable @ReadOnlyComposable get() = if (tv) Color(0xFF26332F) else Color(0xFF34343A)
+    val Text = InteractionStyle.Content
+    val Muted = InteractionStyle.Secondary
+    val Selected = InteractionStyle.SelectionSurface
+    val Pressed = Color(0xFF303136)
     val Line = Color(0x1AFFFFFF)
     val BorderSubtle = Color(0x1FFFFFFF)
-    val BorderFocus = Color(0xFFF4F4F6)
+    val BorderFocus = InteractionStyle.Focus
     val TrackBackground = Color(0x26FFFFFF)
     val Error = Color(0xFFE2E2E8)
-    val Accent: Color @Composable @ReadOnlyComposable get() = if (tv) CinemaStyle.Accent else Text
+    val Accent = InteractionStyle.Selection
     private val tv: Boolean @Composable @ReadOnlyComposable get() = LocalDeviceLayout.current.television
 }
 

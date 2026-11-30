@@ -17,14 +17,15 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import dev.joyfin.data.PlaybackQuality
 import dev.joyfin.playback.PlayerUiState
+import dev.joyfin.playback.PlayerActions
+import dev.joyfin.data.PlayerToolbarAction
 import dev.joyfin.ui.components.*
-import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.focusTarget
-import dev.joyfin.ui.theme.MotionTokens
 import dev.joyfin.ui.theme.Palette
 
 @Composable
-internal fun PlayerSettingsContent(ui: PlayerUiState, onPanel: (PlayerPanel) -> Unit) {
+internal fun PlayerSettingsContent(ui: PlayerUiState, actions: PlayerActions,
+    onPanel: (PlayerPanel) -> Unit, onDismiss: () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PlayerSettingsGroup {
             PlayerSettingRow("画质", if (ui.bitrate == PlaybackQuality.ORIGINAL) "原画" else "${ui.bitrate / 1_000_000f} Mbps",
@@ -34,47 +35,53 @@ internal fun PlayerSettingsContent(ui: PlayerUiState, onPanel: (PlayerPanel) -> 
                 ?: ui.subtitles.firstOrNull { it.index == ui.subtitleIndex }?.title ?: "关闭",
                 Modifier.focusTarget("player:settings-subtitle")) { onPanel(PlayerPanel.Subtitle) }
             SettingDivider()
-            PlayerSettingRow("画面缩放", ui.videoScaleMode.label,
-                Modifier.focusTarget("player:settings-video-scale")) { onPanel(PlayerPanel.VideoScale) }
-            SettingDivider()
             PlayerSettingRow("音轨", ui.audio.firstOrNull { it.index == ui.audioIndex }?.title ?: "默认",
-                Modifier.focusTarget("player:settings-audio")) { onPanel(PlayerPanel.Audio) }
-            SettingDivider()
-            PlayerSettingRow("音频输出", ui.audioOutputMode.label,
-                Modifier.focusTarget("player:settings-audio-output")) { onPanel(PlayerPanel.AudioOutput) }
+                Modifier.focusTarget("player:settings-audio"), enabled = PlayerToolbarAction.AUDIO.enabled(ui)) { onPanel(PlayerPanel.Audio) }
         }
         PlayerSettingsGroup {
-            PlayerSettingRow("播放速度", "${ui.speed.toString().removeSuffix(".0")}×",
+            PlayerSettingRow("倍速", "${ui.speed.toString().removeSuffix(".0")}×",
                 Modifier.focusTarget("player:settings-speed")) { onPanel(PlayerPanel.Speed) }
             SettingDivider()
-            PlayerSettingRow("章节", "${ui.navigation.chapters.size} 个章节",
-                Modifier.focusTarget("player:settings-chapters")) { onPanel(PlayerPanel.Chapters) }
+            PlayerSettingRow("画面缩放", ui.videoScaleMode.label,
+                Modifier.focusTarget("player:settings-video-scale")) { onPanel(PlayerPanel.VideoScale) }
+            if (PlayerToolbarAction.EPISODES.enabled(ui)) {
+                SettingDivider()
+                PlayerSettingRow("选集", modifier = Modifier.focusTarget("player:settings-episodes")) { onPanel(PlayerPanel.Episodes) }
+            }
+            if (ui.nextItem != null) {
+                SettingDivider()
+                PlayerSettingRow("下一集", ui.nextItem.label, Modifier.focusTarget("player:settings-next"),
+                    enabled = PlayerToolbarAction.NEXT.enabled(ui), endIcon = Glyph.Next) {
+                    actions.nextNow()
+                    onDismiss()
+                }
+            }
+            if (ui.navigation.chapters.isNotEmpty() && ui.navigation.timelineAvailable) {
+                SettingDivider()
+                PlayerSettingRow("章节", "${ui.navigation.chapters.size}",
+                    Modifier.focusTarget("player:settings-chapters"), enabled = PlayerToolbarAction.CHAPTERS.enabled(ui)) { onPanel(PlayerPanel.Chapters) }
+            }
+        }
+        PlayerSettingsGroup {
+            PlayerSettingRow("音频输出", ui.audioOutputMode.label,
+                Modifier.focusTarget("player:settings-audio-output")) { onPanel(PlayerPanel.AudioOutput) }
             SettingDivider()
             PlayerSettingRow("片头与片尾", if (ui.navigation.preferences.automatic) "自动跳过" else "手动跳过",
                 Modifier.focusTarget("player:settings-skip")) { onPanel(PlayerPanel.Skip) }
         }
         PlayerSettingsGroup {
-            PlayerSettingRow("高级设置", modifier = Modifier.focusTarget("player:settings-advanced")) {
-                onPanel(PlayerPanel.Advanced)
+            PlayerSettingRow("媒体版本", ui.versions.firstOrNull { it.id == ui.sourceId }?.title ?: "当前版本",
+                Modifier.focusTarget("player:settings-versions")) { onPanel(PlayerPanel.Versions) }
+            SettingDivider()
+            PlayerSettingRow("播放方式", if (ui.compatible) "兼容转码" else "自动",
+                Modifier.focusTarget("player:settings-playback-mode")) { onPanel(PlayerPanel.PlaybackMode) }
+            SettingDivider()
+            PlayerSettingRow("自定义控制栏",
+                modifier = Modifier.focusTarget("player:settings-toolbar")) { onPanel(PlayerPanel.Toolbar) }
+            SettingDivider()
+            PlayerSettingRow("播放诊断", modifier = Modifier.focusTarget("player:settings-diagnostics")) {
+                onPanel(PlayerPanel.Diagnostics)
             }
-        }
-    }
-}
-
-@Composable
-internal fun PlayerAdvancedSettings(ui: PlayerUiState, onPanel: (PlayerPanel) -> Unit) {
-    PlayerSettingsGroup {
-        PlayerSettingRow("媒体版本", ui.versions.firstOrNull { it.id == ui.sourceId }?.title ?: "当前版本",
-            Modifier.focusTarget("player:settings-versions")) { onPanel(PlayerPanel.Versions) }
-        SettingDivider()
-        PlayerSettingRow("播放方式", if (ui.compatible) "兼容转码" else "自动",
-            Modifier.focusTarget("player:settings-playback-mode")) { onPanel(PlayerPanel.PlaybackMode) }
-        SettingDivider()
-        PlayerSettingRow("自定义控制栏", ui.toolbar.pinned.joinToString(" · ") { it.label },
-            Modifier.focusTarget("player:settings-toolbar")) { onPanel(PlayerPanel.Toolbar) }
-        SettingDivider()
-        PlayerSettingRow("播放诊断", modifier = Modifier.focusTarget("player:settings-diagnostics")) {
-            onPanel(PlayerPanel.Diagnostics)
         }
     }
 }
@@ -102,8 +109,8 @@ internal fun PlayerSettingRow(
     onClick: () -> Unit,
 ) {
     FocusSurface(onClick, modifier.fillMaxWidth()
-        .heightIn(min = if (LocalDeviceLayout.current.television) 44.dp else 48.dp),
-        enabled = enabled, transparent = true, focusedScale = MotionTokens.FixedScale) {
+        .heightIn(min = 48.dp),
+        enabled = enabled, transparent = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(title, Modifier.width(96.dp), color = if (enabled) Palette.Text else Palette.Muted,

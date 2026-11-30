@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.joyfin.playback.PlayerActions
 import dev.joyfin.playback.PlayerUiState
+import dev.joyfin.data.PlayerToolbarAction
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.interaction.focusTarget
 
@@ -29,6 +30,17 @@ internal fun PlaybackSkipSettings(ui: PlayerUiState, actions: PlayerActions) {
                 }
             }
             PlayerSettingsGroup {
+                PlayerSettingRow("标记片头结束", timeLabel(ui.positionMs),
+                    Modifier.focusTarget("player:skip-mark-intro"),
+                    enabled = PlayerToolbarAction.MARK_INTRO.enabled(ui), endIcon = Glyph.MarkIntro,
+                    onClick = actions.markIntroEnd)
+                SettingDivider()
+                PlayerSettingRow("标记片尾开始", timeLabel(ui.positionMs),
+                    Modifier.focusTarget("player:skip-mark-outro"),
+                    enabled = PlayerToolbarAction.MARK_OUTRO.enabled(ui), endIcon = Glyph.MarkOutro,
+                    onClick = actions.markOutroStart)
+            }
+            PlayerSettingsGroup {
                 PlayerSettingRow("片头结束", if (prefs.introDurationMs > 0) timeLabel(prefs.introDurationMs) else "未设置",
                     Modifier.focusTarget("player:skip-clear-intro"), enabled = prefs.introDurationMs > 0,
                     endIcon = Glyph.Close) {
@@ -43,7 +55,7 @@ internal fun PlaybackSkipSettings(ui: PlayerUiState, actions: PlayerActions) {
                 }
                 SettingDivider()
                 PlayerSettingRow("撤销上次标记", modifier = Modifier.focusTarget("player:settings-undo-mark"),
-                    enabled = nav.canUndoMark && !ui.loading && !ui.subtitleApplying, endIcon = Glyph.Back,
+                    enabled = PlayerToolbarAction.UNDO_MARK.enabled(ui), endIcon = Glyph.Back,
                     onClick = actions.undoMark)
             }
             if (nav.preferenceScope.isNotBlank()) Caption(nav.preferenceScope, maxLines = 2)

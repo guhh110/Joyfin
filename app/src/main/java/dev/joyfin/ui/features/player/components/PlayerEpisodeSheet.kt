@@ -151,7 +151,7 @@ internal fun PlayerEpisodeSheet(
                                 jumpIndex = group.start; jumpEvent++; groupsOpen = false
                             }, Modifier.fillMaxWidth().heightIn(min = 48.dp).focusTarget("player:episode-group:$i"),
                                 selected = group == activeGroup, transparent = true,
-                                focusedScale = dev.joyfin.ui.theme.MotionTokens.FixedScale) {
+                                ) {
                                 Text(group.label.removeSuffix(" 集"), Modifier.padding(horizontal = 6.dp, vertical = 12.dp),
                                     color = Palette.Text, fontSize = 14.sp, maxLines = 1, textAlign = TextAlign.Center)
                             }
@@ -194,7 +194,7 @@ internal fun PlayerEpisodeSheet(
                             val selected = row.id == if (episodes) ui.itemId else ui.selectedSeasonId
                             ChoiceRow(if (episodes) row.label else row.name, Modifier.focusTarget(panel.choiceKey(row.id)),
                                 subtitle = if (!episodes) "" else if (selected) "正在播放" else if (row.played) "已看" else "",
-                                selected = selected, leading = if (episodes) ({ EpisodeNumber(row, selected) }) else null) {
+                                selected = selected, leading = if (episodes) ({ EpisodeNumber(row) }) else null) {
                                 if (episodes) { onDismiss(); actions.selectEpisode(row) }
                                 else { actions.selectSeason(row.id); onPanel(PlayerPanel.Episodes) }
                             }
@@ -209,7 +209,7 @@ internal fun PlayerEpisodeSheet(
 @Composable
 private fun EpisodeSheetHeading(title: String, count: String?, loading: Boolean, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        SectionTitle(title)
+        PanelTitle(title)
         if (count != null) Row(verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Caption(count, maxLines = 1)
@@ -219,11 +219,10 @@ private fun EpisodeSheetHeading(title: String, count: String?, loading: Boolean,
 }
 
 @Composable
-private fun EpisodeNumber(episode: Media, selected: Boolean) {
+private fun EpisodeNumber(episode: Media) {
     Box(Modifier.size(36.dp)
-        .background(if (selected) Palette.Text else Palette.Elevated, RoundedCornerShape(10.dp)),
+        .background(Palette.Elevated, RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center) {
-        if (selected) AppIcon(Glyph.Play, Modifier.size(18.dp), color = Palette.Background)
-        else Caption(episode.episode.toString(), color = Palette.Text)
+        Caption(episode.episode.toString(), color = Palette.Text)
     }
 }

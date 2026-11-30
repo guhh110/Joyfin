@@ -282,7 +282,7 @@ private fun TvMovieActions(
                 }
                 .onFocusChanged { if (it.isFocused) onFocused("favorite") }
                 .focusTarget("favorite"),
-            icon = if (media?.favorite == true) Glyph.Check else Glyph.Heart,
+            icon = Glyph.Heart,
             selected = media?.favorite == true,
             enabled = ui.ready && media != null,
             loading = ui.favoriteBusy,
