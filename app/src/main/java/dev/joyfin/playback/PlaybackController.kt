@@ -159,6 +159,7 @@ class PlaybackController(
                     ui.canSeek &&
                         player.isCurrentMediaItemSeekable &&
                         !ui.loading &&
+                        !ui.subtitleApplying && !ui.subtitleSearchOpen && ui.nextSeconds == 0 &&
                         ui.error == null,
                 )
             },

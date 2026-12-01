@@ -74,6 +74,7 @@ fun PlayerRoute(
     var lockControlsVisible by remember { mutableStateOf(false) }
     var lockInteraction by remember { mutableIntStateOf(0) }
     var focusReturn by remember { mutableIntStateOf(0) }
+    var seekConfirmKey by remember { mutableStateOf<Key?>(null) }
     var panel by remember { mutableStateOf(initialPanel?.let { if (it == PlayerPanel.Settings) PlayerPanel.More else it }) }
     var panelHistory by remember { mutableStateOf(emptyList<Pair<PlayerPanel, String>>()) }
     var panelReturnFocus by remember { mutableStateOf<String?>(null) }
@@ -264,6 +265,11 @@ fun PlayerRoute(
         }
         Box(
             Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+                // Confirmation must not leak its key-up into the focused play/pause button.
+                if (event.key == seekConfirmKey) {
+                    if (event.type == KeyEventType.KeyUp) seekConfirmKey = null
+                    return@onPreviewKeyEvent true
+                }
                 if (locked) return@onPreviewKeyEvent false
                 if (event.type == KeyEventType.KeyUp &&
                     (event.key == Key.DirectionLeft || event.key == Key.DirectionRight) &&
@@ -275,11 +281,7 @@ fun PlayerRoute(
                     when (event.key) {
                         Key.DirectionLeft,
                         Key.DirectionRight ->
-                            if (
-                                ui.seekPreview.input == SeekInput.REMOTE &&
-                                    (ui.seekPreview.requiresConfirmation || !visible ||
-                                        focusMemory?.target?.invoke() == "player:progress")
-                            ) {
+                            if (ui.seekPreview.input == SeekInput.REMOTE) {
                                 if (event.nativeKeyEvent.repeatCount == 0)
                                     actions.preview.remoteDown(if (event.key == Key.DirectionLeft) -1 else 1)
                                 if (visible) touch()
@@ -287,10 +289,11 @@ fun PlayerRoute(
                             }
                         Key.DirectionCenter,
                         Key.Enter ->
-                            if (ui.seekPreview.input == SeekInput.REMOTE &&
-                                (ui.seekPreview.requiresConfirmation || ui.seekPreview.remoteStepMs != null &&
-                                    (!visible || focusMemory?.target?.invoke() == "player:progress"))) {
-                                if (event.nativeKeyEvent.repeatCount == 0) actions.preview.commit()
+                            if (ui.seekPreview.input == SeekInput.REMOTE) {
+                                if (event.nativeKeyEvent.repeatCount == 0) {
+                                    seekConfirmKey = event.key
+                                    actions.preview.commit()
+                                }
                                 if (visible) touch()
                                 return@onPreviewKeyEvent true
                             }
@@ -363,8 +366,11 @@ fun PlayerRoute(
                     },
                 )
             }
-            ui.seekPreview?.takeUnless { locked }?.let { preview ->
-                SeekTooltip(preview, Modifier.align(Alignment.Center).offset(y = (-100).dp))
+            ui.seekPreview?.takeIf { !locked && !showControls && panel == null &&
+                !ui.subtitleSearchOpen && ui.error == null && ui.nextSeconds == 0 }?.let { preview ->
+                Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(horizontal = 24.dp, vertical = 32.dp)) {
+                    SeekTooltip(preview)
+                }
             }
             deviceGestures.level?.takeIf { deviceGesturesEnabled }?.let { level ->
                 PlayerDeviceGestureFeedback(level, Modifier.align(Alignment.Center).safeDrawingPadding())

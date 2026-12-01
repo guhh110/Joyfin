@@ -257,12 +257,102 @@ class PlayerLayoutTest {
     @Test fun tvSeekPreviewCanBeCancelledAndConfirmed() = withPlayer(tv = true) {
         compose.onNodeWithTag("player:progress").performSemanticsAction(SemanticsActions.RequestFocus)
         compose.onNodeWithTag("player:progress").performKeyInput { keyDown(Key.DirectionRight) }
-        compose.onNodeWithText("02:10").assertExists()
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("02:10")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
         compose.onNodeWithTag("player:progress").performKeyInput { keyUp(Key.DirectionRight) }
         compose.onNodeWithText("02:00").assertExists()
         compose.onNodeWithTag("player:progress").performKeyInput { keyDown(Key.DirectionRight); pressKey(Key.DirectionCenter); keyUp(Key.DirectionRight) }
         compose.onNodeWithText("02:10").assertExists()
+    }
+
+    @Test fun mobileSkipButtonCommitsImmediatelyAndLeavesPlaybackPaused() = withPlayer {
+        compose.onNodeWithTag("player:forward").performTouchInput { click() }
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("02:10")
+        compose.onNodeWithTag("seek:delta", useUnmergedTree = true).assertTextEquals("+10s")
+        compose.onNodeWithContentDescription("继续播放").assertIsDisplayed()
+        compose.onNodeWithTag("seek-preview").assertContentDescriptionEquals("已跳转，02:10，前进 10 秒")
+        compose.onNodeWithText("松手跳转").assertDoesNotExist()
+        compose.onNodeWithText("已跳转").assertDoesNotExist()
+        compose.waitUntil(3000) { compose.onAllNodesWithTag("seek-preview").fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithTag("player:position").assertTextEquals("02:10")
+    }
+
+    @Test fun tvReleasedPreviewCanConfirmWithoutTogglingFocusedPlayButton() = withPlayer(tv = true) {
+        compose.onNodeWithTag("player:forward").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithTag("player:forward").performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("02:10")
+        compose.onNodeWithTag("player:toggle").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithTag("player:toggle").performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.onNodeWithContentDescription("继续播放").assertIsDisplayed()
+        compose.onNodeWithTag("seek-preview").assertContentDescriptionEquals("已跳转，02:10，前进 10 秒")
+    }
+
+    @Test fun tvPreviewAtControlsDoesNotMoveTransportOrProgressAndHasNoTutorial() = withPlayer(tv = true) {
+        val toggle = compose.onNodeWithTag("player:toggle").fetchSemanticsNode().boundsInRoot
+        val progress = compose.onNodeWithTag("player:progress").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("player:progress").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithTag("player:progress").performKeyInput { keyDown(Key.DirectionRight) }
+        val overlay = compose.onNodeWithTag("seek-preview").fetchSemanticsNode().boundsInRoot
+        assertTrue(overlay.top >= toggle.bottom)
+        assertTrue(overlay.bottom <= progress.top)
+        assertEquals(progress, compose.onNodeWithTag("player:progress").fetchSemanticsNode().boundsInRoot)
+        compose.onNodeWithText("停止操作 1 秒后跳转 · 返回取消").assertDoesNotExist()
+        compose.onNodeWithTag("player:progress").performKeyInput { keyUp(Key.DirectionRight) }
+    }
+
+    @Test fun narrowLargeFontPreviewDoesNotOverlapDurationOrLeaveScreen() = withPlayer(fontScale = 2f, widthDp = 360,
+        initial = fixture.copy(durationMs = 36_000_000, positionMs = 7_200_000)) {
+        val progress = compose.onNodeWithTag("player:progress").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("player:forward").performClick()
+        val overlay = compose.onNodeWithTag("seek-preview").fetchSemanticsNode().boundsInRoot
+        val duration = compose.onNodeWithTag("player:duration").fetchSemanticsNode().boundsInRoot
+        assertTrue(overlay.left >= 0)
+        assertTrue(overlay.right <= duration.left)
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("2:00:10").assertIsDisplayed()
+        compose.onNodeWithTag("seek:delta", useUnmergedTree = true).assertIsDisplayed()
+        assertEquals(progress, compose.onNodeWithTag("player:progress").fetchSemanticsNode().boundsInRoot)
+    }
+
+    @Test fun mobileDoubleTapSkipsImmediatelyWithoutShowingControlTutorial() = withPlayer {
+        compose.onNodeWithTag("player:surface").performTouchInput {
+            doubleClick(androidx.compose.ui.geometry.Offset(width * .8f, height * .3f))
+        }
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("02:10")
+        compose.onNodeWithTag("seek-preview").assertContentDescriptionEquals("已跳转，02:10，前进 10 秒")
+        compose.onNodeWithContentDescription("继续播放").assertIsDisplayed()
+    }
+
+    @Test fun tvHoldReleaseAutomaticallyCommitsWithoutConfirmation() = withPlayer(tv = true) {
+        compose.onNodeWithTag("player:progress").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithTag("player:progress").performKeyInput { keyDown(Key.DirectionRight) }
+        compose.onNodeWithTag("seek:target", useUnmergedTree = true).assertTextEquals("02:10")
+        // Controller repeat delays run on the activity dispatcher, not the Compose clock.
+        compose.waitUntil(3000) {
+            compose.onAllNodesWithTag("seek:delta", useUnmergedTree = true).fetchSemanticsNodes()
+                .any { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text != "+10s" }
+        }
+        compose.onNodeWithTag("player:progress").performKeyInput { keyUp(Key.DirectionRight) }
+        compose.waitUntil(3000) { compose.onAllNodesWithTag("seek-preview").fetchSemanticsNodes().isEmpty() }
+        val text = compose.onNodeWithTag("player:position").fetchSemanticsNode()
+            .config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text
+        assertTrue(text != "02:00" && text != "02:10")
+        compose.onNodeWithContentDescription("继续播放").assertIsDisplayed()
+    }
+
+    @Test fun hiddenControlsKeepSeekFeedbackAtBottomWithoutStealingFocus() = withPlayer(tv = true,
+        initial = fixture.copy(playing = true)) {
+        compose.mainClock.advanceTimeBy(5000)
+        compose.onNodeWithTag("player:toggle").assertDoesNotExist()
+        compose.onNodeWithTag("player:surface").performKeyInput { keyDown(Key.DirectionRight) }
+        val overlay = compose.onNodeWithTag("seek-preview").fetchSemanticsNode().boundsInRoot
+        val screen = compose.onNodeWithTag("player:surface").fetchSemanticsNode().boundsInRoot
+        assertTrue(overlay.top > screen.height * .7f)
+        assertTrue(overlay.bottom < screen.bottom)
+        compose.onNodeWithTag("player:surface").assertIsFocused()
+        compose.onNodeWithTag("player:toggle").assertDoesNotExist()
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+        compose.onNodeWithTag("player:surface").performKeyInput { keyUp(Key.DirectionRight) }
+        compose.onNodeWithTag("seek-preview").assertDoesNotExist()
     }
 
     @Test fun mobileTimelineDragCommitsPosition() = withPlayer {

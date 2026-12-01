@@ -66,7 +66,7 @@ internal fun ScenarioPlayer(scenario: Scenario, initialPanel: PlayerPanel?, skip
         SeekPreviewController(scope,
             { SeekEnvironment(ui.positionMs, ui.durationMs, ui.canSeek && ui.error == null && !ui.loading) },
             { ui = ui.copy(seekPreview = it) },
-            { ui = ui.copy(positionMs = it, seekPreview = null) })
+            { ui = ui.copy(positionMs = it) })
     }
     DisposableEffect(seek) { onDispose { seek.cancel() } }
     LaunchedEffect(ui.playing) {

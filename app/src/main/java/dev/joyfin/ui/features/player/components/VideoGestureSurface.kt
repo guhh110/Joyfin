@@ -138,9 +138,9 @@ internal fun BoxScope.VideoGestureSurface(
                     onDoubleTap = if (!locked && !tv) { offset ->
                         val width = size.width.toFloat()
                         if (seekEnabled && offset.x < width * 0.42f) {
-                            currentActions.adjust(-10_000)
+                            currentActions.skipBy(-10_000)
                         } else if (seekEnabled && offset.x > width * 0.58f) {
-                            currentActions.adjust(10_000)
+                            currentActions.skipBy(10_000)
                         } else {
                             confirm()
                         }

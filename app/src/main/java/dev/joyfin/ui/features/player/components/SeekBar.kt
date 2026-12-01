@@ -7,6 +7,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
@@ -15,6 +17,7 @@ import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import dev.joyfin.playback.SeekPreviewActions
@@ -51,9 +54,18 @@ fun SeekBar(
     val fraction = if (knownDuration) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val rangeDescription = if (knownDuration) skipTimelineDescription(skipRanges) else ""
     Column(modifier) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Caption(timeLabel(preview?.targetMs ?: positionMs), color = canvasText)
-            Caption(if (knownDuration) timeLabel(durationMs) else "--:--")
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+            // Narrow/large-font surfaces reserve a second line before seeking, avoiding reflow.
+            val rowHeight = (if (maxWidth / fontScale < 280.dp) 60.dp else 36.dp) * fontScale
+            Row(Modifier.fillMaxWidth().heightIn(min = rowHeight),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.weight(1f)) {
+                    if (preview != null) SeekTooltip(preview)
+                    else Caption(timeLabel(positionMs), Modifier.testTag("player:position"), color = canvasText)
+                }
+                Caption(if (knownDuration) timeLabel(durationMs) else "--:--", Modifier.testTag("player:duration"))
+            }
         }
         Canvas(
             Modifier.fillMaxWidth()
@@ -64,7 +76,7 @@ fun SeekBar(
                     contentDescription = listOf("播放进度", rangeDescription).filter { it.isNotBlank() }.joinToString("，")
                     if (!enabled || !knownDuration) disabled()
                     progressBarRangeInfo =
-                        if (knownDuration) ProgressBarRangeInfo(fraction, 0f..1f)
+                        if (knownDuration) ProgressBarRangeInfo(draft ?: fraction, 0f..1f)
                         else ProgressBarRangeInfo.Indeterminate
                     if (enabled && durationMs > 0)
                         setProgress {

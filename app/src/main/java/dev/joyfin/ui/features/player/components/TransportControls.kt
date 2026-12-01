@@ -24,7 +24,7 @@ fun TransportControls(ui: PlayerUiState, actions: PlayerActions, onInteraction: 
                 enabled && ui.canSeek,
                 {
                     onInteraction()
-                    actions.preview.adjust(-10_000)
+                    if (tv) actions.preview.adjust(-10_000) else actions.preview.skipBy(-10_000)
                 },
                 Modifier.focusTarget("player:rewind", tv || (enabled && ui.canSeek)),
             )
@@ -43,7 +43,7 @@ fun TransportControls(ui: PlayerUiState, actions: PlayerActions, onInteraction: 
                 enabled && ui.canSeek,
                 {
                     onInteraction()
-                    actions.preview.adjust(10_000)
+                    if (tv) actions.preview.adjust(10_000) else actions.preview.skipBy(10_000)
                 },
                 Modifier.focusTarget("player:forward", tv || (enabled && ui.canSeek)),
             )

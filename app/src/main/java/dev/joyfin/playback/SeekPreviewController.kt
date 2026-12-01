@@ -7,6 +7,7 @@ enum class SeekInput {
     REMOTE,
     SWIPE,
     TIMELINE,
+    TAP,
 }
 
 data class SeekPreviewState(
@@ -15,7 +16,6 @@ data class SeekPreviewState(
     val input: SeekInput,
     val active: Boolean = true,
     val remoteStepMs: Long? = null,
-    val requiresConfirmation: Boolean = false,
 ) {
     val deltaMs: Long
         get() = targetMs - baseMs
@@ -32,6 +32,7 @@ data class SeekPreviewActions(
     val cancel: () -> Unit,
     val remoteDown: (Int) -> Unit = { adjust(it * 10_000L) },
     val remoteUp: (Int) -> Unit = {},
+    val skipBy: (Long) -> Unit = { adjust(it); commit() },
 )
 
 class SeekPreviewController(
@@ -55,6 +56,7 @@ class SeekPreviewController(
             ::cancel,
             ::remoteDown,
             ::remoteUp,
+            ::skipBy,
         )
 
     private fun show(value: SeekPreviewState?) {
@@ -76,7 +78,7 @@ class SeekPreviewController(
     }
 
     fun adjust(deltaMs: Long) {
-        if (!environment().allowed) {
+        if (!allowed()) {
             cancel()
             return
         }
@@ -86,10 +88,30 @@ class SeekPreviewController(
         remoteDirection = 0
         val value = requireNotNull(state)
         show(
-            value.copy(targetMs = (value.targetMs + deltaMs).coerceIn(0, environment().durationMs),
-                remoteStepMs = null, requiresConfirmation = false),
+            value.copy(targetMs = shifted(value.targetMs, deltaMs), remoteStepMs = null),
         )
         scheduleCommit()
+    }
+
+    private fun allowed(): Boolean = environment().let { it.allowed && it.durationMs > 0 }
+
+    private fun shifted(baseMs: Long, deltaMs: Long): Long {
+        val duration = environment().durationMs.coerceAtLeast(0)
+        val base = baseMs.coerceIn(0, duration)
+        return base + deltaMs.coerceIn(-base, duration - base)
+    }
+
+    /** Touch buttons/double taps execute immediately; only the feedback is accumulated. */
+    fun skipBy(deltaMs: Long) {
+        if (!allowed()) { cancel(); return }
+        timer?.cancel()
+        remoteDirection = 0
+        val previous = state?.takeIf { !it.active && it.input == SeekInput.TAP }
+        val position = previous?.targetMs ?: environment().positionMs.coerceIn(0, environment().durationMs)
+        val target = shifted(position, deltaMs)
+        show(SeekPreviewState(previous?.baseMs ?: position, target, SeekInput.TAP, active = false))
+        if (target != position) seek(target)
+        clearFeedbackAfter(800)
     }
 
     /** Own the repeat clock so different remotes' native repeat rates behave identically. */
@@ -105,17 +127,16 @@ class SeekPreviewController(
             if (!begin(SeekInput.REMOTE)) return
         timer?.cancel()
         remoteDirection = direction
-        fun step(stepMs: Long, repeated: Boolean) {
+        fun step(stepMs: Long) {
             val value = requireNotNull(state)
             show(value.copy(
-                targetMs = (value.targetMs + direction * stepMs).coerceIn(0, environment().durationMs),
+                targetMs = shifted(value.targetMs, direction * stepMs),
                 remoteStepMs = stepMs,
-                requiresConfirmation = value.requiresConfirmation || repeated,
             ))
         }
-        step(10_000, false)
+        step(10_000)
         timer = scope.launch {
-            var heldMs = 500L
+            var heldMs = 300L
             delay(heldMs)
             while (isActive && remoteDirection == direction) {
                 val current = environment()
@@ -124,12 +145,12 @@ class SeekPreviewController(
                     return@launch
                 }
                 step(when {
-                    heldMs >= 3000 -> 60_000
-                    heldMs >= 1500 -> 30_000
+                    heldMs >= 1800 -> 60_000
+                    heldMs >= 900 -> 30_000
                     else -> 10_000
-                }, true)
-                delay(250)
-                heldMs += 250
+                })
+                delay(150)
+                heldMs += 150
             }
         }
     }
@@ -141,29 +162,29 @@ class SeekPreviewController(
         remoteDirection = 0
         val value = state?.takeIf { it.active && it.input == SeekInput.REMOTE } ?: return
         show(value.copy(remoteStepMs = null))
-        if (!value.requiresConfirmation) scheduleCommit()
+        scheduleCommit()
     }
 
     private fun scheduleCommit() {
         timer = scope.launch {
-            delay(1000)
+            delay(600)
             commit()
         }
     }
 
     fun swipeOffset(offsetMs: Long) {
         val value = state?.takeIf { it.active && it.input == SeekInput.SWIPE } ?: return
-        if (!environment().allowed) {
+        if (!allowed()) {
             cancel()
             return
         }
-        show(value.copy(targetMs = (value.baseMs + offsetMs).coerceIn(0, environment().durationMs)))
+        show(value.copy(targetMs = shifted(value.baseMs, offsetMs)))
     }
 
     fun absolute(targetMs: Long) {
         if (state?.active != true || state?.input != SeekInput.TIMELINE)
             if (!begin(SeekInput.TIMELINE)) return
-        if (!environment().allowed) {
+        if (!allowed()) {
             cancel()
             return
         }
@@ -175,7 +196,7 @@ class SeekPreviewController(
     fun commit() {
         val value = state?.takeIf { it.active } ?: return
         timer?.cancel()
-        if (!environment().allowed) {
+        if (!allowed()) {
             cancel()
             return
         }
@@ -183,8 +204,12 @@ class SeekPreviewController(
         remoteDirection = 0
         show(value.copy(targetMs = target, active = false, remoteStepMs = null))
         seek(target)
+        clearFeedbackAfter(600)
+    }
+
+    private fun clearFeedbackAfter(durationMs: Long) {
         timer = scope.launch {
-            delay(600)
+            delay(durationMs)
             show(null)
         }
     }
