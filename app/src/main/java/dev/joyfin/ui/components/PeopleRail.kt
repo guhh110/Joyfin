@@ -27,12 +27,13 @@ fun PeopleRail(
     images: ArtworkSource,
     onOpen: (Person) -> Unit,
     state: LazyListState = rememberLazyListState(),
+    compact: Boolean = false,
     itemFocus: @Composable (Person) -> Modifier = {
         Modifier.focusTarget("person:${it.id}:${it.name}")
     },
 ) {
     if (people.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp)) {
         SectionTitle("演员与主创", Modifier.padding(horizontal = LocalDeviceLayout.current.gutter))
         LazyRow(
             modifier = Modifier.stableRailViewport(),
@@ -46,20 +47,19 @@ fun PeopleRail(
                     { onOpen(person) },
                     itemFocus(person)
                         .padding(vertical = MotionTokens.PeopleCardVerticalReserve)
-                        .width(104.dp),
+                        .width(if (compact) 200.dp else 104.dp),
                     transparent = true,
                 ) {
-                    Column(
-                        Modifier.padding(5.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                    val portrait: @Composable () -> Unit = {
                         Artwork(
                             images.person(person),
                             images,
-                            Modifier.size(88.dp)
+                            Modifier.size(if (compact) 56.dp else 88.dp)
                                 .clip(CircleShape),
                             person.name.take(1),
                         )
+                    }
+                    val labels: @Composable () -> Unit = {
                         RailTextSlot(MediaCardLayout.TitleSlot) {
                             Text(
                                 person.name,
@@ -84,6 +84,14 @@ fun PeopleRail(
                                 maxLines = 1,
                             )
                         }
+                    }
+                    if (compact) Row(Modifier.padding(5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        portrait()
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { labels() }
+                    } else Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        portrait()
+                        labels()
                     }
                 }
             }

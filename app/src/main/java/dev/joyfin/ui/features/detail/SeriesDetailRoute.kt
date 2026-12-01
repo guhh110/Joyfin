@@ -49,12 +49,17 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
     val keys = buildList {
         addAll(listOf("header:back", "header:search", "header:account", "detail:play", "favorite", "series:season"))
         if (tv) addAll(listOf("header:home", "header:tracking", "header:library"))
+        if (tv) {
+            if (ui.item?.people.isNullOrEmpty() && ui.busy && !ui.ready) add("series:empty:people")
+            if ("related" in tvSeriesSections(ui) && ui.related.isEmpty() && ui.relatedLoad.error == null)
+                add("series:empty:related")
+        }
         addAll(entries.map { "series:preview:${it.id}" })
         addAll(ui.item?.people.orEmpty().map(::seriesPersonFocusKey))
         addAll(ui.related.map { "series:related:${it.id}" })
         if (state?.seasons?.error != null || state?.seasons?.loading == true)
             add("series:seasons:retry")
-        if (state?.episodes?.error != null || state?.episodes?.loading == true)
+        if (state?.episodes?.error != null || state?.episodes?.loading == true || state?.entryError != null)
             add("series:preview:retry")
         if (ui.error != null || ui.busy) add("detail:retry")
         if (state?.recommendation?.error != null || state?.recommendation?.loading == true)
@@ -73,18 +78,21 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
         }
     }
     val focusManager = LocalFocusManager.current
+    val screenFocus = dev.joyfin.ui.interaction.LocalScreenFocus.current
     val windowInfo = LocalWindowInfo.current
     LaunchedEffect(ui.visit) {
         withFrameNanos {}
         if (tv) focus.move(entryTarget)
         else focusManager.clearFocus(force = true)
     }
-    LaunchedEffect(focus.pending, seasonId, ids, modal, keys, windowInfo.isWindowFocused) {
+    LaunchedEffect(focus.pending, focus.reveal, seasonId, ids, modal, keys, windowInfo.isWindowFocused) {
         // Dialog removal and main-window focus arrive separately. Keep the explicit return
         // request pending until the main window can accept it; redraws never create a request.
-        if (!tv || modal != null || !windowInfo.isWindowFocused) return@LaunchedEffect
+        if (!tv || modal != null || !windowInfo.isWindowFocused || focus.reveal == null) return@LaunchedEffect
         val requested = focus.pending ?: return@LaunchedEffect
-        val target = requested.takeIf { it in keys } ?: "series:season"
+        val target = requested.takeIf { it in keys } ?: tvSeriesEntryTarget(ui,
+            tvSeriesSectionForTarget(requested)?.takeIf { it in tvSeriesSections(ui) } ?: tvSeriesSections(ui).last())
+        focus.reveal?.invoke(target)
         val previewIndex = entries.indexOfFirst { "series:preview:${it.id}" == target }
         if (
             previewIndex >= 0 &&
@@ -104,7 +112,7 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
                 relatedList.layoutInfo.visibleItemsInfo.none { it.index == relatedIndex }
         )
             relatedList.scrollToItem(relatedIndex)
-        val requester = snapshotFlow { focus.attached[target] }.first { it != null }
+        val requester = snapshotFlow { focus.attached[target] ?: screenFocus?.requesters?.get(target) }.first { it != null }
         withFrameNanos {}
         if (windowInfo.isWindowFocused && focus.pending == requested && requester?.requestFocus() == true)
             focus.focused(target)
@@ -112,7 +120,7 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
     var previousKeys by remember { mutableStateOf(emptyList<String>()) }
     LaunchedEffect(keys, modal) {
         if (modal == null && focused in previousKeys && focused !in keys)
-            focus.move("series:season")
+            focus.move(focused)
         previousKeys = keys
     }
     val latestPlayback by rememberUpdatedState(state?.playback)
@@ -195,25 +203,16 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
             if (
                 !tv ||
                     modal != null ||
-                    event.type != KeyEventType.KeyDown ||
-                    overviewScroll.value != 0
+                    event.type != KeyEventType.KeyDown
             )
                 false
             else {
-                // Only the introduction has explicit navigation; the rest uses native focus/scroll.
+                // Vertical navigation belongs to the TV pager; keep only the action pair here.
                 val key = focus.pending ?: focus.target
                 val next =
                     when {
-                        key.isBlank() && event.key == Key.DirectionUp -> "header:back"
-                        key.isBlank() &&
-                            event.key in
-                                setOf(Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight) ->
-                            "detail:play"
-                        key == "header:back" && event.key == Key.DirectionDown -> "detail:play"
                         key == "detail:play" && event.key == Key.DirectionRight -> "favorite"
                         key == "favorite" && event.key == Key.DirectionLeft -> "detail:play"
-                        key in setOf("detail:play", "favorite") && event.key == Key.DirectionUp ->
-                            "header:back"
                         else -> null
                     }
                 if (next != null) {
@@ -243,7 +242,7 @@ fun SeriesDetailRoute(ui: DetailUiState, actions: BrowseActions, images: Artwork
                 ::canPlay,
                 ::play,
             )
-        if (tv) TvSeriesDetailLayout(content) else MobileSeriesDetailLayout(content)
+        if (tv) TvSeriesDetailLayout(content, interactionBlocked = modal != null) else MobileSeriesDetailLayout(content)
     }
     when (modal) {
         "season" ->

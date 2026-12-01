@@ -23,7 +23,7 @@ import org.junit.runner.RunWith
 class HomeCollectionBackdropTest {
     @get:Rule val compose = createEmptyComposeRule()
 
-    @Test fun collectionKeepsTheBackgroundVisibleWithDarkTextAndNavigationEdges() {
+    @Test fun collectionKeepsSourceColorAtEveryEdgeWithoutDarkOverlays() {
         val images = ArtworkSource({ "" }, { "" }, { null }, { null }, "")
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         try {
@@ -39,12 +39,14 @@ class HomeCollectionBackdropTest {
             val pixels = compose.onRoot().captureToImage().toPixelMap()
             val left = pixels[(pixels.width * .12f).toInt(), (pixels.height * .43f).toInt()]
             val right = pixels[(pixels.width * .85f).toInt(), (pixels.height * .43f).toInt()]
+            val title = pixels[(pixels.width * .12f).toInt(), (pixels.height * .24f).toInt()]
             val top = pixels[(pixels.width * .85f).toInt(), (pixels.height * .04f).toInt()]
             val bottom = pixels[(pixels.width * .85f).toInt(), (pixels.height * .96f).toInt()]
-            assertTrue("The background subject stays visible", right.red > .45f)
-            assertTrue("Text retains a darker left side", left.red < .35f && right.red > left.red + .2f)
-            assertTrue("Top navigation keeps its shading", top.red < right.red)
-            assertTrue("Bottom navigation keeps its shading", bottom.red < right.red * .5f)
+            assertTrue("The background subject stays visible", right.red > .75f)
+            assertEquals("No full-height black left mask", right.red, left.red, .02f)
+            assertEquals("Header has no tint", .8f, title.red, .01f)
+            assertEquals("Top has no tint", .8f, top.red, .01f)
+            assertEquals("Footer has no tint", .8f, bottom.red, .01f)
         } finally {
             scenario.close()
         }

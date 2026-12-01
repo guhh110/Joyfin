@@ -1,67 +1,91 @@
 package dev.joyfin.ui.features.detail.tv
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.focusable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.joyfin.browse.DetailUiState
+import dev.joyfin.browse.data
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.features.detail.components.*
-import dev.joyfin.ui.model.FirstViewportScrollSpec
+import dev.joyfin.ui.interaction.*
 import dev.joyfin.ui.model.ArtworkSource
 
-/** TV owns the complete introductory viewport; only subsequent sections scroll into view. */
+/** Full viewport stages, with explicit focus handoff instead of implicit bring-into-view. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun TvSeriesDetailLayout(content: SeriesOverviewContent, modifier: Modifier = Modifier) {
-    val platformScroll = LocalBringIntoViewSpec.current
-    val visibilityScroll = remember(platformScroll, content.scroll, content.focus) {
-        FirstViewportScrollSpec(platformScroll) {
-            val target = content.focus.pending ?: content.focus.target
-            content.scroll.value == 0 && (target.startsWith("header:") || target in setOf("detail:play", "favorite"))
-        }
-    }
-    CompositionLocalProvider(LocalBringIntoViewSpec provides visibilityScroll) {
-        BoxWithConstraints(modifier.fillMaxSize()) {
-            val height = maxHeight
-            val gutter = LocalDeviceLayout.current.gutter
-            Column(Modifier.fillMaxSize().verticalScroll(content.scroll).testTag("detail:scroll")) {
-                HeroBackdrop(content.ui.item, content.images, 0.dp,
-                    Modifier.height(height).testTag("detail:hero")) {
-                    Column(Modifier.fillMaxSize().padding(horizontal = gutter, vertical = 16.dp)) {
-                        SeriesOverviewHeader(content)
-                        Row(Modifier.weight(1f).fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(36.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            BoxWithConstraints(Modifier.fillMaxWidth(.46f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
-                                val available = maxHeight / LocalDensity.current.fontScale
-                                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    TvSeriesIntroduction(content.ui, content.images, available)
-                                    if (content.feedback.isNotBlank()) SeriesOverviewFeedback(content)
-                                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        SeriesPlayAction(content, Modifier.widthIn(min = 144.dp).fillMaxHeight(), Glyph.Play)
-                                        SeriesFavoriteAction(content, Modifier.fillMaxHeight())
-                                    }
-                                }
-                            }
-                        }
-                    }
+internal fun TvSeriesDetailLayout(content: SeriesOverviewContent, modifier: Modifier = Modifier,
+    interactionBlocked: Boolean = false) {
+    HeroBackdrop(content.ui.item, content.images, 0.dp, modifier.fillMaxSize().testTag("detail:hero")) {
+        TvDetailPager(content.ui.visit, tvSeriesSections(content.ui), content.focus,
+            ::tvSeriesSectionForTarget, { tvSeriesEntryTarget(content.ui, it) }, "series", interactionBlocked,
+            mergeExtras = content.ui.relatedLoad.error == null,
+            rememberSelection = { it != "series:season" },
+            verticalTarget = { key, target, selections ->
+                val episodes = content.ui.series?.episodes?.data.orEmpty()
+                when {
+                    key == Key.DirectionUp && target.startsWith("series:preview:") -> "series:season"
+                    key == Key.DirectionDown && target == "series:season" && episodes.isNotEmpty() ->
+                        selections["episodes"]?.takeIf { saved -> episodes.any { "series:preview:${it.id}" == saved } }
+                            ?: "series:preview:${(episodes.firstOrNull { !it.played } ?: episodes.first()).id}"
+                    else -> null
                 }
-                CompositionLocalProvider(LocalBringIntoViewSpec provides platformScroll) {
-                    SeriesOverviewSections(content)
+            }) { section ->
+            when (section) {
+                "introduction" -> TvSeriesIntroductionStage(content)
+                "episodes" -> SeriesEpisodesSection(content)
+                "extras" -> TvDetailExtras(people = {
+                    SeriesPeopleSection(content, compact = true)
+                    if (content.ui.item?.people.isNullOrEmpty()) SeriesEmptyFocus("people", content)
+                }) { width ->
+                    SeriesRelatedSection(content, width)
+                    if (content.ui.related.isEmpty() && content.ui.relatedLoad.error == null)
+                        SeriesEmptyFocus("related", content)
+                }
+                "people" -> {
+                    SeriesPeopleSection(content)
+                    if (content.ui.item?.people.isNullOrEmpty()) SeriesEmptyFocus("people", content)
+                }
+                "related" -> {
+                    val width = minOf(164.dp, ((maxHeight - 100.dp * LocalDensity.current.fontScale) / 1.5f).coerceAtLeast(96.dp))
+                    SeriesRelatedSection(content, width)
+                    if (content.ui.related.isEmpty() && content.ui.relatedLoad.error == null)
+                        SeriesEmptyFocus("related", content)
                 }
             }
+        }
+    }
+}
+@Composable
+private fun SeriesEmptyFocus(section: String, content: SeriesOverviewContent) {
+    // A non-actionable semantic anchor lets loading/empty pages retain remote navigation.
+    Box(Modifier.fillMaxWidth().height(1.dp).seriesFocus("series:empty:$section", content.focus)
+        .semantics { contentDescription = if (section == "people") "演员与主创加载中" else "相似作品暂无内容" }
+        .focusable())
+}
+
+@Composable
+private fun TvSeriesIntroductionStage(content: SeriesOverviewContent) {
+    val gutter = LocalDeviceLayout.current.gutter
+    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = gutter, vertical = 0.dp), contentAlignment = Alignment.CenterStart) {
+        val available = maxHeight / LocalDensity.current.fontScale
+        Column(Modifier.fillMaxWidth(.46f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TvSeriesIntroduction(content.ui, content.images, available)
+            if (content.feedback.isNotBlank()) SeriesOverviewFeedback(content)
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SeriesPlayAction(content, Modifier.widthIn(min = 144.dp).fillMaxHeight(), Glyph.Play)
+                SeriesFavoriteAction(content, Modifier.fillMaxHeight())
+            }
+            SeriesOverviewError(content)
         }
     }
 }

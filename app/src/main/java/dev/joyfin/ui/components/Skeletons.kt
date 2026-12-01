@@ -137,7 +137,28 @@ fun RailSkeleton(wide: Boolean = false, modifier: Modifier = Modifier, cardWidth
 }
 
 @Composable
-fun PeopleRailSkeleton() {
+fun PeopleRailSkeleton(compact: Boolean = false) {
+    if (compact) {
+        SkeletonRegion {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionTitle("演员与主创", Modifier.padding(horizontal = LocalDeviceLayout.current.gutter))
+                LazyRow(contentPadding = PaddingValues(horizontal = LocalDeviceLayout.current.gutter),
+                    userScrollEnabled = false, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    items(6) {
+                        Row(Modifier.width(200.dp).padding(vertical = 3.dp).padding(5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            SkeletonBlock(Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape))
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                RailTextSlot(MediaCardLayout.TitleSlot) { SkeletonTextLine(15.sp, 22.sp) }
+                                RailTextSlot(MediaCardLayout.SubtitleSlot) { SkeletonTextLine(12.5.sp, 18.sp, .5f) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
     SkeletonRegion {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             SectionTitle("演员与主创", Modifier.padding(horizontal = LocalDeviceLayout.current.gutter))

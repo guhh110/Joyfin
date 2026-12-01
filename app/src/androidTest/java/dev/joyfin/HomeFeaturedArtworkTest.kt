@@ -75,8 +75,11 @@ class HomeFeaturedArtworkTest {
             val landscapePixels = compose.onRoot().captureToImage().toPixelMap()
             val left = landscapePixels[(landscapePixels.width * .15f).toInt(), (landscapePixels.height * .42f).toInt()]
             val right = landscapePixels[(landscapePixels.width * .82f).toInt(), (landscapePixels.height * .42f).toInt()]
-            assertTrue("Landscape keeps the subject brighter than the text area", right.red > left.red + .25f)
+            assertEquals("Glass does not darken the image", right.red, left.red, .02f)
+            assertEquals("Left content keeps the source color", 204 / 255f, left.red, .02f)
             compose.runOnIdle {
+                assertNotNull(state.artwork!!.image)
+                assertNotNull(state.artwork!!.fog)
                 assertTrue(state.artwork!!.tint.red > state.artwork!!.tint.blue)
                 state.onInput()
                 state.select(poster.id)
@@ -109,6 +112,8 @@ class HomeFeaturedArtworkTest {
             compose.onNodeWithTag("hero:backdrop:${broken.id}").assertDoesNotExist()
             compose.runOnIdle {
                 assertNull(state.artwork!!.request)
+                assertNull(state.artwork!!.image)
+                assertNull(state.artwork!!.fog)
                 assertEquals(androidx.compose.ui.graphics.Color.Transparent, state.artwork!!.tint)
                 state.select(warm.id)
                 state.select(cool.id)

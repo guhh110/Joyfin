@@ -58,8 +58,9 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
     var resumeIndex by rememberSaveable { mutableIntStateOf(0) }
     val latestSections by rememberUpdatedState(sections)
     val pager = rememberPagerState(pageCount = { latestSections.size })
+    val backdropProcessor = rememberTvHomeBackdropProcessor(images)
     val featured = rememberTvHomeFeaturedState(home.resume, tracking, discovery.items, images,
-        pager.settledPage == 0 && !pager.isScrollInProgress, interactionBlocked)
+        pager.settledPage == 0 && !pager.isScrollInProgress, interactionBlocked, backdropProcessor)
     val focus = LocalScreenFocus.current
     val scope = rememberCoroutineScope()
     val windowFocused = LocalWindowInfo.current.isWindowFocused
@@ -247,17 +248,20 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
                 val selected = selectedItem(section)
                 Box(Modifier.fillMaxSize().testTag("home:section:${section.key}")) {
                     if (section.key == "featured") TvHomeFeaturedBackdrop(featured, unit)
-                    else TvHomeBackdrop(selected, images, collection = true)
+                    else TvHomeBackdrop(selected, images, collection = true, processor = backdropProcessor,
+                        active = index == pager.settledPage && !pager.isScrollInProgress && !interactionBlocked)
                     Box(stage.align(Alignment.Center).then(
                         if (section.key == "featured") Modifier.testTag("home:hero") else Modifier)) {
-                        if (section.key == "featured") TvHomeFeaturedHero(home, tracking, discovery, featured,
-                            actions, images, unit, active, { goToPage(1) })
-                        else TvHomeCollection(section, images, actions, unit, selections[section.key], { key ->
-                            if (selections[section.key] != key)
-                                selections = HashMap(selections).apply { put(section.key, key) }
-                            if (section.key == "resume")
-                                resumeIndex = section.items.indexOfFirst { section.selectionKey(it) == key }.coerceAtLeast(0)
-                        }, active)
+                        ArtworkTextContent {
+                            if (section.key == "featured") TvHomeFeaturedHero(home, tracking, discovery, featured,
+                                actions, images, unit, active, { goToPage(1) })
+                            else TvHomeCollection(section, images, actions, unit, selections[section.key], { key ->
+                                if (selections[section.key] != key)
+                                    selections = HashMap(selections).apply { put(section.key, key) }
+                                if (section.key == "resume")
+                                    resumeIndex = section.items.indexOfFirst { section.selectionKey(it) == key }.coerceAtLeast(0)
+                            }, active)
+                        }
                         if (sections.size > 1 && section.key != "featured") TvHomeNext(unit, index == sections.lastIndex,
                             Modifier.align(Alignment.BottomStart).padding(start = unit * 80, bottom = unit * 48)) {
                             goToPage(if (index == sections.lastIndex) 0 else index + 1)
@@ -292,7 +296,7 @@ private fun TvHomeNext(unit: Dp, last: Boolean, modifier: Modifier, onClick: () 
 }
 
 @Composable
-private fun TvHomePositions(page: Int, count: Int, unit: Dp, modifier: Modifier) {
+internal fun TvHomePositions(page: Int, count: Int, unit: Dp, modifier: Modifier) {
     val start = (page - 4).coerceIn(0, (count - 9).coerceAtLeast(0))
     val shown = minOf(count, 9)
     val selectedColor = Palette.Text

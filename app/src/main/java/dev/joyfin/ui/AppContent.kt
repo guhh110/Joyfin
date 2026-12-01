@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.unit.dp
 import dev.joyfin.app.Page
 import dev.joyfin.app.UiState
@@ -114,47 +115,69 @@ fun AppContent(
             key(pageKey) {
                 holder.SaveableStateProvider(pageKey) {
                     RememberScreenFocus(initial) {
-                        Column(Modifier.fillMaxSize()) {
-                            if (tv && !entry && ui.page != Page.HOME) {
-                                CinemaHeader(
-                                    title = tvPageTitle,
-                                    actions = actions,
-                                    modifier = Modifier.padding(horizontal = LocalDeviceLayout.current.gutter, vertical = 6.dp),
-                                    active = activeTab,
-                                )
-                            }
-                            PageFadeHost(pageKey = pageKey, isReturn = isReturn) {
-                                Box(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .then(
-                                            if (tv || entry || immersiveBrowse) Modifier
-                                            else Modifier.statusBarsPadding()
-                                        )
-                                        .then(
-                                            if (!showNavigation && !tv && !entry)
-                                                Modifier.navigationBarsPadding()
-                                            else Modifier
-                                        )
-                                ) {
-                                    when (ui.page) {
-                                        Page.CONNECT,
-                                        Page.LOGIN ->
-                                            ConnectionRoute(ui.entry, entryActions, login = ui.page == Page.LOGIN)
-                                        Page.RESTORE -> SessionRestoreRoute(ui.entry, entryActions)
-                                        Page.HOME -> HomeRoute(ui.home, actions, images, homeLayout, tracking, discovery, interactionBlocked)
-                                        Page.TRACKING -> dev.joyfin.ui.features.tracking.TrackingRoute(
-                                            tracking ?: dev.joyfin.browse.TrackingUiState(), actions, images)
-                                        Page.DETAIL -> DetailRoute(ui.detail, actions, images)
-                                        Page.LIBRARY -> LibraryRoute(ui.collection, actions, images)
-                                        Page.PERSON -> PersonRoute(ui.collection, actions, images)
-                                        Page.SEARCH -> SearchRoute(ui.collection, actions, images)
-                                        Page.SETTINGS -> SettingsRoute(ui.entry, actions, autoNext, ui.settings, audioOutputMode,
-                                            homeLayout, ui.home.content?.libraries.orEmpty(), updates)
-                                        Page.AUDIT -> audit?.let {
-                                            dev.joyfin.ui.features.audit.LibraryAuditRoute(it, actions, ui.home.content?.libraries.orEmpty())
+                        val screenFocus = dev.joyfin.ui.interaction.LocalScreenFocus.current
+                        Box(Modifier.fillMaxSize()) {
+                            Column(Modifier.fillMaxSize()) {
+                                if (tv && !entry && ui.page !in setOf(Page.HOME, Page.DETAIL)) {
+                                    CinemaHeader(
+                                        title = tvPageTitle,
+                                        actions = actions,
+                                        modifier = Modifier.padding(horizontal = LocalDeviceLayout.current.gutter, vertical = 6.dp),
+                                        active = activeTab,
+                                    )
+                                }
+                                PageFadeHost(pageKey = pageKey, isReturn = isReturn) {
+                                    Box(
+                                        Modifier
+                                            .fillMaxSize()
+                                            .then(
+                                                if (tv || entry || immersiveBrowse) Modifier
+                                                else Modifier.statusBarsPadding()
+                                            )
+                                            .then(
+                                                if (!showNavigation && !tv && !entry)
+                                                    Modifier.navigationBarsPadding()
+                                                else Modifier
+                                            )
+                                    ) {
+                                        when (ui.page) {
+                                            Page.CONNECT,
+                                            Page.LOGIN ->
+                                                ConnectionRoute(ui.entry, entryActions, login = ui.page == Page.LOGIN)
+                                            Page.RESTORE -> SessionRestoreRoute(ui.entry, entryActions)
+                                            Page.HOME -> HomeRoute(ui.home, actions, images, homeLayout, tracking, discovery, interactionBlocked)
+                                            Page.TRACKING -> dev.joyfin.ui.features.tracking.TrackingRoute(
+                                                tracking ?: dev.joyfin.browse.TrackingUiState(), actions, images)
+                                            Page.DETAIL -> DetailRoute(ui.detail, actions, images)
+                                            Page.LIBRARY -> LibraryRoute(ui.collection, actions, images)
+                                            Page.PERSON -> PersonRoute(ui.collection, actions, images)
+                                            Page.SEARCH -> SearchRoute(ui.collection, actions, images)
+                                            Page.SETTINGS -> SettingsRoute(ui.entry, actions, autoNext, ui.settings, audioOutputMode,
+                                                homeLayout, ui.home.content?.libraries.orEmpty(), updates)
+                                            Page.AUDIT -> audit?.let {
+                                                dev.joyfin.ui.features.audit.LibraryAuditRoute(it, actions, ui.home.content?.libraries.orEmpty())
+                                            }
                                         }
                                     }
+                                }
+                            }
+                            if (tv && ui.page == Page.DETAIL) {
+                                // The artwork occupies the entire viewport; chrome overlays it instead of reserving a black row.
+                                dev.joyfin.ui.components.ArtworkTextContent {
+                                    CinemaHeader(title = tvPageTitle, actions = actions,
+                                        modifier = Modifier.align(Alignment.TopCenter)
+                                            .padding(horizontal = LocalDeviceLayout.current.gutter, vertical = 6.dp)
+                                            .onPreviewKeyEvent { event ->
+                                                if (event.key == Key.DirectionDown) {
+                                                    if (event.type == KeyEventType.KeyDown) {
+                                                        val enter = screenFocus?.contentEntry
+                                                        if (enter != null) enter()
+                                                        else screenFocus?.requesters?.get("detail:play")?.requestFocus()
+                                                    }
+                                                    true
+                                                } else false
+                                            },
+                                        active = activeTab)
                                 }
                             }
                         }

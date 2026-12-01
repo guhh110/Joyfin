@@ -12,6 +12,7 @@ import dev.joyfin.ui.device.LocalDeviceLayout
 
 class ScreenFocus(val target: () -> String, val rememberTarget: (String) -> Unit) {
     internal val requesters = mutableMapOf<String, FocusRequester>()
+    internal var contentEntry: (() -> Unit)? = null
 
     fun restore() {
         requesters[target()]?.requestFocus()
@@ -21,7 +22,11 @@ class ScreenFocus(val target: () -> String, val rememberTarget: (String) -> Unit
 val LocalScreenFocus = staticCompositionLocalOf<ScreenFocus?> { null }
 
 @Composable
-fun RememberScreenFocus(initial: String, content: @Composable () -> Unit) {
+fun RememberScreenFocus(initial: String, reuseParent: Boolean = false, content: @Composable () -> Unit) {
+    if (reuseParent && LocalScreenFocus.current != null) {
+        content()
+        return
+    }
     var target by rememberSaveable { mutableStateOf(initial) }
     val memory = remember { ScreenFocus({ target }) { target = it } }
     val window = LocalWindowInfo.current

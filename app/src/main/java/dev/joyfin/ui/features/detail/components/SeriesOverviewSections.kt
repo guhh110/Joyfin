@@ -7,6 +7,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.joyfin.browse.*
 import dev.joyfin.browse.DetailUiState
@@ -20,69 +21,74 @@ import dev.joyfin.ui.model.*
 
 @Composable
 internal fun SeriesOverviewSections(content: SeriesOverviewContent) {
-    val ui = content.ui
-    val images = content.images
-    val actions = content.actions
-    val focus = content.focus
-    val previewList = content.previewList
-    val peopleList = content.peopleList
-    val relatedList = content.relatedList
-    val onSeason = content.onSeason
-    val onPreview = content.onPreview
-    val media = ui.item
-    val recommendation = ui.series?.recommendation
     val layout = LocalDeviceLayout.current
     Column(
         Modifier.fillMaxWidth().padding(top = if (layout.television) 24.dp else 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        SeriesEpisodePreview(ui, images, actions, focus, previewList, onSeason, onPreview)
-        val topError = ui.error ?: recommendation?.error
-        if (topError != null) {
-            RegionLoadFeedback(
-                ui.busy || recommendation?.loading == true,
-                topError,
-                if (ui.error != null) actions.retry else actions.retrySeriesRecommendation,
-                ui.ready,
-                Modifier.padding(horizontal = layout.gutter),
-                stableRetrySlot = true,
-                reserveSpace = false,
-                retryModifier = Modifier.seriesFocus(if (ui.error != null) "detail:retry" else "recommendation:retry", focus),
-            )
-        }
-        if (ui.busy && !ui.ready && media?.people.isNullOrEmpty()) PeopleRailSkeleton()
-        else
-            PeopleRail(media?.people.orEmpty(), images, actions.openPerson, peopleList) { person ->
-                Modifier.seriesFocus(seriesPersonFocusKey(person), focus)
+        SeriesEpisodesSection(content)
+        SeriesOverviewError(content)
+        SeriesPeopleSection(content)
+        SeriesRelatedSection(content)
+    }
+}
+
+@Composable
+internal fun SeriesEpisodesSection(content: SeriesOverviewContent) {
+    SeriesEpisodePreview(content.ui, content.images, content.actions, content.focus,
+        content.previewList, content.onSeason, content.onPreview)
+}
+
+@Composable
+internal fun SeriesOverviewError(content: SeriesOverviewContent) {
+    val ui = content.ui
+    val recommendation = ui.series?.recommendation
+    val topError = ui.error ?: recommendation?.error
+    if (topError != null) RegionLoadFeedback(
+        ui.busy || recommendation?.loading == true, topError,
+        if (ui.error != null) content.actions.retry else content.actions.retrySeriesRecommendation,
+        ui.ready, Modifier.padding(horizontal = LocalDeviceLayout.current.gutter),
+        stableRetrySlot = true, reserveSpace = false,
+        retryModifier = Modifier.seriesFocus(if (ui.error != null) "detail:retry" else "recommendation:retry", content.focus),
+    )
+}
+
+@Composable
+internal fun SeriesPeopleSection(content: SeriesOverviewContent, compact: Boolean = false) {
+    val ui = content.ui
+    if (ui.busy && !ui.ready && ui.item?.people.isNullOrEmpty()) PeopleRailSkeleton(compact)
+    else PeopleRail(ui.item?.people.orEmpty(), content.images, content.actions.openPerson, content.peopleList, compact) {
+        Modifier.seriesFocus(seriesPersonFocusKey(it), content.focus)
+    }
+}
+
+@Composable
+internal fun SeriesRelatedSection(content: SeriesOverviewContent, cardWidth: Dp? = null) {
+    val ui = content.ui
+    val images = content.images
+    val actions = content.actions
+    val focus = content.focus
+    val relatedList = content.relatedList
+    val layout = LocalDeviceLayout.current
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (ui.related.isNotEmpty()) {
+            MediaRail(
+                "相似作品", ui.related, images, actions.open,
+                focusPrefix = "series:related", state = relatedList, cardWidth = cardWidth,
+            ) { item ->
+                Modifier.seriesFocus("series:related:${item.id}", focus)
             }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (ui.related.isNotEmpty()) {
-                MediaRail(
-                    "相似作品",
-                    ui.related,
-                    images,
-                    actions.open,
-                    focusPrefix = "series:related",
-                    state = relatedList,
-                ) { item ->
-                    Modifier.seriesFocus("series:related:${item.id}", focus)
-                }
-            } else {
-                SectionTitle("相似作品", Modifier.padding(horizontal = layout.gutter))
-                if (ui.relatedLoad.loading) RailSkeleton(false)
-                else if (ui.relatedLoad.loaded && ui.relatedLoad.error == null)
-                    Caption("暂无内容", Modifier.padding(horizontal = layout.gutter))
-            }
-            RegionLoadFeedback(
-                ui.relatedLoad.loading,
-                ui.relatedLoad.error,
-                actions.retryRelated,
-                ui.related.isNotEmpty(),
-                Modifier.padding(horizontal = layout.gutter),
-                reserveSpace = false,
-                retryModifier = Modifier.seriesFocus("series:related:retry", focus),
-            )
+        } else {
+            SectionTitle("相似作品", Modifier.padding(horizontal = layout.gutter))
+            if (ui.relatedLoad.loading) RailSkeleton(false, cardWidth = cardWidth)
+            else if (ui.relatedLoad.loaded && ui.relatedLoad.error == null)
+                Caption("暂无内容", Modifier.padding(horizontal = layout.gutter))
         }
+        RegionLoadFeedback(
+            ui.relatedLoad.loading, ui.relatedLoad.error, actions.retryRelated,
+            ui.related.isNotEmpty(), Modifier.padding(horizontal = layout.gutter), reserveSpace = false,
+            retryModifier = Modifier.seriesFocus("series:related:retry", focus),
+        )
     }
 }
 

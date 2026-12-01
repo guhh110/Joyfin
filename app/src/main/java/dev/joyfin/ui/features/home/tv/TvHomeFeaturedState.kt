@@ -5,7 +5,6 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.imageLoader
@@ -17,8 +16,6 @@ import dev.joyfin.browse.TrackingUiState
 import dev.joyfin.data.Media
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 @Stable
 internal class TvHomeFeaturedState(initialKey: String = "", initialIndex: Int = 0) {
@@ -62,12 +59,13 @@ internal class TvHomeFeaturedState(initialKey: String = "", initialIndex: Int = 
 internal fun rememberTvHomeFeaturedState(
     resume: List<Media>, tracking: TrackingUiState?, discovery: List<Media>,
     images: ArtworkSource, active: Boolean, blocked: Boolean,
+    processor: TvHomeBackdropProcessor = rememberTvHomeBackdropProcessor(images),
 ): TvHomeFeaturedState {
     val saver = listSaver<TvHomeFeaturedState, Any>(
         save = { listOf(it.selectedKey, it.selectedIndex) },
         restore = { TvHomeFeaturedState(it[0] as String, it[1] as Int) },
     )
-    val state = rememberSaveable(images.cacheNamespace, saver = saver) { TvHomeFeaturedState() }
+    val state = rememberSaveable(images.cacheNamespace, images.authorization, saver = saver) { TvHomeFeaturedState() }
     val items = remember(resume, tracking, discovery, state.selectedKey) {
         tvHomeFeaturedItems(resume, tracking, discovery, state.selectedKey)
     }
@@ -81,8 +79,8 @@ internal fun rememberTvHomeFeaturedState(
     val landscape = current?.media?.backdropTag?.isNotBlank() == true
     val request = rememberArtworkRequest(current?.media?.let { if (landscape) images.backdrop(it) else images.poster(it) }, images)
     val size = window.containerSize
-    var readyRequest by remember(images.cacheNamespace) { mutableStateOf<ImageRequest?>(null) }
-    LaunchedEffect(running, current?.key, request) {
+    var readyRequest by remember(processor) { mutableStateOf<ImageRequest?>(null) }
+    LaunchedEffect(running, current?.key, request, size, processor) {
         if (current == null) {
             state.artwork = null
             readyRequest = null
@@ -96,18 +94,10 @@ internal fun rememberTvHomeFeaturedState(
         ).allowHardware(false).build()
         val loaded = if (current.media.id.isBlank() || request.data.toString().isBlank()) null
             else loader.execute(sized) as? SuccessResult
-        val tint = withContext(Dispatchers.Default) {
-            loaded?.drawable?.let { drawable ->
-                runCatching {
-                    val bitmap = drawable.toBitmap(24, 24, android.graphics.Bitmap.Config.ARGB_8888)
-                    val pixels = IntArray(bitmap.width * bitmap.height)
-                    bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-                    tvHomeAtmosphereColor(pixels)
-                }.getOrNull()
-            } ?: androidx.compose.ui.graphics.Color.Transparent
-        }
+        val processed = loaded?.let { processor.process(sized, it.drawable, size.width, size.height, landscape) }
         ensureActive()
-        state.artwork = TvHomeFeaturedArtwork(current.key, sized.takeIf { loaded != null }, landscape, tint)
+        state.artwork = TvHomeFeaturedArtwork(current.key, sized.takeIf { loaded != null }, landscape,
+            processed?.tint ?: androidx.compose.ui.graphics.Color.Transparent, processed?.image, processed?.fog)
         readyRequest = request
     }
     val next = state.items.takeIf { it.size > 1 }?.get((state.selectedIndex + 1) % state.items.size)

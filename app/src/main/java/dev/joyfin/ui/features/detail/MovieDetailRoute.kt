@@ -13,10 +13,10 @@ import dev.joyfin.ui.model.*
 
 @Composable
 internal fun MovieDetailRoute(ui: DetailUiState, actions: BrowseActions, images: ArtworkSource) {
-    RememberScreenFocus("movie:entry") {
+    RememberScreenFocus("movie:entry", reuseParent = LocalDeviceLayout.current.television) {
         var information by remember { mutableStateOf(false) }
         if (LocalDeviceLayout.current.television)
-            TvMovieDetailLayout(ui, actions, images) { information = true }
+            TvMovieDetailLayout(ui, actions, images, interactionBlocked = information) { information = true }
         else MobileMovieDetailLayout(ui, actions, images) { information = true }
         val media = ui.item
         if (information && media != null)
