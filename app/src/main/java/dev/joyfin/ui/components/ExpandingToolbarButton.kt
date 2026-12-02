@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.actionVisualFeedback
 import dev.joyfin.ui.theme.InteractionStyle
@@ -47,6 +47,8 @@ internal fun ExpandingToolbarButton(
     tint: Color = Palette.Muted,
     iconTag: String = "toolbar:icon",
     nameTag: String = "toolbar:name",
+    artworkContrast: Boolean = false,
+    activeTint: Color = InteractionStyle.ToolbarContent,
 ) {
     var focused by remember { mutableStateOf(false) }
     var touchName by remember { mutableStateOf(false) }
@@ -70,7 +72,7 @@ internal fun ExpandingToolbarButton(
             bringIntoView.bringIntoView()
         }
     }
-    val content = if (selected || expanded) InteractionStyle.ToolbarContent else tint
+    val content = if (selected || expanded) activeTint else tint
     val color by animateColorAsState(
         content.copy(alpha = content.alpha * if (enabled) 1f else InteractionStyle.DisabledAlpha),
         rememberMotionSpec(140), label = "toolbarContent",
@@ -86,13 +88,14 @@ internal fun ExpandingToolbarButton(
                 onClick = { touchName = false; onClick() })).clipToBounds(),
         content = {
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                AppIcon(glyph, Modifier.size(iconSize).testTag(iconTag), color)
+                AppIcon(glyph, Modifier.size(iconSize).testTag(iconTag), color,
+                    artworkShadow = artworkContrast)
             }
             Text(label, Modifier.padding(start = if (expandToStart) 12.dp else 0.dp,
                 end = if (expandToStart) 0.dp else 12.dp).alpha(fraction)
                 .then(if (expanded) Modifier.testTag(nameTag) else Modifier.clearAndSetSemantics {}),
                 color = color, fontSize = 14.sp, fontWeight = FontWeight.Medium,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                maxLines = 1, overflow = TextOverflow.Ellipsis, shadowEnabled = enabled)
         },
     ) { measurables, constraints ->
         val slot = 48.dp.roundToPx()

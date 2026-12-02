@@ -9,7 +9,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.theme.Palette
 import dev.joyfin.ui.device.LocalDeviceLayout
 
@@ -39,7 +39,8 @@ fun Caption(
     Text(
         text,
         modifier,
-        color = color,
+        color = if (color == Palette.Muted) artworkSecondaryColor(color) else color,
+        fontWeight = if (LocalArtworkText.current) FontWeight.Medium else null,
         fontFamily = FontFamily.SansSerif,
         fontSize = 12.5.sp,
         lineHeight = 18.sp,

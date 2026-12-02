@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.data.SubtitleSize
 import dev.joyfin.playback.PlayerActions
 import dev.joyfin.playback.PlayerUiState
@@ -120,6 +120,7 @@ private fun SubtitleTool(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppIcon(glyph, Modifier.size(18.dp), color = if (enabled) Palette.Text else Palette.Muted)
             Text(title, color = if (enabled) Palette.Text else Palette.Muted,
+                shadowEnabled = enabled,
                 fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

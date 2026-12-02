@@ -15,7 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.data.Media
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.focusTarget
@@ -155,7 +155,8 @@ fun MediaCard(
                         listOf(item.year.takeIf { it > 0 }?.toString(), item.genres.firstOrNull())
                             .filterNotNull()
                             .joinToString(" · "),
-                    color = Palette.Muted,
+                    color = artworkSecondaryColor(),
+                    fontWeight = if (LocalArtworkText.current) androidx.compose.ui.text.font.FontWeight.Medium else null,
                     fontSize = 12.sp,
                     lineHeight = 18.sp,
                     letterSpacing = 0.2.sp,

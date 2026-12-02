@@ -8,11 +8,14 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.joyfin.data.Media
+import dev.joyfin.ui.components.ArtworkTextContent
+import dev.joyfin.ui.components.ArtworkSecondaryText
 import dev.joyfin.ui.features.home.tv.TvHomeFeaturedItem
 import dev.joyfin.ui.features.home.tv.TvHomeFeaturedReason
 import dev.joyfin.ui.features.home.tv.TvHomeFeaturedTitle
@@ -54,8 +57,10 @@ class HomeFeaturedTitleTest {
                     BoundlessTheme {
                         val density = LocalDensity.current
                         CompositionLocalProvider(LocalDensity provides Density(density.density, if (largeFont) 1.5f else 1f)) {
-                            TvHomeFeaturedTitle(TvHomeFeaturedItem(media.seriesId, media, media, media,
-                                TvHomeFeaturedReason.RESUME), images, 1.dp, largeFont = largeFont)
+                            ArtworkTextContent {
+                                TvHomeFeaturedTitle(TvHomeFeaturedItem(media.seriesId, media, media, media,
+                                    TvHomeFeaturedReason.RESUME), images, 1.dp, largeFont = largeFont)
+                            }
                         }
                     }
                 }
@@ -97,7 +102,8 @@ class HomeFeaturedTitleTest {
             val main = layout("hero:title-main")
             val subtitle = layout("hero:title-subtitle")
             assertTrue(main.layoutInput.style.fontSize.value > subtitle.layoutInput.style.fontSize.value * 2)
-            assertTrue(main.layoutInput.style.color.alpha > subtitle.layoutInput.style.color.alpha)
+            assertEquals(ArtworkSecondaryText, subtitle.layoutInput.style.color)
+            assertEquals(FontWeight.Medium, subtitle.layoutInput.style.fontWeight)
             assertEquals(1, main.lineCount)
             assertEquals(1, subtitle.lineCount)
             compose.runOnIdle { largeFont = true }

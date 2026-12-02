@@ -71,10 +71,11 @@ fun ChoiceRow(
         ) {
             leading?.invoke()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                androidx.tv.material3.Text(
+                ArtworkText(
                     title,
                     color = if (enabled) Palette.Text else Palette.Muted,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+                    shadowEnabled = enabled,
                 )
                 if (subtitle.isNotBlank()) Caption(subtitle)
             }

@@ -8,17 +8,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.components.AppIcon
 import dev.joyfin.ui.components.Glyph
 import dev.joyfin.ui.components.ExpandingToolbarButton
@@ -45,7 +43,8 @@ internal fun PlayerChromeButton(
     if (toolbar) {
         ExpandingToolbarButton(hint, glyph, onClick, modifier, description = label,
             enabled = enabled, selected = selected, expandToStart = expandToStart,
-            iconTag = "player:chrome-icon", nameTag = "player:toolbar-name")
+            tint = Color.White, activeTint = Color.White,
+            iconTag = "player:chrome-icon", nameTag = "player:toolbar-name", artworkContrast = true)
         return
     }
     var focused by remember { mutableStateOf(false) }
@@ -76,7 +75,8 @@ internal fun PlayerChromeButton(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppIcon(glyph, Modifier.testTag("player:chrome-icon")
-                .size(if (text == null) 22.dp else if (compact) 18.dp else 20.dp), color = tint)
+                .size(if (text == null) 22.dp else if (compact) 18.dp else 20.dp), color = tint,
+                artworkShadow = true)
             if (text != null) Text(
                 text,
                 color = tint,
@@ -84,7 +84,7 @@ internal fun PlayerChromeButton(
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = .65f), blurRadius = 6f)),
+                shadowEnabled = enabled,
             )
         }
     }

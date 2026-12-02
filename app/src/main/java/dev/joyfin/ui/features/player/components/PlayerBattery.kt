@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.joyfin.ui.components.Caption
+import dev.joyfin.ui.components.ArtworkSecondaryText
 import dev.joyfin.ui.theme.Palette
 import kotlinx.coroutines.delay
 
@@ -114,7 +115,7 @@ fun PlayerBattery(modifier: Modifier = Modifier) {
 
         Caption(
             "${state.level}%",
-            color = tint,
+            color = if (state.charging || state.level <= 20) tint else ArtworkSecondaryText,
         )
     }
 }

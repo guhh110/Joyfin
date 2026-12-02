@@ -4,9 +4,11 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.unit.dp
@@ -50,8 +52,12 @@ enum class Glyph {
 }
 
 @Composable
-fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.Text) {
+fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.Text,
+    artworkShadow: Boolean = false) {
+    val shadowPaint = rememberArtworkIconPaint(artworkShadow)
     Canvas(modifier.size(20.dp)) {
+        val strokeWidth = 1.6f
+        val iconScale = size.width / 24f
         scale(
             size.width / 24f,
             size.height / 24f,
@@ -60,9 +66,10 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
             val p = Path()
             when (glyph) {
                 Glyph.More -> {
-                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(5f, 12f))
-                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(12f, 12f))
-                    drawCircle(color, 1.5f, androidx.compose.ui.geometry.Offset(19f, 12f))
+                    for (x in listOf(5f, 12f, 19f)) {
+                        val dot = Path().apply { addOval(Rect(x - 1.5f, 10.5f, x + 1.5f, 13.5f)) }
+                        drawArtworkIconPath(dot, color, shadowPaint, Fill, iconScale)
+                    }
                 }
                 Glyph.Speed -> {
                     p.moveTo(3f, 18f); p.cubicTo(-1f, 2f, 25f, 2f, 21f, 18f)
@@ -155,12 +162,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                     p.lineTo(20f, 6f)
                 }
                 Glyph.Search -> {
-                    drawCircle(
-                        color,
-                        7f,
-                        androidx.compose.ui.geometry.Offset(10f, 10f),
-                        style = Stroke(1.6f),
-                    )
+                    p.addOval(Rect(3f, 3f, 17f, 17f))
                     p.moveTo(15f, 15f)
                     p.lineTo(21f, 21f)
                 }
@@ -169,7 +171,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                         color,
                         4f,
                         androidx.compose.ui.geometry.Offset(12f, 8f),
-                        style = Stroke(1.6f),
+                        style = Stroke(strokeWidth),
                     )
                     p.moveTo(4f, 21f)
                     p.cubicTo(4f, 12f, 20f, 12f, 20f, 21f)
@@ -192,12 +194,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                         }
                     }
                     p.close()
-                    drawCircle(
-                        color,
-                        3f,
-                        androidx.compose.ui.geometry.Offset(12f, 12f),
-                        style = Stroke(1.6f),
-                    )
+                    p.addOval(Rect(9f, 9f, 15f, 15f))
                 }
                 Glyph.Audio -> {
                     p.moveTo(4f, 9f)
@@ -211,7 +208,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                     p.cubicTo(21f, 10f, 21f, 14f, 17f, 16f)
                 }
                 Glyph.Brightness -> {
-                    drawCircle(color, 4f, androidx.compose.ui.geometry.Offset(12f, 12f), style = Stroke(1.6f))
+                    drawCircle(color, 4f, androidx.compose.ui.geometry.Offset(12f, 12f), style = Stroke(strokeWidth))
                     for (ray in 0 until 8) {
                         val angle = ray * kotlin.math.PI / 4.0
                         p.moveTo(12f + kotlin.math.cos(angle).toFloat() * 7f, 12f + kotlin.math.sin(angle).toFloat() * 7f)
@@ -236,7 +233,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                         color,
                         9f,
                         androidx.compose.ui.geometry.Offset(12f, 12f),
-                        style = Stroke(1.6f),
+                        style = Stroke(strokeWidth),
                     )
                     p.moveTo(12f, 11f)
                     p.lineTo(12f, 17f)
@@ -261,12 +258,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                     p.close()
                 }
                 Glyph.Clock -> {
-                    drawCircle(
-                        color,
-                        9f,
-                        androidx.compose.ui.geometry.Offset(12f, 12f),
-                        style = Stroke(1.6f),
-                    )
+                    p.addOval(Rect(3f, 3f, 21f, 21f))
                     p.moveTo(12f, 7f)
                     p.lineTo(12f, 12f)
                     p.lineTo(15.5f, 12f)
@@ -276,7 +268,7 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                         color,
                         9f,
                         androidx.compose.ui.geometry.Offset(12f, 12f),
-                        style = Stroke(1.6f),
+                        style = Stroke(strokeWidth),
                     )
                     p.moveTo(7.5f, 12f)
                     p.lineTo(10.5f, 15f)
@@ -309,13 +301,9 @@ fun AppIcon(glyph: Glyph, modifier: Modifier = Modifier, color: Color = Palette.
                     p.moveTo(12f, 14.5f); p.lineTo(12f, 17.5f)
                 }
             }
-            drawPath(
-                p,
-                color,
-                style =
-                    if (glyph in setOf(Glyph.Play, Glyph.Star)) androidx.compose.ui.graphics.drawscope.Fill
-                    else Stroke(1.6f, cap = StrokeCap.Round),
-            )
+            drawArtworkIconPath(p, color, shadowPaint,
+                if (glyph in setOf(Glyph.Play, Glyph.Star)) Fill else Stroke(strokeWidth, cap = StrokeCap.Round),
+                iconScale)
         }
     }
 }

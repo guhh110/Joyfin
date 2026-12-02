@@ -4,12 +4,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import dev.joyfin.ui.components.drawArtworkIconPath
+import dev.joyfin.ui.components.rememberArtworkIconPaint
 import dev.joyfin.ui.device.LocalDeviceLayout
 
 @Composable
@@ -21,6 +22,7 @@ fun PlayerToggleButton(
     loading: Boolean = false,
 ) {
     val tv = LocalDeviceLayout.current.television
+    val shadowPaint = rememberArtworkIconPaint(!tv)
     PlayerTransportButton(
         if (loading) "正在加载" else if (playing) "暂停" else "继续播放",
         if (tv) 80.dp else 64.dp,
@@ -38,15 +40,13 @@ fun PlayerToggleButton(
             val unit = size.width / 24f
             val stroke = 1.6f * unit
             if (playing) {
-                listOf(9f, 15f).forEach { x ->
-                    drawLine(
-                        tint,
-                        Offset(x * unit, 5f * unit),
-                        Offset(x * unit, 19f * unit),
-                        stroke,
-                        StrokeCap.Round,
-                    )
+                val bars = Path().apply {
+                    listOf(9f, 15f).forEach { x ->
+                        moveTo(x * unit, 5f * unit)
+                        lineTo(x * unit, 19f * unit)
+                    }
                 }
+                drawArtworkIconPath(bars, tint, shadowPaint, Stroke(stroke, cap = StrokeCap.Round))
             } else {
                 // Triangle centroid is at the button center, including its optical rightward
                 // weight.
@@ -57,11 +57,8 @@ fun PlayerToggleButton(
                         lineTo(8.5f * unit, 19f * unit)
                         close()
                     }
-                drawPath(
-                    triangle,
-                    tint,
-                    style = Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round),
-                )
+                drawArtworkIconPath(triangle, tint, shadowPaint,
+                    Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
         }
     }

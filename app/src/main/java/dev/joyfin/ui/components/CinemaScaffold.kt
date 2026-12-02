@@ -53,7 +53,7 @@ fun CinemaHeader(
             verticalAlignment = Alignment.CenterVertically) {
             CinemaNav("首页", Glyph.Home, actions.home, "header:home", active == "home", focusModifier)
             CinemaNav("追剧", Glyph.Heart, actions.tracking, "header:tracking", active == "tracking", focusModifier)
-            CinemaNav("媒体库", Glyph.Library, { actions.library(null, "媒体库") }, "header:library", active == "library", focusModifier)
+            CinemaNav("片库", Glyph.Library, { actions.library(null, "媒体库") }, "header:library", active == "library", focusModifier)
             CinemaNav("搜索", Glyph.Search, actions.search, "header:search", active == "search", focusModifier)
             CinemaNav("设置", Glyph.Settings, actions.settings, "header:account", active == "settings", focusModifier)
         }
@@ -64,5 +64,6 @@ fun CinemaHeader(
 private fun CinemaNav(label: String, icon: Glyph, action: () -> Unit, key: String, selected: Boolean,
     focusModifier: @Composable (Modifier, String) -> Modifier) {
     ExpandingToolbarButton(label, icon, action, focusModifier(Modifier, key), selected = selected,
-        iconSize = 18.dp, tint = Palette.Muted, iconTag = "$key:icon", nameTag = "$key:hint")
+        iconSize = 18.dp, tint = artworkSecondaryColor(), iconTag = "$key:icon", nameTag = "$key:hint",
+        artworkContrast = LocalArtworkText.current)
 }

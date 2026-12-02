@@ -5,10 +5,13 @@ import android.graphics.Bitmap
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
@@ -60,7 +63,8 @@ class PlayerLayoutTest {
         setToolbarPreferences = toolbar)
 
     private fun withPlayer(tv: Boolean = false, initial: PlayerUiState = fixture,
-        panel: PlayerPanel? = null, fontScale: Float = 1f, widthDp: Int = 960, verify: () -> Unit) {
+        panel: PlayerPanel? = null, fontScale: Float = 1f, widthDp: Int = 960,
+        background: Color = Color.Black, verify: () -> Unit) {
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         try {
             scenario.onActivity { activity ->
@@ -81,7 +85,7 @@ class PlayerLayoutTest {
                             LocalDensity provides Density(density.density, fontScale)) {
                             val input = LocalInputModeManager.current
                             LaunchedEffect(tv) { input.requestInputMode(if (tv) InputMode.Keyboard else InputMode.Touch) }
-                            Box(Modifier.width(widthDp.dp).fillMaxHeight()) {
+                            Box(Modifier.width(widthDp.dp).fillMaxHeight().background(background)) {
                             PlayerRoute(state, actions(preview = seek.actions, toggle = { state = state.copy(playing = !state.playing) },
                                 speed = { state = state.copy(speed = it) },
                                 toolbar = { state = state.copy(toolbar = it) }), initialPanel = panel)
@@ -99,6 +103,39 @@ class PlayerLayoutTest {
             }
         } finally { scenario.close() }
     }
+
+    private fun assertArtworkCopy(tag: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true)
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val style = layouts.single().layoutInput.style
+        assertTrue("$tag uses opaque light text", style.color.alpha == 1f && style.color.red > .85f)
+        assertTrue("$tag shares the homepage shadow", style.shadow!!.color.alpha >= .8f &&
+            style.shadow!!.offset.y > 0f && style.shadow!!.blurRadius <= 6f)
+        val pixels = node.captureToImage().asAndroidBitmap()
+        var light = 0
+        var dark = 0
+        for (y in 0 until pixels.height) for (x in 0 until pixels.width) {
+            val pixel = pixels.getPixel(x, y)
+            if (android.graphics.Color.red(pixel) > 220) light++
+            if (android.graphics.Color.red(pixel) < 70) dark++
+        }
+        assertTrue("$tag has visible light strokes", light > 5)
+        assertTrue("$tag has dark separation on bright video", dark > 5)
+    }
+
+    private fun verifyContrastCopy() {
+        listOf("player:title", "player:clock", "player:position", "player:duration")
+            .forEach(::assertArtworkCopy)
+        compose.onNodeWithTag("player:speed").performSemanticsAction(SemanticsActions.RequestFocus)
+        assertArtworkCopy("player:toolbar-name")
+    }
+
+    @Test fun playerTextRemainsClearOnPureWhiteVideo() = withPlayer(tv = true,
+        background = Color.White) { verifyContrastCopy() }
+
+    @Test fun playerTextRemainsClearOnPureBlackVideo() = withPlayer(tv = true,
+        background = Color.Black) { verifyContrastCopy() }
 
     @Test fun mobileControlsAreIconsWithoutTechnicalText() = withPlayer {
         listOf("已暂停", "转码播放", "原画", "已自动兼容转换", "字幕", "倍速", "更多")

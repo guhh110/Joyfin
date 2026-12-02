@@ -30,7 +30,6 @@ internal data class TvHomeFeaturedArtwork(
     val landscape: Boolean,
     val tint: Color = Color.Transparent,
     val image: ImageBitmap? = null,
-    val fog: TvHomeBackdropFog? = null,
 )
 
 internal fun tvHomeAtmosphereColor(pixels: IntArray): Color {
@@ -86,7 +85,6 @@ internal fun TvHomeFeaturedBackdrop(state: TvHomeFeaturedState, unit: Dp) {
                             radius = size.maxDimension * if (poster) .60f else .85f)
                         onDrawBehind { drawRect(atmosphere) }
                     })
-                    TvHomeBackdropVeil(frame?.fog)
                     if (frame?.request != null) {
                         if (!frame.landscape && frame.image != null) {
                             val shape = RoundedCornerShape(unit * 18)

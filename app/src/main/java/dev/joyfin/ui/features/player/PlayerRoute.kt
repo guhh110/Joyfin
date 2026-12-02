@@ -64,6 +64,20 @@ fun PlayerRoute(
     imageCacheNamespace: String = "",
     initialPanel: PlayerPanel? = null,
 ) {
+    ArtworkTextContent {
+        PlayerContent(ui, actions, deviceControls, imageAuthorization, imageCacheNamespace, initialPanel)
+    }
+}
+
+@Composable
+private fun PlayerContent(
+    ui: PlayerUiState,
+    actions: PlayerActions,
+    deviceControls: PlayerDeviceControls?,
+    imageAuthorization: String,
+    imageCacheNamespace: String,
+    initialPanel: PlayerPanel?,
+) {
     var visible by remember { mutableStateOf(true) }
     var exitRequestedAt by remember(ui.itemId, ui.sourceId) { mutableStateOf<Long?>(null) }
     val context = LocalContext.current
@@ -446,6 +460,7 @@ private fun LockFloatingButton(
             glyph = if (locked) Glyph.Lock else Glyph.Unlock,
             modifier = Modifier.size(20.dp),
             color = if (locked) Color(0xFFFFD54F) else Color.White,
+            artworkShadow = true,
         )
     }
 }

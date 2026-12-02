@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
@@ -47,7 +48,8 @@ class NavigationLayoutTest {
     private val keys = listOf("home", "tracking", "library", "search", "account").map { "header:$it" }
     private val title = "这是一个很长的页面标题，用于验证大字体与窄屏时不会推移导航按钮".repeat(3)
 
-    private fun withNavigation(tv: Boolean = true, fontScale: Float = 1f, motionScale: Float = 1f, verify: () -> Unit) {
+    private fun withNavigation(tv: Boolean = true, fontScale: Float = 1f, motionScale: Float = 1f,
+        artwork: Boolean = false, verify: () -> Unit) {
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         try {
             scenario.onActivity { activity ->
@@ -67,8 +69,12 @@ class NavigationLayoutTest {
                                     search = { sheet = true }, submitSearch = {}, loadMore = {}, settings = {},
                                     favorite = {}, play = { _, _, _ -> }, retry = {}, logout = {}, setAutoNext = {})
                                 Column(Modifier.then(if (tv) Modifier.fillMaxSize() else Modifier.width(360.dp).fillMaxHeight())
-                                    .background(Palette.Background).testTag("nav:screen").padding(16.dp)) {
-                                    if (tv) CinemaHeader(title, actions, back = false, active = "tracking")
+                                    .background(if (artwork) Color(0xFFFFBE4F) else Palette.Background)
+                                    .testTag("nav:screen").padding(16.dp)) {
+                                    if (tv && artwork) ArtworkTextContent {
+                                        CinemaHeader(title, actions, back = false, active = "tracking")
+                                    }
+                                    else if (tv) CinemaHeader(title, actions, back = false, active = "tracking")
                                     else PageHeader(title)
                                     Spacer(Modifier.weight(1f))
                                     ActionButton("其他操作", {}, Modifier.focusTarget("nav:idle"))
@@ -120,6 +126,29 @@ class NavigationLayoutTest {
         return (0 until bitmap.height).maxOf { y ->
             (0 until bitmap.width).maxOf { x -> android.graphics.Color.red(bitmap.getPixel(x, y)) }
         }
+    }
+
+    @Test fun artworkToolbarHasBrightIconsAndSoftShadowsWithoutABackplate() = withNavigation(artwork = true) {
+        for (key in keys.filterNot { it == "header:tracking" }) {
+            val pixels = compose.onNodeWithTag("$key:icon", true).captureToImage().asAndroidBitmap()
+            val colors = (0 until pixels.height).flatMap { y -> (0 until pixels.width).map { x -> pixels.getPixel(x, y) } }
+            assertTrue("Idle icon is light on bright art", colors.any { android.graphics.Color.blue(it) > 220 })
+            assertTrue("Soft shadow separates the icon from bright artwork", colors.any {
+                android.graphics.Color.red(it) < 235 && android.graphics.Color.green(it) < 175 })
+            assertFalse("No heavy black keyline remains", colors.any {
+                android.graphics.Color.red(it) < 100 && android.graphics.Color.green(it) < 100 })
+            // A soft shadow can legitimately reach the tiny glyph capture's corner;
+            // the much larger button corner must remain completely untouched.
+            val button = compose.onNodeWithTag(key).captureToImage().asAndroidBitmap()
+            val corner = button.getPixel(0, 0)
+            assertEquals("Button corner retains original artwork, not a tile", 255, android.graphics.Color.red(corner))
+            assertEquals(190, android.graphics.Color.green(corner))
+            assertEquals(79, android.graphics.Color.blue(corner))
+        }
+        focus("header:search")
+        compose.onNodeWithTag("header:tracking").assertIsSelected()
+        compose.onNodeWithTag("header:search").assertIsNotSelected()
+        assertHints("header:search")
     }
 
     @Test fun expandingNamesKeepIconSlotsTitleAndToolbarHeightStable() = withNavigation {
@@ -231,7 +260,7 @@ class NavigationLayoutTest {
     }
 
     @Test fun mobileKeepsLabelsAndSingleLineTitleAtLargeFont() = withNavigation(tv = false, fontScale = 2f) {
-        listOf("首页", "追剧", "媒体库", "搜索").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        listOf("首页", "追剧", "片库", "搜索").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
         val results = mutableListOf<TextLayoutResult>()
         compose.onNodeWithText(title).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
         assertEquals(1, results.single().lineCount)

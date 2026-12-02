@@ -16,7 +16,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.interaction.actionVisualFeedback
 import dev.joyfin.ui.theme.Palette
@@ -121,6 +121,7 @@ fun ActionButton(
                     maxLines = maxLines,
                     overflow = TextOverflow.Ellipsis,
                     style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false)),
+                    shadowEnabled = !primary && enabled,
                 )
             }
             if (loading) LoadingSpinner(tint = color)

@@ -118,7 +118,13 @@ internal fun ScenarioPlayer(scenario: Scenario, initialPanel: PlayerPanel?, skip
     )
     BackHandler(onBack = onClose)
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        Image(painterResource(R.drawable.entry_harbor), contentDescription = null,
+        val contrastBackground = when ((context as? android.app.Activity)?.intent?.getStringExtra("playerBackground")) {
+            "white" -> Color.White
+            "black" -> Color.Black
+            else -> null
+        }
+        if (contrastBackground != null) Box(Modifier.fillMaxSize().background(contrastBackground))
+        else Image(painterResource(R.drawable.entry_harbor), contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = if (ui.videoScaleMode == VideoScaleMode.FIT) ContentScale.Fit else ContentScale.Crop)
         PlayerRoute(ui, actions, initialPanel = initialPanel)

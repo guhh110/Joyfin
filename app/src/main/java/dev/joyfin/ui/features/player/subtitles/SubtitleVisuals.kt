@@ -14,7 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Constraints
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.components.*
 import dev.joyfin.ui.theme.Palette
 import dev.joyfin.ui.interaction.LocalScreenFocus
@@ -53,7 +53,7 @@ internal fun SubtitleFileName(name: String, modifier: Modifier = Modifier,
             fitted
         }
     }
-    Text(display, Modifier.fillMaxWidth(), style = style, softWrap = true,
+    Text(display, Modifier.fillMaxWidth(), color = color, style = style, softWrap = true,
         maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }

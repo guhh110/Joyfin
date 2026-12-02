@@ -13,15 +13,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
@@ -248,7 +245,7 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
                 val selected = selectedItem(section)
                 Box(Modifier.fillMaxSize().testTag("home:section:${section.key}")) {
                     if (section.key == "featured") TvHomeFeaturedBackdrop(featured, unit)
-                    else TvHomeBackdrop(selected, images, collection = true, processor = backdropProcessor,
+                    else TvHomeBackdrop(selected, images, processor = backdropProcessor,
                         active = index == pager.settledPage && !pager.isScrollInProgress && !interactionBlocked)
                     Box(stage.align(Alignment.Center).then(
                         if (section.key == "featured") Modifier.testTag("home:hero") else Modifier)) {
@@ -261,10 +258,6 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
                                 if (section.key == "resume")
                                     resumeIndex = section.items.indexOfFirst { section.selectionKey(it) == key }.coerceAtLeast(0)
                             }, active)
-                        }
-                        if (sections.size > 1 && section.key != "featured") TvHomeNext(unit, index == sections.lastIndex,
-                            Modifier.align(Alignment.BottomStart).padding(start = unit * 80, bottom = unit * 48)) {
-                            goToPage(if (index == sections.lastIndex) 0 else index + 1)
                         }
                     }
                 }
@@ -283,15 +276,6 @@ internal fun TvHomeLayout(ui: HomeUiState, actions: BrowseActions, images: Artwo
                         true
                     } else event.key == Key.DirectionUp
                 })
-    }
-}
-
-@Composable
-private fun TvHomeNext(unit: Dp, last: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.size(unit * 60).focusProperties { canFocus = false }
-        .semantics { contentDescription = if (last) "返回精选" else "下一栏目" }
-        .stableAction(true, onClick = onClick), contentAlignment = Alignment.Center) {
-        AppIcon(Glyph.Down, Modifier.size(unit * 27).graphicsLayer { rotationZ = if (last) 180f else 0f }, Palette.Muted)
     }
 }
 

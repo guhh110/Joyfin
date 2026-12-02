@@ -94,10 +94,10 @@ internal fun rememberTvHomeFeaturedState(
         ).allowHardware(false).build()
         val loaded = if (current.media.id.isBlank() || request.data.toString().isBlank()) null
             else loader.execute(sized) as? SuccessResult
-        val processed = loaded?.let { processor.process(sized, it.drawable, size.width, size.height, landscape) }
+        val processed = loaded?.let { processor.process(it.drawable) }
         ensureActive()
         state.artwork = TvHomeFeaturedArtwork(current.key, sized.takeIf { loaded != null }, landscape,
-            processed?.tint ?: androidx.compose.ui.graphics.Color.Transparent, processed?.image, processed?.fog)
+            processed?.tint ?: androidx.compose.ui.graphics.Color.Transparent, processed?.image)
         readyRequest = request
     }
     val next = state.items.takeIf { it.size > 1 }?.get((state.selectedIndex + 1) % state.items.size)

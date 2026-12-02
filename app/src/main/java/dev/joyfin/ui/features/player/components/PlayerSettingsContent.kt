@@ -14,7 +14,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.data.PlaybackQuality
 import dev.joyfin.playback.PlayerUiState
 import dev.joyfin.playback.PlayerActions
@@ -114,6 +114,7 @@ internal fun PlayerSettingRow(
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(title, Modifier.width(96.dp), color = if (enabled) Palette.Text else Palette.Muted,
+                shadowEnabled = enabled,
                 fontSize = 14.sp, lineHeight = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(value, Modifier.weight(1f), color = Palette.Muted, textAlign = TextAlign.End,
                 fontSize = 12.sp, lineHeight = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

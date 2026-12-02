@@ -6,8 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -15,8 +14,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.ui.device.LocalDeviceLayout
+import dev.joyfin.ui.components.drawArtworkIconPath
+import dev.joyfin.ui.components.rememberArtworkIconPaint
 
 @Composable
 fun PlayerSkipButton(
@@ -26,6 +27,7 @@ fun PlayerSkipButton(
     modifier: Modifier = Modifier,
 ) {
     val tv = LocalDeviceLayout.current.television
+    val shadowPaint = rememberArtworkIconPaint(true)
     PlayerTransportButton(
         if (forward) "快进 10 秒" else "快退 10 秒",
         if (tv) 56.dp else 48.dp,
@@ -38,30 +40,24 @@ fun PlayerSkipButton(
             Canvas(Modifier.matchParentSize()) {
                 val unit = size.width / 24f
                 val stroke = Stroke(1.3f * unit, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                drawArc(
-                    tint,
-                    -90f,
-                    if (forward) 300f else -300f,
-                    false,
-                    Offset(2f * unit, 2f * unit),
-                    Size(20f * unit, 20f * unit),
-                    style = stroke,
-                )
                 val arrow =
                     Path().apply {
+                        arcTo(Rect(2f * unit, 2f * unit, 22f * unit, 22f * unit),
+                            -90f, if (forward) 300f else -300f, true)
                         val direction = if (forward) 1f else -1f
                         // Arrow tip meets the arc at twelve o'clock and follows its tangent.
                         moveTo((12f - direction * 3.5f) * unit, 0f)
                         lineTo(12f * unit, 2f * unit)
                         lineTo((12f - direction * 3.5f) * unit, 5f * unit)
                     }
-                drawPath(arrow, tint, style = stroke)
+                drawArtworkIconPath(arrow, tint, shadowPaint, stroke)
             }
             Text(
                 "10",
                 color = tint,
                 fontSize = if (tv) 10.sp else 9.sp,
                 fontWeight = FontWeight.Medium,
+                shadowEnabled = enabled,
             )
         }
     }

@@ -29,8 +29,10 @@ fun PlayerSubtitleSearchRoute(controller: PlayerSubtitleSearchController) {
     val ui by controller.state.collectAsState()
     if (!ui.open) return
     Dialog(onDismissRequest = controller::back, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        RememberScreenFocus("quick:query") {
-            FixedActionArea { PlayerSubtitleSearchContent(controller) }
+        ArtworkTextContent {
+            RememberScreenFocus("quick:query") {
+                FixedActionArea { PlayerSubtitleSearchContent(controller) }
+            }
         }
     }
 }

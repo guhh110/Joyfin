@@ -12,7 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
+import dev.joyfin.ui.components.artworkSecondaryColor
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import dev.joyfin.ui.components.rememberArtworkRequest
@@ -32,7 +33,7 @@ internal fun TvHomeFeaturedTitle(item: TvHomeFeaturedItem, images: ArtworkSource
                 modifier = Modifier.testTag("hero:title-main"))
             title.subtitle?.let { subtitle ->
                 Spacer(Modifier.height(unit * 12))
-                Text(subtitle, color = Palette.Text.copy(alpha = .72f), fontWeight = FontWeight.Normal,
+                Text(subtitle, color = artworkSecondaryColor(), fontWeight = FontWeight.Medium,
                     fontSize = (unit.value * if (largeFont) 26 else 30).sp,
                     lineHeight = (unit.value * if (largeFont) 36 else 42).sp,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,

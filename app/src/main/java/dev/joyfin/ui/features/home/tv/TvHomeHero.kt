@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 
 @Composable
-internal fun TvHomeBackdrop(item: Media?, images: ArtworkSource, collection: Boolean = false,
+internal fun TvHomeBackdrop(item: Media?, images: ArtworkSource,
     processor: TvHomeBackdropProcessor = rememberTvHomeBackdropProcessor(images), active: Boolean = true,
     detail: Boolean = false,
     content: (@Composable () -> Unit)? = null) {
@@ -42,14 +42,13 @@ internal fun TvHomeBackdrop(item: Media?, images: ArtworkSource, collection: Boo
         val sized = request.newBuilder().size(size.width.coerceIn(1, 1920), size.height.coerceIn(1, 1080))
             .allowHardware(false).build()
         val loaded = if (request.data.toString().isBlank()) null else loader.execute(sized) as? SuccessResult
-        val processed = loaded?.let { processor.process(sized, it.drawable, size.width, size.height) }
+        val processed = loaded?.let { processor.process(it.drawable) }
         ensureActive()
         frame = processed
     }
     Box(Modifier.fillMaxSize().background(Palette.Background)) {
         if (content != null) {
             content()
-            TvHomeBackdropVeil(null, collection, detail)
         } else key(processor) {
             Crossfade(frame, animationSpec = rememberMotionSpec(180), label = "homeSectionBackdrop") { current ->
                 Box(Modifier.fillMaxSize()) {
@@ -58,7 +57,6 @@ internal fun TvHomeBackdrop(item: Media?, images: ArtworkSource, collection: Boo
                             .then(if (detail) Modifier.testTag("detail:backdrop:ready") else Modifier),
                             contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd)
                     }
-                    TvHomeBackdropVeil(current?.fog, collection, detail)
                 }
             }
         }

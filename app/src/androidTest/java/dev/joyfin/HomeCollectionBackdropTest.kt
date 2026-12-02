@@ -30,7 +30,7 @@ class HomeCollectionBackdropTest {
             scenario.onActivity { activity ->
                 activity.setContent {
                     BoundlessTheme {
-                        TvHomeBackdrop(null, images, collection = true) {
+                        TvHomeBackdrop(null, images) {
                             Box(Modifier.fillMaxSize().background(Color(.8f, .8f, .8f)))
                         }
                     }

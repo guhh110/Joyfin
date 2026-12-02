@@ -2,10 +2,15 @@ package dev.joyfin
 
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -24,6 +29,9 @@ import dev.joyfin.browse.TvHomeDiscoveryUiState
 import dev.joyfin.ui.device.DeviceLayout
 import dev.joyfin.ui.device.LocalDeviceLayout
 import dev.joyfin.ui.features.home.HomeRoute
+import dev.joyfin.ui.features.home.tv.TvHomeCollection
+import dev.joyfin.ui.features.home.tv.TvHomeSection
+import dev.joyfin.ui.components.ArtworkTextContent
 import dev.joyfin.ui.interaction.RememberScreenFocus
 import dev.joyfin.ui.model.ArtworkSource
 import dev.joyfin.ui.model.BrowseActions
@@ -139,8 +147,53 @@ class HomeLayoutTest {
         awaitFocused("hero:play")
     }
 
+    @Test fun tvGalleryLargeFontAndLongRailKeepInformationSeparateAndReachEveryCard() {
+        val media = (0..17).map { Media("gallery$it", "很长的作品标题与遥远归途的故事 $it", "Movie",
+            year = 2026, overview = "旅人穿越群山与海港，在漫长旅途中寻找回家的方向。".repeat(4)) }
+        val actions = BrowseActions(back = {}, home = {}, open = {}, openPerson = {}, selectEpisode = {},
+            retryLibrary = {}, selectSeason = {}, library = { _, _ -> }, search = {}, submitSearch = {},
+            loadMore = {}, settings = {}, favorite = {}, play = { _, _, _ -> }, retry = {}, logout = {}, setAutoNext = {})
+        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        try {
+            scenario.onActivity { activity -> activity.setContent {
+                BoundlessTheme {
+                    val density = LocalDensity.current.density
+                    CompositionLocalProvider(LocalDeviceLayout provides DeviceLayout(true, 960),
+                        LocalDensity provides Density(density, 1.5f), LocalMotionScale provides 0f) {
+                        val input = LocalInputModeManager.current
+                        LaunchedEffect(Unit) { input.requestInputMode(InputMode.Keyboard) }
+                        RememberScreenFocus("最近加入:gallery0") {
+                            var selected by remember { mutableStateOf<String?>("gallery0") }
+                            BoxWithConstraints(Modifier.fillMaxSize()) {
+                                val unit = minOf(maxWidth / 1920, maxHeight / 1080)
+                                ArtworkTextContent {
+                                    TvHomeCollection(TvHomeSection("latest", "最近加入", media),
+                                        ArtworkSource({ "" }, { "" }, { null }, { null }, ""), actions,
+                                        unit, selected, { selected = it }, active = true)
+                                }
+                            }
+                        }
+                    }
+                }
+            } }
+            awaitFocused("最近加入:gallery0")
+            for (index in 0..16) {
+                compose.onNodeWithTag("最近加入:gallery$index").performKeyInput { pressKey(Key.DirectionRight) }
+                awaitFocused("最近加入:gallery${index+1}")
+            }
+            val information = compose.onNodeWithTag("home:collection-information:gallery17").getUnclippedBoundsInRoot()
+            val card = compose.onNodeWithTag("最近加入:gallery17").getUnclippedBoundsInRoot()
+            assertTrue("Large text stays above the bottom rail", information.bottom < card.top)
+            compose.onNodeWithTag("home:collection-overview").assertIsDisplayed()
+            for (index in 17 downTo 1) {
+                compose.onNodeWithTag("最近加入:gallery$index").performKeyInput { pressKey(Key.DirectionLeft) }
+                awaitFocused("最近加入:gallery${index-1}")
+            }
+        } finally { scenario.close() }
+    }
+
     @Test
-    fun tvSectionHeaderMoreKeepsOneFocusOutlineAndRestoresTheExpandedCard() {
+    fun tvSectionHeaderMoreKeepsOneFocusOutlineAndRestoresTheStableCard() {
         val latest = listOf(Media("first", "第一部影片", "Movie", year = 2025),
             Media("second", "第二部影片", "Movie", year = 2026, rating = 8.8, ticks = 72_000_000_000))
         val library = Media("library", "电影库", "CollectionFolder")
@@ -176,12 +229,24 @@ class HomeLayoutTest {
             awaitFocused("hero:play").performKeyInput { pressKey(Key.DirectionDown) }
             awaitFocused("hero:candidate:first").performKeyInput { pressKey(Key.DirectionDown) }
             awaitFocused("最近加入:first")
+            val firstBounds = compose.onNodeWithTag("最近加入:first").getUnclippedBoundsInRoot()
+            val secondBounds = compose.onNodeWithTag("最近加入:second").getUnclippedBoundsInRoot()
             compose.onNodeWithTag("home:card-metadata:first", useUnmergedTree = true)
                 .assertIsDisplayed().assertTextEquals("2025")
             compose.onNodeWithTag("home:card-metadata:second", useUnmergedTree = true).assertDoesNotExist()
             val headerMore = compose.onNodeWithTag("home:latest:more").getUnclippedBoundsInRoot()
             compose.onNodeWithTag("最近加入:first").performKeyInput { pressKey(Key.DirectionRight) }
             awaitFocused("最近加入:second").assertIsSelected()
+            assertEquals(firstBounds, compose.onNodeWithTag("最近加入:first").getUnclippedBoundsInRoot())
+            assertEquals(secondBounds, compose.onNodeWithTag("最近加入:second").getUnclippedBoundsInRoot())
+            val information = compose.onNodeWithTag("home:collection-information:second").getUnclippedBoundsInRoot()
+            assertTrue("Information is above the small bottom rail", information.bottom < secondBounds.top)
+            assertTrue("Card is a small landscape tile", secondBounds.right - secondBounds.left >
+                secondBounds.bottom - secondBounds.top)
+            assertTrue("Thumbnails cover less than one sixth of the viewport",
+                compose.onNodeWithTag("home:collection-art:second", useUnmergedTree = true)
+                    .getUnclippedBoundsInRoot().let { (it.right - it.left).value * (it.bottom - it.top).value * 5 } <
+                    compose.onRoot().getUnclippedBoundsInRoot().let { (it.right - it.left).value * (it.bottom - it.top).value } / 6)
             compose.onNodeWithTag("home:card-metadata:first", useUnmergedTree = true).assertDoesNotExist()
             compose.onNodeWithTag("home:card-metadata:second", useUnmergedTree = true)
                 .assertIsDisplayed().assertTextEquals("2026 · 8.8 分 · 120 分钟")
@@ -200,11 +265,12 @@ class HomeLayoutTest {
             val title = compose.onNodeWithText("最近加入").getUnclippedBoundsInRoot()
             val header = compose.onNodeWithTag("home:section-header:latest").getUnclippedBoundsInRoot()
             assertEquals(headerMore, more)
-            assertEquals(header.right, more.right)
+            assertTrue("View all stays beside its section, not at the far edge", more.right < header.right / 2)
             assertEquals((title.top + title.bottom) / 2, (more.top + more.bottom) / 2)
             assertTrue(more.left > title.right)
+            assertTrue("Title and action form one group", more.left - title.right < title.bottom - title.top)
             assertTrue(more.bottom < expanded.top)
-            assertTrue(more.bottom - more.top < (expanded.bottom - expanded.top) / 3)
+            assertTrue(more.bottom - more.top < (expanded.bottom - expanded.top) / 2)
 
             compose.onNodeWithTag("home:latest:more").performKeyInput { pressKey(Key.DirectionDown) }
             awaitFocused("最近加入:second")
@@ -637,7 +703,7 @@ class HomeLayoutTest {
             compose.onNodeWithTag("继续观看:resume2").assertIsFocused()
             val expanded = compose.onNodeWithTag("继续观看:resume2").getUnclippedBoundsInRoot()
             val poster = compose.onNodeWithTag("继续观看:resume").getUnclippedBoundsInRoot()
-            assertTrue(expanded.right - expanded.left > (poster.right - poster.left) * 2)
+            assertEquals("Selected card does not expand", expanded.right - expanded.left, poster.right - poster.left)
             compose.onNodeWithTag("继续观看:resume2").performKeyInput { pressKey(Key.DirectionDown) }
             compose.onNodeWithTag("最近加入:latest").assertIsDisplayed()
             compose.onNodeWithTag("最近加入:latest").performKeyInput { pressKey(Key.DirectionUp) }

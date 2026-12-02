@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Text
+import dev.joyfin.ui.components.ArtworkText as Text
 import dev.joyfin.browse.HomeRegion
 import dev.joyfin.browse.TrackingUiState
 import dev.joyfin.browse.TvHomeDiscoveryUiState
@@ -103,10 +103,12 @@ internal fun TvHomeFeaturedHero(
         }) {
         if (current != null) {
             TvHomeFeaturedTitle(current, images, unit, largeFont)
-            Text(current.metadata, color = Palette.Text.copy(alpha = .82f), fontSize = (unit.value * 24).sp,
+            Text(current.metadata, color = artworkSecondaryColor(), fontWeight = FontWeight.Medium,
+                fontSize = (unit.value * 24).sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.height(unit * 42).testTag("hero:metadata"))
-            Text(current.media.overview, color = Palette.Muted, fontSize = (unit.value * 25).sp,
+            Text(current.media.overview, color = artworkSecondaryColor(), fontWeight = FontWeight.Medium,
+                fontSize = (unit.value * 25).sp,
                 lineHeight = (unit.value * 34).sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.width(unit * 800).height(unit * 42).testTag("hero:overview"))
@@ -228,7 +230,8 @@ internal fun TvHomeFeaturedHero(
                     }
                 }
                 Text(item.title, Modifier.padding(top = unit * 10).fillMaxWidth(),
-                    color = if (selected || focused) Palette.Text else Palette.Muted,
+                    color = if (selected || focused) Palette.Text else artworkSecondaryColor(),
+                    fontWeight = FontWeight.Medium,
                     fontSize = (unit.value * 21).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         } }

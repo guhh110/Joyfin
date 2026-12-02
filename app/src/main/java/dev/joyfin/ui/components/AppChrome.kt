@@ -62,7 +62,7 @@ fun AppHeader(actions: BrowseActions, back: Boolean = false, statusBarInset: Boo
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionButton("首页", actions.home, Modifier.focusTarget("header:home"), icon = Glyph.Home, quiet = true, selected = active == "home", maxLines = 1)
                 ActionButton("追剧", actions.tracking, Modifier.focusTarget("header:tracking"), icon = Glyph.Heart, quiet = true, selected = active == "tracking", maxLines = 1)
-                ActionButton("媒体库", { actions.library(null, "媒体库") }, Modifier.focusTarget("header:library"), icon = Glyph.Library, quiet = true, selected = active == "library", maxLines = 1)
+                ActionButton("片库", { actions.library(null, "媒体库") }, Modifier.focusTarget("header:library"), icon = Glyph.Library, quiet = true, selected = active == "library", maxLines = 1)
             }
         } else Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -78,7 +78,7 @@ fun MobileBrowseNavigation(actions: BrowseActions, active: String) {
     val destinations = listOf(
         Triple("home", "首页", Glyph.Home),
         Triple("tracking", "追剧", Glyph.Heart),
-        Triple("library", "媒体库", Glyph.Library),
+        Triple("library", "片库", Glyph.Library),
         Triple("search", "搜索", Glyph.Search),
     )
     Column(
