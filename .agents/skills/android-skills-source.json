@@ -1,0 +1,192 @@
+{
+  "repository": "https://github.com/android/skills",
+  "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+  "installed_at": "2026-12-30T09:15:23.4109293+08:00",
+  "skill_count": 46,
+  "skills": [
+    {
+      "name": "agp-9-upgrade",
+      "upstream_path": "build-system/agp/agp-9-upgrade"
+    },
+    {
+      "name": "camerax",
+      "upstream_path": "camera/camerax"
+    },
+    {
+      "name": "android-for-cars-parked-apps",
+      "upstream_path": "cars/android-for-cars-parked-apps"
+    },
+    {
+      "name": "appfunctions",
+      "upstream_path": "device-ai/appfunctions"
+    },
+    {
+      "name": "litert-lm",
+      "upstream_path": "device-ai/litert/litert-lm"
+    },
+    {
+      "name": "litert-runtime",
+      "upstream_path": "device-ai/litert/litert-runtime"
+    },
+    {
+      "name": "ml-kit-genai-decision",
+      "upstream_path": "device-ai/ml-kit-genai-decision"
+    },
+    {
+      "name": "ml-kit-genai-embedding",
+      "upstream_path": "device-ai/ml-kit-genai-embedding"
+    },
+    {
+      "name": "ml-kit-genai-prompt-api",
+      "upstream_path": "device-ai/ml-kit-genai-prompt-api"
+    },
+    {
+      "name": "mlkit-agent-api",
+      "upstream_path": "device-ai/mlkit-agent-api"
+    },
+    {
+      "name": "android-cli",
+      "upstream_path": "devtools/android-cli"
+    },
+    {
+      "name": "credential-holder",
+      "upstream_path": "identity/digital-credentials/credential-holder"
+    },
+    {
+      "name": "credential-issuer",
+      "upstream_path": "identity/digital-credentials/credential-issuer"
+    },
+    {
+      "name": "credential-verifier",
+      "upstream_path": "identity/digital-credentials/credential-verifier"
+    },
+    {
+      "name": "phone-number-verification",
+      "upstream_path": "identity/digital-credentials/phone-number-verification"
+    },
+    {
+      "name": "restore-credentials",
+      "upstream_path": "identity/restore-credentials"
+    },
+    {
+      "name": "verified-email",
+      "upstream_path": "identity/verified-email"
+    },
+    {
+      "name": "adaptive",
+      "upstream_path": "jetpack-compose/adaptive"
+    },
+    {
+      "name": "ink-app-builder",
+      "upstream_path": "jetpack-compose/ink/ink-app-builder"
+    },
+    {
+      "name": "ink-custom-brush-builder",
+      "upstream_path": "jetpack-compose/ink/ink-custom-brush-builder"
+    },
+    {
+      "name": "jetpack-compose-performance",
+      "upstream_path": "jetpack-compose/jetpack-compose-performance"
+    },
+    {
+      "name": "compose-m2-to-m3-migration",
+      "upstream_path": "jetpack-compose/migration/compose-m2-to-m3-migration"
+    },
+    {
+      "name": "migrate-xml-views-to-jetpack-compose",
+      "upstream_path": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose"
+    },
+    {
+      "name": "media3-cast-integration",
+      "upstream_path": "media/media3-cast-integration"
+    },
+    {
+      "name": "ios-to-android",
+      "upstream_path": "migration/ios-to-android"
+    },
+    {
+      "name": "navigation-3",
+      "upstream_path": "navigation/navigation-3"
+    },
+    {
+      "name": "navigation-event",
+      "upstream_path": "navigation/navigation-event"
+    },
+    {
+      "name": "anr-audit-and-fix",
+      "upstream_path": "performance/anr-audit-and-fix"
+    },
+    {
+      "name": "bitmap-memory-analyzer",
+      "upstream_path": "performance/bitmap-memory-analyzer"
+    },
+    {
+      "name": "r8-analyzer",
+      "upstream_path": "performance/r8-analyzer"
+    },
+    {
+      "name": "engage-sdk-integration",
+      "upstream_path": "play/engage-sdk-integration"
+    },
+    {
+      "name": "play-billing-library-version-upgrade",
+      "upstream_path": "play/play-billing-library-version-upgrade"
+    },
+    {
+      "name": "play-policy-insights",
+      "upstream_path": "play/play-policy-insights"
+    },
+    {
+      "name": "android-profiler",
+      "upstream_path": "profilers/android-profiler"
+    },
+    {
+      "name": "android-intent-security",
+      "upstream_path": "security/android-intent-security"
+    },
+    {
+      "name": "android-jni-security",
+      "upstream_path": "security/android-jni-security"
+    },
+    {
+      "name": "android-permissions-security",
+      "upstream_path": "security/android-permissions-security"
+    },
+    {
+      "name": "edge-to-edge",
+      "upstream_path": "system/edge-to-edge"
+    },
+    {
+      "name": "glance-appwidget-updates-and-memory",
+      "upstream_path": "system/glance-appwidget-updates-and-memory"
+    },
+    {
+      "name": "glance-canonical-layouts",
+      "upstream_path": "system/glance-canonical-layouts"
+    },
+    {
+      "name": "testing-setup",
+      "upstream_path": "testing/testing-setup"
+    },
+    {
+      "name": "leanback-to-compose-tv-migration",
+      "upstream_path": "tv/leanback-to-compose-tv-migration"
+    },
+    {
+      "name": "wear-compose-m3",
+      "upstream_path": "wear/wear-compose-m3"
+    },
+    {
+      "name": "wear-widgets",
+      "upstream_path": "wear/wear-widgets"
+    },
+    {
+      "name": "display-glasses-with-jetpack-compose-glimmer",
+      "upstream_path": "xr/display-glasses-with-jetpack-compose-glimmer"
+    },
+    {
+      "name": "projected-hardware",
+      "upstream_path": "xr/projected-hardware"
+    }
+  ]
+}

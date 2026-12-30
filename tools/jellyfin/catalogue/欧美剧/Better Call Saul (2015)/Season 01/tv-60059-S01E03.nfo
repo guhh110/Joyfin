@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>Suspecting Nacho plans to grab the Kettlemans' embezzled cash, Jimmy tips the family, finds them 'kidnapped' in the woods with the loot, and starts edging from low-rent advocate toward slippery fixer.</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:05</dateadded>
+  <title>风骚律师 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.6</rating>
+  <year>2015</year>
+  <imdbid>tt3858672</imdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Better Call Saul (2015)\Season 01\tv-60059-S01E03-thumb.jpg</poster>
+  </art>
+  <showtitle>风骚律师</showtitle>
+  <episode>3</episode>
+  <season>1</season>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

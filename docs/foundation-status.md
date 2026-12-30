@@ -1,0 +1,38 @@
+# Joyfin 当前实现与验证
+
+2026-12-30：已从演示骨架推进到真实 Jellyfin 浏览/播放链路。详细问题、证据和限制见 [实施审查](implementation-review.md)，测试库使用说明见 [种子工具](../tools/jellyfin/README.md)。未完成所有页面的逐像素验收，不将“代码存在”描述成运行验证。
+
+## 当前实现
+
+- Kotlin、Compose for TV、单 Activity、app 单模块，Hilt/KSP2、Navigation 3、生命周期感知 StateFlow。
+- 首次登录页、服务器会话恢复、账号退出；官方 Jellyfin Kotlin SDK 封装于数据层，令牌使用 Android Keystore AES-GCM 保护，密码不持久化；401 清理无效会话。
+- 动态媒体库顶栏，首页推荐/继续观看/最近添加/高分轨道，服务端分页片库和显式提交搜索，电影/系列详情、选季和演职人员。
+- 独立根导航栈；各库筛选、排序及 UI 快照保留；稳定 ID 和布局就绪焦点恢复，主视觉可见区滚动，侧栏焦点限制及层级返回。
+- UserMediaRepository 与服务端收藏；收藏失败反馈。SettingsRepository/DataStore 持久化三个偏好，按服务器和用户隔离。
+- 前台目的地拥有 Media3 PlaybackSession、PlayerSurface，真实进度、暂停、跳转、倍速、轨道、选集、跨季队列、自动下一集和诊断。离开释放，后台暂停，起播/进度/停止向服务器上报。
+- 内嵌和已有外挂字幕；字幕 Cues 文本/位图绘制，在线字幕搜索及字幕包不在本轮范围。
+- 原型目录和素材、架构文档、官方技能均保留；DemoMediaRepository 只用于固定数据/测试，生产绑定为 JellyfinMediaRepository。旧演示播放 ViewModel 已移除。
+
+## 验证
+
+- Debug APK 构建通过，安装及启动成功。
+- JVM 测试 11 项通过：状态恢复、失败重试、收藏失败、季度/继续观看隔离、导航、分页失败与取消、旧搜索结果隔离。
+- TV 真实服务集成测试覆盖登录、搜索、设置返回、D-pad 季度及重建、播放首帧/时间推进/暂停/跳转/倍速、内嵌与外挂字幕、双音轨、跨季选集和续播。
+- HEVC、4K SDR、无音轨样本在模拟器出首帧；格式集合不是所有设备兼容性承诺。
+- Lint 无错误，最终检查 43 警告、3 提示，包含依赖更新、旧资源未使用、TV Banner/Manifest 等，不为了消除版本提示擅自升级工具链。最终 6 项 TV 集成测试全部通过。
+- 测试种子 308 个媒体文件逐个 ffprobe 和完整解码成功。服务总计 40 部电影、22 系列、285 集；52 新作品有简介与演职人员，49 有海报、42 有评分。
+
+## 命令和入口
+
+PowerShell：只在当前终端设置 JAVA_HOME=D:/And/AndroidStudio/Rabbit/jbr、GRADLE_USER_HOME=C:/Users/<user>/.gradle，不改全局 Java。
+
+- ./gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+- ./gradlew.bat :app:connectedDebugAndroidTest，使用 instrumentation 参数提供测试用户名与密码。
+- app/src/main/java/com/joyfin/tv/app：根导航和会话 ViewModel。
+- data/remote：SDK 连接、网络模型映射；data/repository：内容、用户、偏好和播放契约。
+- playback：前台播放引擎、状态和生命周期；feature：页面及 UI 状态。
+- APK：app/build/outputs/apk/debug/app-debug.apk。模拟器服务器地址：http://10.0.2.2:8096/。
+
+## 未完成验收
+
+全页面逐像素比对、全部 D-pad 路径、进程死亡恢复、HLS 转码、HDR/Dolby Vision/音频直通、ASS 高保真排版未完整验证；3 个作品海报及多数演员头像仍缺。发布性能、Room 和后台播放仍为后续范围。具体边界见实施审查，不以静态剧照或编译通过替代真实播放证据。

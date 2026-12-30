@@ -1,0 +1,29 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.iml
+__pycache__/
+*.pyc
+.gradle-user-home/
+
+# Local tools, generated deliverables and machine state
+.codex/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# The extracted prototype is versioned; retain the original archive locally.
+/Joyfin-TV-Prototype.zip

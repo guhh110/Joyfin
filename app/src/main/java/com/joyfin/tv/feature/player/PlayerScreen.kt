@@ -1,0 +1,429 @@
+package com.joyfin.tv.feature.player
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.C
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.ui.compose.PlayerSurface
+import androidx.tv.material3.Text
+import com.joyfin.tv.data.repository.SettingsRepository
+import com.joyfin.tv.playback.*
+import com.joyfin.tv.ui.components.*
+import com.joyfin.tv.ui.focus.restoreFocus
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
+class PlayerViewModel
+@Inject
+constructor(val factory: PlaybackSessionFactory, val settings: SettingsRepository) : ViewModel()
+
+private enum class Panel(val title: String) {
+    Episodes("选集"),
+    Audio("音轨"),
+    Subtitles("字幕"),
+    Speed("播放速度"),
+}
+
+@androidx.annotation.OptIn(UnstableApi::class)
+@Composable
+fun PlayerRoute(episodeId: String) {
+    val dependencies = hiltViewModel<PlayerViewModel>()
+    val scope = rememberCoroutineScope()
+    val session = remember { dependencies.factory.create(scope) }
+    val preferences by
+        dependencies.settings.preferences.collectAsStateWithLifecycle(
+            com.joyfin.tv.data.repository.PlaybackPreferences()
+        )
+    val state by session.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(preferences) { session.preferences(preferences) }
+    var playingId by rememberSaveable(episodeId) { mutableStateOf(episodeId) }
+    LaunchedEffect(session) { session.open(playingId) }
+    LaunchedEffect(state.plan?.itemId) { state.plan?.itemId?.let { playingId = it } }
+    DisposableEffect(session) { onDispose { session.close() } }
+    LifecycleStartEffect(session) {
+        session.foreground(true)
+        onStopOrDispose { session.foreground(false) }
+    }
+    PlayerScreen(session, state)
+}
+
+@androidx.annotation.OptIn(UnstableApi::class)
+@Composable
+private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
+    var controls by rememberSaveable { mutableStateOf(true) }
+    var diagnostics by rememberSaveable { mutableStateOf(false) }
+    var panel by rememberSaveable { mutableStateOf<Panel?>(null) }
+    var trigger by rememberSaveable { mutableStateOf("暂停") }
+    var restore by remember { mutableStateOf<String?>(null) }
+    val focus = remember { mutableMapOf<String, FocusRequester>() }
+    val hidden = remember { FocusRequester() }
+    val plan = state.plan
+    BackHandler(controls && panel == null) { controls = false }
+    LaunchedEffect(controls, panel, restore, state.error) {
+        if (!controls) hidden.requestFocus()
+        else if (panel == null) focus[restore ?: "暂停"]?.requestFocus()
+    }
+    fun open(value: Panel, label: String) {
+        trigger = label
+        panel = value
+    }
+    fun close() {
+        panel = null
+        restore = trigger
+    }
+    Box(
+        Modifier.fillMaxSize()
+            .background(Color.Black)
+            .testTag("player-runtime")
+            .semantics {
+                stateDescription =
+                    "frame=${state.rendered};position=${state.position};paused=${state.paused};audio=${state.audio};subtitle=${state.subtitle};speed=${state.speed}"
+            }
+            .onPreviewKeyEvent { event ->
+                if (panel != null) return@onPreviewKeyEvent false
+                val toggle =
+                    event.key == Key.MediaPlayPause ||
+                        event.key == Key.Spacebar ||
+                        !controls &&
+                            event.key in listOf(Key.Enter, Key.DirectionCenter, Key.NumPadEnter)
+                if (toggle) {
+                    if (event.type == KeyEventType.KeyUp) session.toggle()
+                    true
+                } else if (!controls && event.type == KeyEventType.KeyDown)
+                    when (event.key) {
+                        Key.DirectionLeft -> {
+                            session.seek(-10)
+                            true
+                        }
+                        Key.DirectionRight -> {
+                            session.seek(10)
+                            true
+                        }
+                        Key.DirectionUp,
+                        Key.DirectionDown -> {
+                            controls = true
+                            true
+                        }
+                        else -> false
+                    }
+                else false
+            }
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            val videoModifier =
+                if (maxWidth / maxHeight > state.aspectRatio)
+                    Modifier.fillMaxHeight().aspectRatio(state.aspectRatio)
+                else Modifier.fillMaxWidth().aspectRatio(state.aspectRatio)
+            PlayerSurface(session.player, videoModifier.testTag("player-surface"))
+        }
+        Column(
+            Modifier.align(Alignment.BottomCenter)
+                .padding(bottom = if (controls) 170.dp else 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            state.cues.forEach { cue ->
+                cue.text?.let {
+                    Text(
+                        it.toString(),
+                        Modifier.background(Color(0x99000000))
+                            .padding(horizontal = 5.dp, vertical = 2.dp),
+                        fontSize = 20.sp,
+                        color = Color.White,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
+                cue.bitmap?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null) }
+            }
+        }
+        if (!controls) Box(Modifier.fillMaxSize().focusRequester(hidden).focusable())
+        if (state.buffering && state.error == null)
+            Text("正在缓冲…", Modifier.align(Alignment.Center), fontSize = 14.sp)
+        state.error?.let { error ->
+            Column(
+                Modifier.align(Alignment.Center).background(Color(0xDA101014)).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(error, fontSize = 14.sp)
+                CinemaButton(session::retry, Modifier.restoreFocus(true), primary = true) {
+                    Text("重试")
+                }
+            }
+        }
+        if (controls && plan != null) {
+            Box(
+                Modifier.matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color(0x99000000),
+                            .25f to Color.Transparent,
+                            .44f to Color.Transparent,
+                            1f to Color.Black,
+                        )
+                    )
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 48.dp, vertical = 27.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(plan.media.title, fontSize = 11.sp)
+                Badge(plan.method)
+                Spacer(Modifier.weight(1f))
+                CinemaClock()
+            }
+            if (state.paused)
+                Text(
+                    "Ⅱ  已暂停",
+                    Modifier.align(Alignment.Center).background(Color(0x99000000)).padding(12.dp),
+                    fontSize = 12.sp,
+                )
+            if (diagnostics)
+                Column(
+                    Modifier.padding(start = 48.dp, top = 80.dp)
+                        .width(240.dp)
+                        .background(Color(0xDC09090C))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text("播放诊断", fontSize = 12.sp)
+                    Text(
+                        "${plan.method}\n视频  ${plan.video}\n音频  ${plan.audio}\n码率  ${if(plan.bitrate>0)"%.2f Mbps".format(plan.bitrate/1000000.0)else"未知"}\n缓冲  ${state.buffered/1000} 秒",
+                        fontSize = 10.sp,
+                        color = CinemaMuted,
+                    )
+                }
+            Column(
+                Modifier.align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(start = 48.dp, end = 48.dp, bottom = 27.5.dp),
+                verticalArrangement = Arrangement.spacedBy(13.dp),
+            ) {
+                val season = plan.media.seasons.find { it.id == plan.episode.seasonId }
+                Text(
+                    plan.media.title + (season?.let { " · 第 ${it.number} 季" } ?: ""),
+                    color = CinemaMuted,
+                    fontSize = 11.5.sp,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        if (plan.media.kind == "Movie") plan.media.title
+                        else "第 ${plan.episode.number} 集 · ${plan.episode.title}",
+                        Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        fontSize = 21.sp,
+                    )
+                    if (plan.media.is4k) Badge("4K UHD", true)
+                    plan.media.quality?.let { Badge(it) }
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(timecode(state.position), fontSize = 10.sp)
+                    Box(
+                        Modifier.weight(1f)
+                            .height(17.dp)
+                            .semantics { contentDescription = "播放进度" }
+                            .onPreviewKeyEvent { event ->
+                                if (
+                                    event.type == KeyEventType.KeyDown &&
+                                        event.key in listOf(Key.DirectionLeft, Key.DirectionRight)
+                                ) {
+                                    session.seek(if (event.key == Key.DirectionLeft) -10 else 10)
+                                    true
+                                } else false
+                            }
+                            .focusable(),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Box(Modifier.fillMaxWidth().height(2.5.dp).background(Color(0x55FFFFFF)))
+                        Box(
+                            Modifier.fillMaxWidth(
+                                    if (state.duration > 0)
+                                        (state.position.toFloat() / state.duration).coerceIn(0f, 1f)
+                                    else 0f
+                                )
+                                .height(2.5.dp)
+                                .background(Color.White)
+                        )
+                    }
+                    Text(timecode(state.duration), fontSize = 10.sp)
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PlayerControl("暂停", if (state.paused) "▶" else "Ⅱ", focus, primary = true) {
+                        session.toggle()
+                    }
+                    PlayerControl("快退10秒", "↶10", focus) { session.seek(-10) }
+                    PlayerControl("快进10秒", "↷10", focus) { session.seek(10) }
+                    val index = plan.queue.indexOfFirst { it.id == plan.itemId }
+                    if (index > 0) PlayerControl("上一集", "|◀", focus) { session.step(-1) }
+                    if (index < plan.queue.lastIndex)
+                        PlayerControl("下一集", "▶|", focus) { session.step(1) }
+                    Spacer(Modifier.weight(1f))
+                    if (plan.media.kind != "Movie")
+                        PlayerControl("选集", "选集", focus) { open(Panel.Episodes, "选集") }
+                    PlayerControl("音轨", "音轨", focus) { open(Panel.Audio, "音轨") }
+                    PlayerControl("字幕", "字幕", focus) { open(Panel.Subtitles, "字幕") }
+                    PlayerControl("倍速", "${state.speed}×", focus) { open(Panel.Speed, "倍速") }
+                    PlayerControl("播放诊断", "播放诊断", focus) { diagnostics = !diagnostics }
+                    PlayerControl("隐藏控制栏", "⌄", focus) { controls = false }
+                }
+            }
+        }
+    }
+    if (panel != null && plan != null)
+        CinemaPanel(panel!!.title, ::close, contentKey = panel!!) {
+            when (panel!!) {
+                Panel.Audio -> {
+                    val labels = session.trackLabels(C.TRACK_TYPE_AUDIO)
+                    if (labels.isEmpty()) Text("此媒体没有音轨", fontSize = 12.sp)
+                    labels.forEachIndexed { i, label ->
+                        PanelOption(
+                            label,
+                            {
+                                session.select(C.TRACK_TYPE_AUDIO, i)
+                                close()
+                            },
+                            selected = i == state.audio,
+                            modifier =
+                                Modifier.testTag("audio-track-$i")
+                                    .restoreFocus(i == state.audio || state.audio < 0 && i == 0),
+                        )
+                    }
+                }
+                Panel.Subtitles -> {
+                    PanelOption(
+                        "关闭字幕",
+                        {
+                            session.select(C.TRACK_TYPE_TEXT, -1)
+                            close()
+                        },
+                        selected = state.subtitle < 0,
+                        modifier = Modifier.restoreFocus(state.subtitle < 0),
+                    )
+                    session.trackLabels(C.TRACK_TYPE_TEXT).forEachIndexed { i, label ->
+                        PanelOption(
+                            label,
+                            {
+                                session.select(C.TRACK_TYPE_TEXT, i)
+                                close()
+                            },
+                            selected = i == state.subtitle,
+                            modifier =
+                                Modifier.testTag("subtitle-track-$i")
+                                    .restoreFocus(i == state.subtitle),
+                        )
+                    }
+                }
+                Panel.Speed ->
+                    listOf(.5f, .75f, 1f, 1.25f, 1.5f, 1.75f, 2f).forEach { speed ->
+                        PanelOption(
+                            if (speed == 1f) "正常" else "$speed×",
+                            {
+                                session.speed(speed)
+                                close()
+                            },
+                            selected = speed == state.speed,
+                            modifier = Modifier.restoreFocus(speed == state.speed),
+                        )
+                    }
+                Panel.Episodes -> {
+                    var browsing by
+                        rememberSaveable(plan.media.id) { mutableStateOf(plan.episode.seasonId) }
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        plan.media.seasons.forEach { s ->
+                            CinemaButton(
+                                { browsing = s.id },
+                                selected = s.id == browsing,
+                                padding = PaddingValues(5.dp),
+                            ) {
+                                Text("第 ${s.number} 季", fontSize = 10.sp)
+                            }
+                        }
+                    }
+                    plan.media.seasons
+                        .find { it.id == browsing }
+                        ?.episodes
+                        ?.forEachIndexed { i, e ->
+                            PanelOption(
+                                "第 ${e.number} 集 · ${e.title}",
+                                {
+                                    session.open(e.id)
+                                    close()
+                                },
+                                selected = e.id == plan.itemId,
+                                modifier =
+                                    Modifier.testTag("episode-${browsing}-${e.number}")
+                                        .restoreFocus(
+                                            e.id == plan.itemId ||
+                                                browsing != plan.episode.seasonId && i == 0
+                                        ),
+                            )
+                        }
+                }
+            }
+        }
+}
+
+@Composable
+private fun PlayerControl(
+    id: String,
+    label: String,
+    focus: MutableMap<String, FocusRequester>,
+    primary: Boolean = false,
+    click: () -> Unit,
+) {
+    val requester = remember { focus.getOrPut(id) { FocusRequester() } }
+    CinemaButton(
+        click,
+        Modifier.focusRequester(requester)
+            .semantics { contentDescription = id }
+            .restoreFocus(id == "暂停"),
+        primary = primary,
+        transparent = !primary,
+        pill = primary,
+        padding = PaddingValues(horizontal = 8.dp),
+    ) {
+        Text(label, fontSize = 11.sp)
+    }
+}
+
+private fun timecode(ms: Long): String {
+    val s = ms.coerceAtLeast(0) / 1000
+    return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60)
+    else "%d:%02d".format(s / 60, s % 60)
+}

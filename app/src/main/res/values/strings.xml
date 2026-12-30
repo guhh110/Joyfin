@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Joyfin</string>
+    <string name="home">首页</string>
+    <string name="anime">日番</string>
+    <string name="animation">国漫</string>
+    <string name="series">欧美剧</string>
+    <string name="search">搜索</string>
+    <string name="settings">设置</string>
+    <string name="demo_mode">本地演示 · 基础架构预览</string>
+    <string name="featured">今晚精选</string>
+    <string name="browse">浏览作品</string>
+    <string name="detail">详情</string>
+    <string name="play">播放</string>
+    <string name="loading">正在加载…</string>
+    <string name="load_error">加载失败，请重试。</string>
+    <string name="retry">重试</string>
+    <string name="empty_library">这里还没有作品</string>
+    <string name="not_found">未找到这部作品</string>
+    <string name="season_number">第 %1$d 季</string>
+    <string name="episode_number">第 %1$d 集 · %2$s</string>
+    <string name="continue_episode">继续播放 · 第 %1$d 季第 %2$d 集</string>
+    <string name="choose_season">选择季度</string>
+    <string name="search_hint">搜索电影、剧集</string>
+    <string name="search_empty">没有找到相关作品</string>
+    <string name="search_start">输入关键词并提交搜索</string>
+    <string name="settings_note">当前使用本地演示数据。账号、播放偏好与服务器连接将在后续接入。</string>
+    <string name="about">关于 Joyfin</string>
+    <string name="about_note">Compose TV · ViewModel · Repository · Navigation 3</string>
+    <string name="player_pending">播放器尚未接入</string>
+    <string name="player_pending_note">已收到播放项目：%1$s。当前版本仅验证页面导航，不模拟真实播放。</string>
+    <string name="player_controls_hidden">播放控制层已隐藏，按方向键显示，按返回退出。</string>
+</resources>

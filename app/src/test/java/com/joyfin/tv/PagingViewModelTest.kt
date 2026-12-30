@@ -1,0 +1,96 @@
+package com.joyfin.tv
+
+import androidx.lifecycle.SavedStateHandle
+import com.joyfin.tv.data.model.*
+import com.joyfin.tv.data.repository.*
+import com.joyfin.tv.feature.library.*
+import com.joyfin.tv.feature.search.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.test.*
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class PagingViewModelTest {
+    @get:Rule val main = MainDispatcherRule()
+
+    @Test
+    fun pageFailureKeepsItemsAndRetriesWithoutDuplicates() = runTest {
+        val repo = PagedFake()
+        val vm = LibraryViewModel(repo, SavedStateHandle(), LibraryId.Series)
+        runCurrent()
+        assertEquals(2, (vm.uiState.value as LibraryUiState.Ready).media.size)
+        repo.failNext = true
+        vm.loadMore()
+        runCurrent()
+        assertTrue((vm.uiState.value as LibraryUiState.Ready).pageError)
+        assertEquals(2, (vm.uiState.value as LibraryUiState.Ready).media.size)
+        repo.failNext = false
+        vm.loadMore()
+        runCurrent()
+        assertEquals(
+            listOf("1", "2", "3"),
+            (vm.uiState.value as LibraryUiState.Ready).media.map { it.id },
+        )
+    }
+
+    @Test
+    fun changingFilterCancelsPendingPage() = runTest {
+        val repo = PagedFake()
+        val vm = LibraryViewModel(repo, SavedStateHandle(), LibraryId.Series)
+        runCurrent()
+        repo.slow = true
+        vm.loadMore()
+        runCurrent()
+        vm.selectFilter(LibraryFilter.Unwatched)
+        advanceUntilIdle()
+        val state = vm.uiState.value as LibraryUiState.Ready
+        assertEquals(LibraryFilter.Unwatched, state.filter)
+        assertEquals(listOf("filtered"), state.media.map { it.id })
+    }
+
+    @Test
+    fun aNewSearchCannotBeOverwrittenByOldResult() = runTest {
+        val repo = PagedFake()
+        val vm = SearchViewModel(repo, SavedStateHandle())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        vm.search("old")
+        runCurrent()
+        vm.search("new")
+        advanceUntilIdle()
+        assertEquals("new", (vm.uiState.value as SearchUiState.Ready).media.single().id)
+    }
+
+    private class PagedFake : MediaRepository {
+        var failNext = false
+        var slow = false
+
+        override fun getMediaStream() = flowOf(emptyList<Media>())
+
+        override suspend fun toggleFavorite(mediaId: String) {}
+
+        override suspend fun getLibraryPage(
+            library: LibraryId,
+            filter: String,
+            ratingSort: Boolean,
+            offset: Int,
+        ): MediaPage {
+            if (filter == "Unwatched") return MediaPage(listOf(item("filtered")), 1)
+            if (offset > 0) {
+                if (slow) delay(1000)
+                if (failNext) error("Network")
+                return MediaPage(listOf(item("2"), item("3")), 3)
+            }
+            return MediaPage(listOf(item("1"), item("2")), 3)
+        }
+
+        override fun searchStream(query: String) = flow {
+            delay(if (query == "old") 1000 else 1)
+            emit(listOf(item(query)))
+        }
+
+        private fun item(id: String) = FakeMediaRepository.sampleMedia.copy(id = id)
+    }
+}
