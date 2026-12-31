@@ -150,12 +150,12 @@ internal fun HomeScreen(
             item("hero") {
                 Box(
                     Modifier.fillMaxWidth()
-                        .height(316.dp)
+                        .height(CinemaLayout.homeHeroHeight)
                         .testTag("home-hero")
                         .onFocusChanged { heroFocused = it.hasFocus }
                         .focusGroup()
                 ) {
-                    HeroArt(featured.image, Modifier.matchParentSize())
+                    HeroArt(featured.image, Modifier.matchParentSize(), spacious = true)
                     Column(
                         Modifier.align(Alignment.TopStart)
                             .padding(start = 48.dp, top = 87.5.dp, end = 48.dp),

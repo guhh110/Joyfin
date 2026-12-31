@@ -95,7 +95,12 @@ class PrototypeVisualTest {
                 .first { it.boundsInRoot.top > 600f }
                 .boundsInRoot
         org.junit.Assert.assertEquals(116f, firstCard.left, 2f)
-        org.junit.Assert.assertEquals(709f, firstCard.top, 3f)
+        // User-approved taller hero adds 72px; the remaining card geometry stays unchanged.
+        org.junit.Assert.assertEquals(781f, firstCard.top, 3f)
+        org.junit.Assert.assertTrue(
+            "Continue-watching card must fit in the first viewport",
+            firstCard.bottom <= 1080f,
+        )
         for (label in listOf("今晚精选", "人生切割术", "SEVERANCE", "工作与生活之间，藏着另一个你。", "播放")) {
             println(
                 "PROTOTYPE_BOUNDS " +

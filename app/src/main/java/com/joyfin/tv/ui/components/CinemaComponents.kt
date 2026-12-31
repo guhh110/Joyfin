@@ -144,7 +144,12 @@ fun PrototypeArt(
 }
 
 @Composable
-fun HeroArt(image: String?, modifier: Modifier = Modifier, detail: Boolean = false) {
+fun HeroArt(
+    image: String?,
+    modifier: Modifier = Modifier,
+    detail: Boolean = false,
+    spacious: Boolean = false,
+) {
     val motion = LocalFocusMotion.current
     Box(modifier.background(CinemaBackground)) {
         Crossfade(
@@ -156,16 +161,16 @@ fun HeroArt(image: String?, modifier: Modifier = Modifier, detail: Boolean = fal
             PrototypeArt(
                 art,
                 Modifier.fillMaxSize(),
-                alignment = androidx.compose.ui.BiasAlignment(.4f, -.26f),
+                alignment = androidx.compose.ui.BiasAlignment(.4f, if (spacious) -.12f else -.26f),
             )
         }
         Box(
             Modifier.matchParentSize()
                 .background(
                     Brush.horizontalGradient(
-                        0f to Color(0xF00A0A0C),
-                        .28f to Color(0xB00A0A0C),
-                        .66f to Color(0x180A0A0C),
+                        0f to Color(if (spacious) 0xDE0A0A0C else 0xF00A0A0C),
+                        .28f to Color(if (spacious) 0x920A0A0C else 0xB00A0A0C),
+                        .66f to Color(if (spacious) 0x100A0A0C else 0x180A0A0C),
                         1f to Color(0x080A0A0C),
                     )
                 )
@@ -177,7 +182,7 @@ fun HeroArt(image: String?, modifier: Modifier = Modifier, detail: Boolean = fal
                         0f to Color(0x400A0A0C),
                         .28f to Color.Transparent,
                         .4f to Color.Transparent,
-                        .8f to Color(0x6B0A0A0C),
+                        .8f to Color(if (spacious) 0x4D0A0A0C else 0x6B0A0A0C),
                         1f to CinemaBackground,
                     )
                 )

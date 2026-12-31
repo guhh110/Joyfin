@@ -294,7 +294,7 @@ class HomeFocusLoadingTest {
     private fun assertHeroVisible() {
         val hero = compose.onNodeWithTag("home-hero").fetchSemanticsNode().boundsInRoot
         assertEquals(0f, hero.top, 1f)
-        assertEquals(632f, hero.height, 2f)
+        assertEquals(704f, hero.height, 2f)
         compose.onNodeWithText("今晚精选").assertIsDisplayed()
         val play = compose.onNodeWithText("播放").fetchSemanticsNode().boundsInRoot
         assertTrue("Main action must remain below header", play.top > 162f)

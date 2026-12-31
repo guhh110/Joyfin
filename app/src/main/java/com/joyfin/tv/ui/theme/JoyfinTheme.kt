@@ -15,6 +15,7 @@ import androidx.tv.material3.darkColorScheme
 
 object CinemaLayout {
     val headerHeight = 81.dp
+    val homeHeroHeight = 352.dp
     val horizontalInset = 48.dp
     val verticalInset = 27.dp
     val gap = 16.dp

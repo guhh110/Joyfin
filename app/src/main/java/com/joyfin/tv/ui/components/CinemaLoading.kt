@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.joyfin.tv.ui.theme.CinemaLayout
 
 enum class LoadingLayout {
     Home,
@@ -49,7 +50,7 @@ fun CinemaLoadingScreen(layout: LoadingLayout, modifier: Modifier = Modifier) {
                 ) {
                     Box(
                         Modifier.fillMaxWidth()
-                            .height(316.dp)
+                            .height(CinemaLayout.homeHeroHeight)
                             .background(
                                 Brush.horizontalGradient(
                                     listOf(Color(0xFF0A0A0C), Color(0xFF1B1D24))
