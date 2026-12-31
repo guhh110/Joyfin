@@ -8,6 +8,8 @@
 
 ## 当前实现
 
+已从旧仓库 Joyfin-1 迁移 GitHub 自动发布流程并新增无签名 CI，适配新包名/minSdk 26。签名参数仅由环境变量注入，正式签名 Secrets 待在新仓库配置；未发布新版本。Debug/Release、15 项 JVM、Lint 构建检查通过，一次性密钥的签名及完整 APK 校验通过，错误标签被拒绝。操作见 [GitHub 发布](github-release.md)。
+
 应用标识已统一为 `com.guhh.joyfin`：namespace、applicationId、Kotlin 源码/测试包与目录一起迁移，文档路径同步。远程 `origin` 为 https://github.com/guhh110/Joyfin.git，使用本机代理只读确认默认分支 main；未推送或覆盖远程历史。包名变更在 Android 上属于独立应用，旧包数据不自动迁移，模拟器旧包保留。
 本次清理 app 旧 Hilt 生成缓存后，Debug 构建、15 项 JVM 测试和全部 13 项 TV 测试通过，Lint 0 错误、35 警告、3 提示。APK 应用 ID 与启动 Activity 已检查；新包已安装、登录并启动。此轮未重跑 Release 构建，未新增 Git 提交。
 

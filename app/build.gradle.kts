@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+val releaseSigning = listOf(
+    "JOYFIN_KEYSTORE_PATH", "JOYFIN_STORE_PASSWORD", "JOYFIN_KEY_ALIAS", "JOYFIN_KEY_PASSWORD",
+).associateWith { providers.environmentVariable(it).orNull }
+require(releaseSigning.values.none { !it.isNullOrBlank() } || releaseSigning.values.all { !it.isNullOrBlank() }) {
+    "Release signing requires all four JOYFIN signing environment variables"
+}
 android {
     namespace = "com.guhh.joyfin"
     compileSdk = 37
@@ -17,8 +23,19 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
+    signingConfigs {
+        if (releaseSigning.values.all { !it.isNullOrBlank() }) {
+            create("release") {
+                storeFile = file(requireNotNull(releaseSigning["JOYFIN_KEYSTORE_PATH"]))
+                storePassword = releaseSigning["JOYFIN_STORE_PASSWORD"]
+                keyAlias = releaseSigning["JOYFIN_KEY_ALIAS"]
+                keyPassword = releaseSigning["JOYFIN_KEY_PASSWORD"]
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
