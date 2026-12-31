@@ -46,6 +46,12 @@ fun LoginScreen(busy: Boolean, error: String?, login: (String, String, String) -
             ) {
                 Text(if (busy) "正在连接…" else "连接服务器")
             }
+            if (busy)
+                CinemaLoadingIndicator(
+                    "正在连接媒体库",
+                    Modifier.align(Alignment.CenterHorizontally),
+                    compact = true,
+                )
         }
     }
 }

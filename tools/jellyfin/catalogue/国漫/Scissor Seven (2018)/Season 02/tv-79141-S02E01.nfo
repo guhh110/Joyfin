@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S02E01</title><season>2</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>小鸡岛上出现越来越多的刺客，何大春派伍六七去刺杀他们，鸡大宝替伍六七接下了任务。伍六七先后遇到了赌神阿发、守打刘丸、普通刺客和春风一郎，并与他们交战……</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:46</dateadded>
+  <title>伍六七 S02E01</title>
+  <rating>9.3</rating>
+  <year>2019</year>
+  <imdbid>tt12275274</imdbid>
+  <tvdbid>7420747</tvdbid>
+  <tmdbid>1987416</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 02\tv-79141-S02E01-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>1</episode>
+  <season>2</season>
+  <aired>2019-10-22</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>月球上的争端促使航天局官员们考虑给宇航员配备武器。爱德的过去令他难以释怀。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:59</dateadded>
   <title>为全人类 S02E03</title>
+  <rating>7.1</rating>
+  <year>2021</year>
+  <imdbid>tt11879782</imdbid>
+  <tvdbid>8056247</tvdbid>
+  <tmdbid>2529603</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>为全人类</showtitle>
   <episode>3</episode>
   <season>2</season>
+  <aired>2021-03-04</aired>
   <fileinfo>
     <streamdetails>
       <video>

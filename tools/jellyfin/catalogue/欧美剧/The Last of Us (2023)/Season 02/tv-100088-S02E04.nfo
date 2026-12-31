@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>2018年，联邦救灾局在西雅图遭遇意外敌人。十年后，艾莉与迪娜误打误撞，卷入了虔诚的塞拉菲特人与一支残暴民兵团之间的血战。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:46</dateadded>
   <title>最后生还者 S02E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.175</rating>
+  <year>2025</year>
+  <imdbid>tt32550883</imdbid>
+  <tvdbid>10972142</tvdbid>
+  <tmdbid>5994270</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>4</episode>
   <season>2</season>
+  <aired>2025-05-03</aired>
   <fileinfo>
     <streamdetails>
       <video>

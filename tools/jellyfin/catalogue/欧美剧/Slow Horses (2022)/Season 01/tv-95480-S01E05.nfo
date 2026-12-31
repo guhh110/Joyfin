@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>斯劳部门的人为了躲避军情五处的追捕不得不销声匿迹。兰姆和瑞弗前往总部打算智取泰维纳。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:52</dateadded>
   <title>流人 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.156</rating>
+  <year>2022</year>
+  <imdbid>tt13660688</imdbid>
+  <tvdbid>8984464</tvdbid>
+  <tmdbid>3485340</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2022-04-21</aired>
   <fileinfo>
     <streamdetails>
       <video>

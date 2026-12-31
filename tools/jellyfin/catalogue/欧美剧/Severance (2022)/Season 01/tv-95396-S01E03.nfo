@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>马克带领团队去实地考察，这期间赫莉仍继续反抗。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:19</dateadded>
   <title>人生切割术 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8</rating>
+  <year>2022</year>
+  <imdbid>tt13399816</imdbid>
+  <tvdbid>8891223</tvdbid>
+  <tmdbid>3396430</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2022-02-23</aired>
   <fileinfo>
     <streamdetails>
       <video>

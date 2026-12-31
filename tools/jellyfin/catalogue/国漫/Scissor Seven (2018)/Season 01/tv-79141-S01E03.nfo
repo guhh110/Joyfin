@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E03</title><season>1</season><episode>3</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>正当喵星人首领与汪星人首领浓情蜜蜜，女刺客梅花十三奉命来取汪星人首领的命，伍六七刚好伪装成了汪星人首领在屋顶唱歌，于是招来杀身之祸。就算伍六七变回原样，十三依旧认为是汪星人伪装成人，于是继续追杀六七。两人在屋顶展开了追逐战，几经波折，十三杀人不成反被夺走初吻。十三发誓一定要取六七狗命！</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:45</dateadded>
+  <title>伍六七 S01E03</title>
+  <rating>9.3</rating>
+  <year>2018</year>
+  <imdbid>tt11690400</imdbid>
+  <tvdbid>7005764</tvdbid>
+  <tmdbid>1479524</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E03-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>3</episode>
+  <season>1</season>
+  <aired>2018-05-01</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

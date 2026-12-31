@@ -1,11 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>卡米试图重新培训“芝加哥原生态牛肉”餐厅的员工，但却遇到了阻力。因此他请来了一位才华横溢的年轻厨师帮他。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:47</dateadded>
   <title>熊家餐馆 S01E01</title>
+  <rating>7.606</rating>
   <year>2022</year>
   <imdbid>tt15669180</imdbid>
+  <tvdbid>8442804</tvdbid>
+  <tmdbid>3281115</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -15,6 +18,7 @@
   <showtitle>熊家餐馆</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2022-06-22</aired>
   <fileinfo>
     <streamdetails>
       <video>

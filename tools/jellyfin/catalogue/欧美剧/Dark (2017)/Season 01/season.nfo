@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>一名孩童失踪，促使四个家庭不顾一切地寻找答案，继而揭发某个出人意料，且绵延三代的秘密。</plot>
+  <outline>一名孩童失踪，促使四个家庭不顾一切地寻找答案，继而揭发某个出人意料，且绵延三代的秘密。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 1 季</title>
+  <year>2017</year>
+  <tvdbid>730976</tvdbid>
+  <tmdbid>85712</tmdbid>
+  <premiered>2017-12-01</premiered>
+  <releasedate>2017-12-01</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Dark (2017)\Season 01\poster.jpg</poster>

@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>有所发现。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:26</dateadded>
   <title>人生切割术 S02E08</title>
+  <originallanguage>en</originallanguage>
+  <rating>7</rating>
+  <year>2025</year>
+  <imdbid>tt15242986</imdbid>
+  <tvdbid>10592765</tvdbid>
+  <tmdbid>5469133</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>8</episode>
   <season>2</season>
+  <aired>2025-03-05</aired>
   <fileinfo>
     <streamdetails>
       <video>

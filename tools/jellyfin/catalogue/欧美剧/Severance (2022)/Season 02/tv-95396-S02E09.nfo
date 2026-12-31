@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>马克和德文与一位盟友合作。赫莉做进一步调查。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:26</dateadded>
   <title>人生切割术 S02E09</title>
+  <originallanguage>en</originallanguage>
+  <rating>8</rating>
+  <year>2025</year>
+  <imdbid>tt15242994</imdbid>
+  <tvdbid>10592766</tvdbid>
+  <tmdbid>5469139</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>9</episode>
   <season>2</season>
+  <aired>2025-03-12</aired>
   <fileinfo>
     <streamdetails>
       <video>

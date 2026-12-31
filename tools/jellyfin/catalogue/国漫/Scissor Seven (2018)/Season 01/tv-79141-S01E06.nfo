@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E06</title><season>1</season><episode>6</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>十三岁的神秘美少女可乐拿所有的积蓄去请伍六七来刺杀自己。但她不打算乖乖被杀，而是跟伍六七约定，只要伍六七陪她做完几件看似疯狂的事，她就自动送死。伍六七觉得这事划得来，总比杀人容易，而且理发店的房租要交了，爽快答应。但是陪美少女完成所有心愿的时候，六七知晓可乐请人刺杀自己背后真相，六七反而不忍心下手，而可乐却坦然一心求死。六七开始以气御剪。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:46</dateadded>
+  <title>伍六七 S01E06</title>
+  <rating>8.2</rating>
+  <year>2018</year>
+  <imdbid>tt11690410</imdbid>
+  <tvdbid>7005769</tvdbid>
+  <tmdbid>1501569</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E06-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>6</episode>
+  <season>1</season>
+  <aired>2018-05-22</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

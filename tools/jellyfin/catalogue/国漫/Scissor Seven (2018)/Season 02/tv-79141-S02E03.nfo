@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S02E03</title><season>2</season><episode>3</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>汪星人基地来了一个弹吉他的不速之客，用悲情魔音并重伤了汪疯。小咪咪希望伍六七和鸡大保能够保护汪疯，并找出不速之客。鸡大保设计将弹吉他的不速之客引出。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:47</dateadded>
+  <title>伍六七 S02E03</title>
+  <rating>9</rating>
+  <year>2019</year>
+  <imdbid>tt12445712</imdbid>
+  <tvdbid>7420749</tvdbid>
+  <tmdbid>1987418</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 02\tv-79141-S02E03-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>3</episode>
+  <season>2</season>
+  <aired>2019-10-29</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

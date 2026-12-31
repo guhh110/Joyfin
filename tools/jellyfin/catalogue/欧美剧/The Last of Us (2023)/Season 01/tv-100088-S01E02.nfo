@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>2003年，印度的科学家有了毁灭性的发现。2023年的隔离区外，波士顿早已成了废墟；当乔尔与泰丝试着从感染者中逃离时，他们因艾莉的命运起了冲突。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:43</dateadded>
   <title>最后生还者 S01E02</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.102</rating>
+  <year>2023</year>
+  <imdbid>tt14500884</imdbid>
+  <tvdbid>9435211</tvdbid>
+  <tmdbid>4071039</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +19,21 @@
   <showtitle>最后生还者</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2023-01-21</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>第二季故事发生在1983年，冷战达到高潮，美苏紧张关系达到巅峰。国防部搬进了任务控制中心，NASA的军事化成为多名角色故事的核心：有些人反抗，有些人将其视为推动个人利益的机会，有些人发现自己置身于可能导致核战的冲突之巅。</plot>
+  <outline>第二季故事发生在1983年，冷战达到高潮，美苏紧张关系达到巅峰。国防部搬进了任务控制中心，NASA的军事化成为多名角色故事的核心：有些人反抗，有些人将其视为推动个人利益的机会，有些人发现自己置身于可能导致核战的冲突之巅。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
+  <year>2021</year>
+  <tvdbid>1882023</tvdbid>
+  <tmdbid>157301</tmdbid>
+  <premiered>2021-02-19</premiered>
+  <releasedate>2021-02-19</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\For All Mankind (2019)\Season 02\poster.jpg</poster>

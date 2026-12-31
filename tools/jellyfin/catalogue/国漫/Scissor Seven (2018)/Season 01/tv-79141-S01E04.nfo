@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E04</title><season>1</season><episode>4</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>纯净小岛协会主任聘请伍六七去刺杀一个有着收集内裤奇怪癖好的猥琐男。伍六七变身成内裤，让猥琐男把他带回家，趁着猥琐男整理房间时刺杀他，但是发现猥琐男虽然有着奇怪癖好，但是内心善良没有伤害过任何人，决定放弃刺杀。这时纯净小岛协会主任带人闯门而入，要烧光他的珍藏，赶他出岛。伍六七认为每个人都有些奇怪的爱好，只要没有伤害到别人也没什么不妥。于是伍六七反而跟主任打起来，主任战斗力惊人，还会什么鬼气功波，六七遇到了最大危机！</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:45</dateadded>
+  <title>伍六七 S01E04</title>
+  <rating>9.2</rating>
+  <year>2018</year>
+  <imdbid>tt11690404</imdbid>
+  <tvdbid>7005766</tvdbid>
+  <tmdbid>1501567</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E04-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>4</episode>
+  <season>1</season>
+  <aired>2018-05-08</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>在调查过程中，朱丽叶发现了一个令人不安的秘密，有关自己原以为了解的一个人。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:41</dateadded>
   <title>羊毛战记 S01E06</title>
+  <rating>6.929</rating>
+  <year>2023</year>
+  <imdbid>tt18078232</imdbid>
+  <tvdbid>9655338</tvdbid>
+  <tmdbid>4281674</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>羊毛战记</showtitle>
   <episode>6</episode>
   <season>1</season>
+  <aired>2023-05-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

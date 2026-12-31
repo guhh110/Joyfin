@@ -2,7 +2,13 @@
 
 2026-12-30：已从演示骨架推进到真实 Jellyfin 浏览/播放链路。详细问题、证据和限制见 [实施审查](implementation-review.md)，测试库使用说明见 [种子工具](../tools/jellyfin/README.md)。未完成所有页面的逐像素验收，不将“代码存在”描述成运行验证。
 
+后续细节轮次：见 [原型细节修正与刮削排查](prototype-polish.md)。已建立 Git 基线，修正 TV 控件默认最小尺寸、图标、行框和侧栏；Jellyfin 服务代理与雾山五行 ID 已修复，52 个新作品现均有海报和背景。
+
+首页焦点与加载态修正：主操作区/顶栏收到焦点时恢复首页滚动原点，可见区计算使用实际像素；首页、片库、详情、搜索使用布局对应的深色骨架，播放准备/缓冲、分页与登录连接使用统一影院提示。骨架无点击和焦点目标。验证记录见 [焦点与加载态](home-focus-loading.md)。
+
 ## 当前实现
+
+片库加载区域补充：筛选/排序栏固定保留，仅媒体网格进入加载态，失败重试不抢焦点。最新 Debug 构建、12 项 JVM 测试及 3 项相关 TV 测试通过，Lint 0 错误、45 警告、3 提示；此轮未重跑真实播放集成测试。详见 [焦点与加载态](home-focus-loading.md)。
 
 - Kotlin、Compose for TV、单 Activity、app 单模块，Hilt/KSP2、Navigation 3、生命周期感知 StateFlow。
 - 首次登录页、服务器会话恢复、账号退出；官方 Jellyfin Kotlin SDK 封装于数据层，令牌使用 Android Keystore AES-GCM 保护，密码不持久化；401 清理无效会话。

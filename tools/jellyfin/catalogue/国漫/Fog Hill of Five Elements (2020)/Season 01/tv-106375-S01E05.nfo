@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>闻人翊悬回忆自己儿时与弟弟闻人镜悬之间的兄弟情谊。镜悬责怪哥哥当年擅自打开巨厥神盾，弄丢了母亲并离开了自己。翊悬脖子上似乎有东西寄生在他体内并抑制他发动神力，镜悬以一敌二有些吃力。关键时刻，水行申屠子夜出现。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:37</dateadded>
   <title>雾山五行 S01E05</title>
+  <rating>9</rating>
+  <year>2023</year>
+  <imdbid>tt28517753</imdbid>
+  <tmdbid>4653855</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>雾山五行</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2023-08-01</aired>
   <fileinfo>
     <streamdetails>
       <video>

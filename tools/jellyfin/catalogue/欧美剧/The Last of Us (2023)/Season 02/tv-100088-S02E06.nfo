@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>乔尔为艾莉准备生日惊喜。随着两人渐行渐远，艾莉为了对质做准备，而乔尔在巡逻期间做出艰难抉择。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:47</dateadded>
   <title>最后生还者 S02E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.816</rating>
+  <year>2025</year>
+  <imdbid>tt32550886</imdbid>
+  <tvdbid>10972144</tvdbid>
+  <tmdbid>5994272</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2025-05-17</aired>
   <fileinfo>
     <streamdetails>
       <video>

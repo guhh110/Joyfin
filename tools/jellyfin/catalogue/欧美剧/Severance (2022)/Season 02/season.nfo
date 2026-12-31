@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>马克和朋友们逐渐认识到轻率对待记忆切割界限所带来的严重后果，并因此陷入更加艰难的处境。</plot>
+  <outline>马克和朋友们逐渐认识到轻率对待记忆切割界限所带来的严重后果，并因此陷入更加艰难的处境。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
+  <year>2025</year>
+  <tvdbid>2136511</tvdbid>
+  <tmdbid>401674</tmdbid>
+  <premiered>2025-01-16</premiered>
+  <releasedate>2025-01-16</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Severance (2022)\Season 02\poster.jpg</poster>

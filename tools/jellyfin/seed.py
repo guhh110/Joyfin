@@ -55,7 +55,7 @@ def nfo(path,kind,values):
  root=ET.Element(kind)
  for key,value in values.items():
   if value is None: continue
-  if key=='tmdb': ET.SubElement(root,'uniqueid',type='tmdb',default='true').text=str(value)
+  if key=='tmdb': ET.SubElement(root,'uniqueid',type='tmdb',default='true').text=str(102788 if value==106375 else value)
   elif key=='actors':
    for person in value:
     a=ET.SubElement(root,'actor'); ET.SubElement(a,'name').text=person['Name']; ET.SubElement(a,'role').text=person.get('Role','')

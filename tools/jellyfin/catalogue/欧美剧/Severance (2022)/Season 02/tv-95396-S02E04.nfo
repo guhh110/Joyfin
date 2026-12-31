@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>团队参加了团体活动。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:25</dateadded>
   <title>人生切割术 S02E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.1</rating>
+  <year>2025</year>
+  <imdbid>tt15241844</imdbid>
+  <tvdbid>10592761</tvdbid>
+  <tmdbid>5469118</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>4</episode>
   <season>2</season>
+  <aired>2025-02-05</aired>
   <fileinfo>
     <streamdetails>
       <video>

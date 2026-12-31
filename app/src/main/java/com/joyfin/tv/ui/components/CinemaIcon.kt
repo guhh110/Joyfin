@@ -2,6 +2,7 @@ package com.joyfin.tv.ui.components
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -11,12 +12,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.Text
+import com.joyfin.tv.R
 import kotlinx.coroutines.delay
 
 @Composable
@@ -34,6 +38,41 @@ fun CinemaClock() {
 @Composable
 fun CinemaIcon(name: String, modifier: Modifier = Modifier) {
     val color = LocalContentColor.current
+    if (name == "brand") {
+        Image(
+            painterResource(R.drawable.ic_cinema_brand),
+            null,
+            modifier,
+            colorFilter = ColorFilter.tint(color),
+        )
+        return
+    }
+    val resource =
+        when (name) {
+            "play" -> R.drawable.ic_cinema_play
+            "pause" -> R.drawable.ic_cinema_pause
+            "info" -> R.drawable.ic_cinema_info
+            "plus" -> R.drawable.ic_cinema_plus
+            "check" -> R.drawable.ic_cinema_check
+            "search" -> R.drawable.ic_cinema_search
+            "settings" -> R.drawable.ic_cinema_settings
+            "down" -> R.drawable.ic_cinema_down
+            "previous" -> R.drawable.ic_cinema_previous
+            "next" -> R.drawable.ic_cinema_next
+            "rewind" -> R.drawable.ic_cinema_rewind
+            "forward" -> R.drawable.ic_cinema_forward
+            "episodes" -> R.drawable.ic_cinema_episodes
+            "audio" -> R.drawable.ic_cinema_audio
+            "subtitles" -> R.drawable.ic_cinema_subtitles
+            "diagnostics" -> R.drawable.ic_cinema_diagnostics
+            "sort" -> R.drawable.ic_cinema_sort
+            "star" -> R.drawable.ic_cinema_star
+            else -> null
+        }
+    if (resource != null) {
+        Image(painterResource(resource), null, modifier, colorFilter = ColorFilter.tint(color))
+        return
+    }
     Canvas(modifier) {
         fun point(horizontal: Float, vertical: Float) =
             Offset(size.width * horizontal, size.height * vertical)

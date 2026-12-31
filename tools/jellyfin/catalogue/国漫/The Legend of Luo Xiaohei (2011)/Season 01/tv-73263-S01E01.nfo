@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>一战退伍归来的男子，讲述自己在战壕之中经历的同性爱恋往事。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:40</dateadded>
   <title>罗小黑战记 S01E01</title>
+  <rating>10</rating>
+  <year>2017</year>
+  <imdbid>tt7237188</imdbid>
+  <tmdbid>1348253</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>罗小黑战记</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2017-07-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

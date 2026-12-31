@@ -1,2 +1,92 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E02</title><season>1</season><episode>2</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>喵星人与汪星人的大战前夜，喵星人首领小咪咪聘请了伍六七去刺瞎汪星人首领。伍六七伪装成小土狗，秘密潜入汪星人基地，差点晚节不保。六七最终潜伏敌穴见到汪星人首领，却被一眼识破。交战后发现汪星人首领与喵星人首领以前有一段情，喵星人为报复当年违背诺言，所以才要刺瞎他的狗眼。伍六七发现打不过，便化身地砖逃跑。任务虽然失败，但为了不被退款，伍六七伪装成汪星人去见小咪咪，通过感人肺腑的表演化解了这场战争。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:44</dateadded>
+  <title>伍六七 S01E02</title>
+  <rating>8.8</rating>
+  <year>2018</year>
+  <imdbid>tt11690396</imdbid>
+  <tvdbid>7005763</tvdbid>
+  <tmdbid>1479522</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E02-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>2</episode>
+  <season>1</season>
+  <aired>2018-04-24</aired>
+  <fileinfo>
+    <streamdetails>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>True</default>
+        <forced>False</forced>
+      </audio>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

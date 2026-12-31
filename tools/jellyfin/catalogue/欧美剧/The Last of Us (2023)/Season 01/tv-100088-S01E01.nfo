@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>2003年，寄生真菌的爆发肆虐了全世界，乔尔米勒试图带着女儿和弟弟逃离越演越烈的混乱局面。20年后，乔尔与泰丝努力在集权主义下求生存。而叛乱组织“火萤”则收容了一位天赋异禀的少女。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:43</dateadded>
   <title>最后生还者 S01E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.316</rating>
+  <year>2023</year>
+  <imdbid>tt11957006</imdbid>
+  <tvdbid>8444132</tvdbid>
+  <tmdbid>2181581</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2023-01-14</aired>
   <fileinfo>
     <streamdetails>
       <video>

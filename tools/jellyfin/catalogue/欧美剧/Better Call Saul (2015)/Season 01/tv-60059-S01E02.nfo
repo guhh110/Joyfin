@@ -8,21 +8,33 @@
   <rating>8.9</rating>
   <year>2015</year>
   <imdbid>tt3857028</imdbid>
+  <tvdbid>5054192</tvdbid>
+  <tmdbid>1019694</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
+  <tvrageid>1065716512</tvrageid>
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Better Call Saul (2015)\Season 01\tv-60059-S01E02-thumb.jpg</poster>
   </art>
   <showtitle>风骚律师</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2015-02-08</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

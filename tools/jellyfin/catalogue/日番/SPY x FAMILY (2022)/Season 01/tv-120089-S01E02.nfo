@@ -1,2 +1,93 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S01E02</title><season>1</season><episode>2</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>市政府事务员约尔・布莱尔，事实上有着一张“荆棘公主”的隐秘一面，她对于单身女性会被怀疑是间谍的风潮感到不安。另一方面，为了应对伊甸学园的入学面试，劳埃德开始物色能够担任阿尼亚母亲的角色，他在到访的服装店里偶然遇到了约尔。读取了约尔心声的阿尼亚得知了约尔是杀手，她也为了自己而催促劳埃德让约尔扮演母亲的角色。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:17</dateadded>
+  <title>间谍过家家 S01E02</title>
+  <originallanguage>ja</originallanguage>
+  <rating>8.4</rating>
+  <year>2022</year>
+  <imdbid>tt19413856</imdbid>
+  <tvdbid>9066746</tvdbid>
+  <tmdbid>3629225</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 01\tv-120089-S01E02-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>2</episode>
+  <season>1</season>
+  <aired>2022-04-15</aired>
+  <fileinfo>
+    <streamdetails>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>True</default>
+        <forced>False</forced>
+      </audio>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S01E03</title><season>1</season><episode>3</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>约儿搬进了劳埃德与阿尼亚的家中，整理好家庭的门面，接下来就要准备面试，但现阶段的阿尼亚与约儿却连正规的面试问答都做不好。劳埃德如此判断后，决定要全家出游，建立上流家庭的一般常识与三人间的共识。尽管去了歌剧院、参观了美术馆，阿尼亚她们仍旧没什么特别的感触。就算是“黄昏”也对此感到挫败，但是……</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:18</dateadded>
+  <title>间谍过家家 S01E03</title>
+  <originallanguage>ja</originallanguage>
+  <rating>7.9</rating>
+  <year>2022</year>
+  <imdbid>tt19721094</imdbid>
+  <tvdbid>9066747</tvdbid>
+  <tmdbid>3629226</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 01\tv-120089-S01E03-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>3</episode>
+  <season>1</season>
+  <aired>2022-04-22</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -5,8 +5,11 @@
   <dateadded>2026-12-30 07:25:14</dateadded>
   <title>葬送的芙莉莲 S01E02</title>
   <originallanguage>ja</originallanguage>
+  <rating>7.9</rating>
   <year>2023</year>
   <imdbid>tt29277814</imdbid>
+  <tvdbid>9993737</tvdbid>
+  <tmdbid>4698536</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -16,12 +19,21 @@
   <showtitle>葬送的芙莉莲</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2023-09-28</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

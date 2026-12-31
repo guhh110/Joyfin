@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>1954 年，失踪的黑尔格回来了，但他只和诺亚说话。1987 年，克劳蒂亚把时光机带到坦浩斯面前，伊根再次质问乌利希。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:56</dateadded>
   <title>暗黑 S02E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.384</rating>
+  <year>2019</year>
+  <imdbid>tt10454722</imdbid>
+  <tvdbid>7241876</tvdbid>
+  <tmdbid>1829344</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>3</episode>
   <season>2</season>
+  <aired>2019-06-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

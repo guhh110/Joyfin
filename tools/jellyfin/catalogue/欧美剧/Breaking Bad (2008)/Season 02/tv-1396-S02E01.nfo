@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>绝命毒师 S02E01</title><season>2</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>沃尔特和杰西为他们最后一笔毒品大单制定计划，同时也在担心唯一的买家为图私利会对他们下杀手。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:02</dateadded>
+  <title>绝命毒师 S02E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.3</rating>
+  <year>2009</year>
+  <imdbid>tt1232244</imdbid>
+  <tvdbid>438912</tvdbid>
+  <tmdbid>972873</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Breaking Bad (2008)\Season 02\tv-1396-S02E01-thumb.jpg</poster>
+  </art>
+  <showtitle>绝命毒师</showtitle>
+  <episode>1</episode>
+  <season>2</season>
+  <aired>2009-03-07</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

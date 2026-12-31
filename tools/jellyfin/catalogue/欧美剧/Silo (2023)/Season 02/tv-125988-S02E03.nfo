@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>伯纳德向梅多斯法官求助。比林斯开始怀疑自己被欺骗。朱丽叶终于见到了地库中的男人。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:42</dateadded>
   <title>羊毛战记 S02E03</title>
+  <rating>6.873</rating>
+  <year>2024</year>
+  <imdbid>tt28100076</imdbid>
+  <tvdbid>10608310</tvdbid>
+  <tmdbid>5501096</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>羊毛战记</showtitle>
   <episode>3</episode>
   <season>2</season>
+  <aired>2024-11-25</aired>
   <fileinfo>
     <streamdetails>
       <video>

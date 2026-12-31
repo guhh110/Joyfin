@@ -8,6 +8,8 @@
   <rating>8.5</rating>
   <year>2013</year>
   <imdbid>tt2858740</imdbid>
+  <tvdbid>4520245</tvdbid>
+  <tmdbid>65474</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>进击的巨人</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2013-04-27</aired>
   <fileinfo>
     <streamdetails>
       <video>

@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>时光代理人 S01E01</title><season>1</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>当马修斯一家绕道开往一个离不开的田园小镇时，他们的家庭公路旅行发生了可怕的转变。当他们的露营车发生车祸时，警长博伊德史蒂文斯和其他居民赶着在日落前救出他们。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:32</dateadded>
+  <title>时光代理人 S01E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.352</rating>
+  <year>2022</year>
+  <imdbid>tt14444472</imdbid>
+  <tvdbid>8808273</tvdbid>
+  <tmdbid>2910462</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Link Click (2021)\Season 01\tv-124364-S01E01-thumb.jpg</poster>
+  </art>
+  <showtitle>时光代理人</showtitle>
+  <episode>1</episode>
+  <season>1</season>
+  <aired>2022-02-19</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>某个可怕的发现让警方百思不得其解之际，乌利希针对核电厂申请搜索票。一位神秘的陌生人入住饭店。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:54</dateadded>
   <title>暗黑 S01E02</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.794</rating>
+  <year>2017</year>
+  <imdbid>tt7305776</imdbid>
+  <tvdbid>6347551</tvdbid>
+  <tmdbid>1375781</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +19,21 @@
   <showtitle>暗黑</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

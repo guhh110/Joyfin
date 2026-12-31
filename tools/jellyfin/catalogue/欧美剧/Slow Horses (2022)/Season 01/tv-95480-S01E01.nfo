@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>瑞弗卡特怀特被逐出军情五处后被发配到了一个比炼狱更糟糕的地方：失败间谍的回收站，斯劳部门。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:50</dateadded>
   <title>流人 S01E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.651</rating>
+  <year>2022</year>
+  <imdbid>tt11312564</imdbid>
+  <tvdbid>8984450</tvdbid>
+  <tmdbid>1984483</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2022-03-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

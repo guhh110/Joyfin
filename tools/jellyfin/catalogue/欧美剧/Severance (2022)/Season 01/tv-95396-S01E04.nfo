@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>欧文工作时发现了一本有趣的书。赫莉积极地想与外面的自己会面。马克苦苦挣扎在失去妻子的痛苦中。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:19</dateadded>
   <title>人生切割术 S01E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.3</rating>
+  <year>2022</year>
+  <imdbid>tt13411248</imdbid>
+  <tvdbid>8891224</tvdbid>
+  <tmdbid>3396431</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2022-03-02</aired>
   <fileinfo>
     <streamdetails>
       <video>

@@ -38,7 +38,7 @@ fun SettingsPanel(
     var showAccount by rememberSaveable { mutableStateOf(false) }
     CinemaPanel(stringResource(R.string.settings), onClose) {
         Row(
-            Modifier.padding(start = 7.dp, bottom = 10.dp),
+            Modifier.padding(start = 7.dp, top = 5.dp, bottom = 15.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -82,5 +82,10 @@ fun SettingsPanel(
 
 @Composable
 private fun SectionLabel(label: String) {
-    Text(label, Modifier.padding(start = 7.dp, top = 6.dp), color = CinemaMuted, fontSize = 11.sp)
+    Text(
+        label,
+        Modifier.padding(start = 7.dp, top = 12.5.dp, bottom = 6.5.dp),
+        color = CinemaMuted,
+        fontSize = 11.sp,
+    )
 }

@@ -66,6 +66,10 @@ class JellyfinIntegrationTest {
             compose.onAllNodesWithText("全部").fetchSemanticsNodes().isNotEmpty()
         }
         activate("未看")
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithTag("library-grid").fetchSemanticsNodes().isNotEmpty()
+        }
+        screenshot("library")
         activate("国漫")
         activate("电影")
         compose.onNodeWithText("未看").assertIsSelected()
@@ -75,9 +79,11 @@ class JellyfinIntegrationTest {
         compose.waitUntil(20000) {
             compose.onAllNodesWithText("阿甘正传").fetchSemanticsNodes().isNotEmpty()
         }
+        screenshot("search")
         back()
         compose.onNodeWithContentDescription("搜索").assertIsFocused()
         activateDescription("设置")
+        screenshot("settings")
         compose.onNodeWithText("自动播放下一集").assertIsFocused()
         val prior =
             compose
@@ -134,6 +140,7 @@ class JellyfinIntegrationTest {
         }
         screenshot("detail")
         activateDescription("选择季度")
+        screenshot("seasons")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_RIGHT)
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_CENTER)
         compose.waitUntil(10000) {
@@ -307,6 +314,7 @@ class JellyfinIntegrationTest {
         }
         compose.onNodeWithTag("player-surface").assertIsDisplayed()
         compose.waitUntil(30000) { runtime().contains("frame=true") }
+        screenshot("player")
         val before = position()
         compose.waitUntil(10000) { position() > before + 1500 }
         activateDescription("暂停")

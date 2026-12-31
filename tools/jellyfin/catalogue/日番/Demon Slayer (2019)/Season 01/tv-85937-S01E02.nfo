@@ -8,6 +8,8 @@
   <rating>7.8</rating>
   <year>2019</year>
   <imdbid>tt9913012</imdbid>
+  <tvdbid>7081351</tvdbid>
+  <tmdbid>1732614</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,12 +19,21 @@
   <showtitle>鬼灭之刃</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2019-04-12</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S01E06</title><season>1</season><episode>6</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>阿尼亚的制服制作完成了。此时，“WISE”要求劳埃德参加战略会议，因此，劳埃德让约尔带着阿尼亚去领取制服。在会议上，他得知阿尼亚必须要获得8枚“星”奖章，晋升成为“特优生”才能让他接近目标人物。与此同时，穿上新校服的阿尼亚非常地高兴，但不幸的是，有一类犯罪分子专门抢劫伊甸学园的富家子弟，阿尼亚被盯上了……</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:18</dateadded>
+  <title>间谍过家家 S01E06</title>
+  <originallanguage>ja</originallanguage>
+  <rating>7.9</rating>
+  <year>2022</year>
+  <imdbid>tt20121808</imdbid>
+  <tvdbid>9066750</tvdbid>
+  <tmdbid>3629229</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 01\tv-120089-S01E06-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>6</episode>
+  <season>1</season>
+  <aired>2022-05-13</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

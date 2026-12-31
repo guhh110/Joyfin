@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>尘封已久的冷战秘闻浮出水面，伦敦街头或将血流成河。与俄方反派的联络演变为致命灾难，这群倒霉的英雄必须克服各自的性格缺陷，提升谍报本领，争分夺秒阻止一场毁灭性大祸。</plot>
+  <outline>尘封已久的冷战秘闻浮出水面，伦敦街头或将血流成河。与俄方反派的联络演变为致命灾难，这群倒霉的英雄必须克服各自的性格缺陷，提升谍报本领，争分夺秒阻止一场毁灭性大祸。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
+  <year>2022</year>
+  <tvdbid>2022006</tvdbid>
+  <tmdbid>310117</tmdbid>
+  <premiered>2022-12-02</premiered>
+  <releasedate>2022-12-02</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Slow Horses (2022)\Season 02\poster.jpg</poster>

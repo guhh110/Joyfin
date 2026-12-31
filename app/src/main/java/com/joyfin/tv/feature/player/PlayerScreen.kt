@@ -160,7 +160,10 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
         }
         if (!controls) Box(Modifier.fillMaxSize().focusRequester(hidden).focusable())
         if (state.buffering && state.error == null)
-            Text("正在缓冲…", Modifier.align(Alignment.Center), fontSize = 14.sp)
+            CinemaLoadingIndicator(
+                if (plan == null) "正在准备播放" else "正在缓冲",
+                Modifier.align(Alignment.Center),
+            )
         state.error?.let { error ->
             Column(
                 Modifier.align(Alignment.Center).background(Color(0xDA101014)).padding(24.dp),
@@ -278,18 +281,23 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                 }
                 Row(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PlayerControl("暂停", if (state.paused) "▶" else "Ⅱ", focus, primary = true) {
+                    PlayerControl(
+                        "暂停",
+                        if (state.paused) "play" else "pause",
+                        focus,
+                        primary = true,
+                    ) {
                         session.toggle()
                     }
-                    PlayerControl("快退10秒", "↶10", focus) { session.seek(-10) }
-                    PlayerControl("快进10秒", "↷10", focus) { session.seek(10) }
+                    PlayerControl("快退10秒", "rewind", focus) { session.seek(-10) }
+                    PlayerControl("快进10秒", "forward", focus) { session.seek(10) }
                     val index = plan.queue.indexOfFirst { it.id == plan.itemId }
-                    if (index > 0) PlayerControl("上一集", "|◀", focus) { session.step(-1) }
+                    if (index > 0) PlayerControl("上一集", "previous", focus) { session.step(-1) }
                     if (index < plan.queue.lastIndex)
-                        PlayerControl("下一集", "▶|", focus) { session.step(1) }
+                        PlayerControl("下一集", "next", focus) { session.step(1) }
                     Spacer(Modifier.weight(1f))
                     if (plan.media.kind != "Movie")
                         PlayerControl("选集", "选集", focus) { open(Panel.Episodes, "选集") }
@@ -297,7 +305,7 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                     PlayerControl("字幕", "字幕", focus) { open(Panel.Subtitles, "字幕") }
                     PlayerControl("倍速", "${state.speed}×", focus) { open(Panel.Speed, "倍速") }
                     PlayerControl("播放诊断", "播放诊断", focus) { diagnostics = !diagnostics }
-                    PlayerControl("隐藏控制栏", "⌄", focus) { controls = false }
+                    PlayerControl("隐藏控制栏", "down", focus) { controls = false }
                 }
             }
         }
@@ -363,7 +371,7 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                         rememberSaveable(plan.media.id) { mutableStateOf(plan.episode.seasonId) }
                     Row(
                         Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        horizontalArrangement = Arrangement.spacedBy(9.dp),
                     ) {
                         plan.media.seasons.forEach { s ->
                             CinemaButton(
@@ -416,9 +424,27 @@ private fun PlayerControl(
         primary = primary,
         transparent = !primary,
         pill = primary,
-        padding = PaddingValues(horizontal = 8.dp),
+        padding = PaddingValues(horizontal = if (primary) 0.dp else 7.dp),
+        height = if (primary) 35.dp else 32.dp,
     ) {
-        Text(label, fontSize = 11.sp)
+        val icon =
+            when (id) {
+                "选集" -> "episodes"
+                "音轨" -> "audio"
+                "字幕" -> "subtitles"
+                "播放诊断" -> "diagnostics"
+                else -> null
+            }
+        if (label in setOf("play", "pause", "previous", "next", "down", "rewind", "forward")) {
+            Box(Modifier.size(if (primary) 35.dp else 18.dp), contentAlignment = Alignment.Center) {
+                CinemaIcon(label, Modifier.size(if (primary) 14.dp else 17.5.dp))
+                if (label == "rewind" || label == "forward")
+                    Text("10", fontSize = 5.sp, modifier = Modifier.padding(top = 2.dp))
+            }
+        } else {
+            icon?.let { CinemaIcon(it, Modifier.size(14.dp)) }
+            Text(label, fontSize = if (id == "播放诊断") 11.sp else 12.sp)
+        }
     }
 }
 

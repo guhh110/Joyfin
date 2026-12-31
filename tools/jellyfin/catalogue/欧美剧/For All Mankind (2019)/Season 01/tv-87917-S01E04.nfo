@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>一起训练事故令女宇航员成为全美争论的焦点。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:58</dateadded>
   <title>为全人类 S01E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.8</rating>
+  <year>2019</year>
+  <imdbid>tt9248524</imdbid>
+  <tvdbid>7430851</tvdbid>
+  <tmdbid>1972591</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>为全人类</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2019-11-07</aired>
   <fileinfo>
     <streamdetails>
       <video>

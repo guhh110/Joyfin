@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>美国宇航员和航天局领导层准备与不可能的合作伙伴共同展开一次新的任务。艾伦联络到一位老朋友。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:00</dateadded>
   <title>为全人类 S02E06</title>
+  <rating>6.6</rating>
+  <year>2021</year>
+  <imdbid>tt11747988</imdbid>
+  <tvdbid>8056250</tvdbid>
+  <tmdbid>2529607</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>为全人类</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2021-03-25</aired>
   <fileinfo>
     <streamdetails>
       <video>

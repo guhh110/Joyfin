@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>诡异的事件让夏绿蒂感到似曾相识，她还怀疑彼得有所隐瞒。马格努斯找法兰西丝卡对质，她却气急败坏。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:55</dateadded>
   <title>暗黑 S01E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.818</rating>
+  <year>2017</year>
+  <imdbid>tt7305818</imdbid>
+  <tvdbid>6347553</tvdbid>
+  <tmdbid>1375783</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

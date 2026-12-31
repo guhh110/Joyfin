@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>时光代理人 S02E06</title><season>2</season><episode>6</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>在群居屋，由于粮食即将短缺的消息走漏，紧张氛围逐渐升高；而在诊所的一夜，出现了可怕的转折。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:35</dateadded>
+  <title>时光代理人 S02E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.852</rating>
+  <year>2023</year>
+  <imdbid>tt19815568</imdbid>
+  <tvdbid>9553517</tvdbid>
+  <tmdbid>4267666</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Link Click (2021)\Season 02\tv-124364-S02E06-thumb.jpg</poster>
+  </art>
+  <showtitle>时光代理人</showtitle>
+  <episode>6</episode>
+  <season>2</season>
+  <aired>2023-05-27</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

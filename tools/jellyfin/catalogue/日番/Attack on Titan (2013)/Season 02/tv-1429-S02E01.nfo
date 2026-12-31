@@ -8,6 +8,8 @@
   <rating>9.2</rating>
   <year>2017</year>
   <imdbid>tt4228718</imdbid>
+  <tvdbid>5978808</tvdbid>
+  <tmdbid>1265623</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>进击的巨人</showtitle>
   <episode>1</episode>
   <season>2</season>
+  <aired>2017-03-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

@@ -23,3 +23,5 @@ verify 仅检查流和时长；reset 仅接受末级名为 joyfin-seed-v1 且含
 本轮已验证：308 个文件 ffprobe 和完整视频解码通过。包含 H.264、HEVC、720p/1080p/4K SDR、双音轨、无音轨、内嵌与外挂 SRT、外挂 ASS，包含电影和剧集 12 分钟片段。音频为静音，不含影视声音。HDR、Dolby Vision 不是这些生成文件的能力。重跑 generate 跳过所有视频，仍为 308 个项目。媒体加模板约 122 MiB。
 
 最终服务扫描完成：40 部电影、22 个系列、285 集（包含原有 8 部电影、2 个系列、9 集）。新增库的 52 个作品均有描述和演职人员，49 个有海报，42 个有来源评分；缺失数据留空。钢之炼金术师FA、进击的巨人、雾山五行暂缺海报，多数新增演员没有头像。部分季度/集数专用于测试，不表示作品真实发行规模。原型中的评分仅作为用户提供的演示数据，公开补充数据记录于 public-metadata-sources.json。
+
+后续修复：Jellyfin 服务已配置本地 FlClash 代理，TMDb 请求恢复；雾山五行 ID 改为 102788，种子路径保留原稳定 ID。52 个作品现全部有海报/背景。set-service-proxy.ps1 需管理员运行，-Remove 撤销；refresh-metadata.py 和 fill-missing-images.py 只补缺，不替换已有视频/素材。详见 docs/prototype-polish.md。

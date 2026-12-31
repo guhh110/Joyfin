@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>在物色新警长的过程中，强斯市长与伯纳德发生了冲突。朱丽叶为了让发电机继续运转而达成协议。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:40</dateadded>
   <title>羊毛战记 S01E03</title>
+  <rating>7.504</rating>
+  <year>2023</year>
+  <imdbid>tt17057042</imdbid>
+  <tvdbid>9655335</tvdbid>
+  <tmdbid>4281667</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>羊毛战记</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2023-05-10</aired>
   <fileinfo>
     <streamdetails>
       <video>

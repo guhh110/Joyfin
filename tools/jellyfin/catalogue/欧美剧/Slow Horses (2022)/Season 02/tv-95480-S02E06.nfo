@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>兰姆和卡丁斯基正面交锋。何与一名俄罗斯刺客被困在同一趟列车上。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:53</dateadded>
   <title>流人 S02E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.423</rating>
+  <year>2022</year>
+  <imdbid>tt13660698</imdbid>
+  <tvdbid>9446163</tvdbid>
+  <tmdbid>3987737</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2022-12-29</aired>
   <fileinfo>
     <streamdetails>
       <video>

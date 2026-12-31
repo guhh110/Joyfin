@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S02E06</title><season>2</season><episode>6</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>山鸡王将小飞鸡和伍六七抓走，依此作为要挟鸡大保和自己进行斗鸡比赛。在比赛过程中，两人渐渐解开心结，恩怨了断。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:48</dateadded>
+  <title>伍六七 S02E06</title>
+  <rating>7.7</rating>
+  <year>2019</year>
+  <imdbid>tt12445726</imdbid>
+  <tvdbid>7420752</tvdbid>
+  <tmdbid>1987421</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 02\tv-79141-S02E06-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>6</episode>
+  <season>2</season>
+  <aired>2019-12-03</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

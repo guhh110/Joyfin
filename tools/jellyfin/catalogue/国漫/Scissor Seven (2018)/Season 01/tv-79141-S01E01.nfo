@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E01</title><season>1</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>故事的主人翁伍六七和鸡大保的牛杂摊生意清冷，鸡大保却突然开始忽悠伍六七可以当刺客赚大钱。因与自己身世息息相关，伍六七勉强应和鸡大保的提议。只会玩剪刀的伍六七压根不知道如何当刺客杀人，鸡大保连哄带骗教给了伍六七一系列当刺客的技能，并怂恿伍六七去婚礼现场实践，结果把事搞的乱七八糟，伍六七被追杀逃跑到海边，却意外撞见疑似知道自己身世的机器人。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:44</dateadded>
+  <title>伍六七 S01E01</title>
+  <rating>8.9</rating>
+  <year>2018</year>
+  <imdbid>tt11627846</imdbid>
+  <tvdbid>7005762</tvdbid>
+  <tmdbid>1479521</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E01-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>1</episode>
+  <season>1</season>
+  <aired>2018-04-24</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

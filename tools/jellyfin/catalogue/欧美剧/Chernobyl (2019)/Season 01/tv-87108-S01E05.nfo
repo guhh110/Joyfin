@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>切尔诺贝利 S01E05</title><season>1</season><episode>5</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>瓦列利·列加索夫、鲍里斯·谢比纳和乌拉娜·霍缪克冒着生命和名誉扫地的危险揭露出了切尔诺贝利灾难的真相。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:08</dateadded>
+  <title>切尔诺贝利 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>9.339</rating>
+  <year>2019</year>
+  <imdbid>tt9166696</imdbid>
+  <tvdbid>7116987</tvdbid>
+  <tmdbid>1747127</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Chernobyl (2019)\Season 01\tv-87108-S01E05-thumb.jpg</poster>
+  </art>
+  <showtitle>切尔诺贝利</showtitle>
+  <episode>5</episode>
+  <season>1</season>
+  <aired>2019-06-02</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

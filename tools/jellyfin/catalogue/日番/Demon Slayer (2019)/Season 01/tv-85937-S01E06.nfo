@@ -8,6 +8,8 @@
   <rating>7.9</rating>
   <year>2019</year>
   <imdbid>tt9913028</imdbid>
+  <tvdbid>7081361</tvdbid>
+  <tmdbid>1732618</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>鬼灭之刃</showtitle>
   <episode>6</episode>
   <season>1</season>
+  <aired>2019-05-10</aired>
   <fileinfo>
     <streamdetails>
       <video>

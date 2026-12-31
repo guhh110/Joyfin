@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>时值 2019 年。当地一名小男孩失踪，导致温登居民人心惶惶。这座德国小镇拥有奇诡悲伤的历史。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:54</dateadded>
   <title>暗黑 S01E01</title>
+  <originallanguage>de</originallanguage>
+  <rating>7.901</rating>
+  <year>2017</year>
+  <imdbid>tt6305578</imdbid>
+  <tvdbid>6327940</tvdbid>
+  <tmdbid>1279454</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

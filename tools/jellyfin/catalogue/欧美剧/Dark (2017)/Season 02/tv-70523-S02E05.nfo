@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>1987 年，乌利希逮到机会。几个孩子带著时光机回到洞穴，约拿得知可以改变未来的漏洞。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:57</dateadded>
   <title>暗黑 S02E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.649</rating>
+  <year>2019</year>
+  <imdbid>tt10454732</imdbid>
+  <tvdbid>7241879</tvdbid>
+  <tmdbid>1829346</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>5</episode>
   <season>2</season>
+  <aired>2019-06-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

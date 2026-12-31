@@ -1,12 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>大正时代，灶门炭治郎继承亡父留下的炭业工作，支撑一家七口，在山上过着朴实的生活。某日他做完生意返家后发现全家遭鬼王鬼舞辻无惨屠杀，而妹妹祢豆子变成了鬼。鬼杀队富冈义勇见状后本欲斩杀祢豆子，但他在见识到兄妹俩的亲情后，推荐炭治郎拜鳞泷左近次为师。炭治郎经过两年训练，学会对抗鬼的呼吸法与剑术，通过考验加入鬼杀队。</plot>
+  <outline>大正时代，灶门炭治郎继承亡父留下的炭业工作，支撑一家七口，在山上过着朴实的生活。某日他做完生意返家后发现全家遭鬼王鬼舞辻无惨屠杀，而妹妹祢豆子变成了鬼。鬼杀队富冈义勇见状后本欲斩杀祢豆子，但他在见识到兄妹俩的亲情后，推荐炭治郎拜鳞泷左近次为师。炭治郎经过两年训练，学会对抗鬼的呼吸法与剑术，通过考验加入鬼杀队。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 1 季</title>
   <year>2019</year>
+  <tvdbid>775298</tvdbid>
+  <tmdbid>116882</tmdbid>
+  <premiered>2019-04-06</premiered>
+  <releasedate>2019-04-06</releasedate>
   <studio />
-  <art />
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\Demon Slayer (2019)\season01-poster.jpg</poster>
+  </art>
   <seasonnumber>1</seasonnumber>
 </season>

@@ -72,7 +72,9 @@ fun SearchRoute(
         when (current) {
             SearchUiState.Idle -> Unit
             SearchUiState.Loading ->
-                Text(stringResource(R.string.loading), Modifier.padding(start = 48.dp, top = 96.dp))
+                com.joyfin.tv.ui.components.CinemaLoadingScreen(
+                    com.joyfin.tv.ui.components.LoadingLayout.Search
+                )
             SearchUiState.Failed ->
                 Column(Modifier.padding(start = 48.dp, top = 96.dp)) {
                     ErrorContent(viewModel::retry)
@@ -126,7 +128,7 @@ fun SearchRoute(
             )
             CinemaButton(
                 submit,
-                Modifier.size(36.dp)
+                Modifier.size(32.dp)
                     .restoreFocus(restoreId == "submit")
                     .onFocusChanged {
                         if (it.isFocused) focusId = "submit"
@@ -134,6 +136,7 @@ fun SearchRoute(
                     .semantics { contentDescription = "搜索作品" },
                 primary = true,
                 padding = PaddingValues(0.dp),
+                height = 32.dp,
             ) {
                 CinemaIcon("search", Modifier.size(15.dp))
             }

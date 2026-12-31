@@ -1,2 +1,55 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>葬送的芙莉莲 S02E04</title><season>2</season><episode>4</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>Stark only asked Fern out as a joke, but the two end up going on a date.</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:16</dateadded>
+  <title>葬送的芙莉莲 S02E04</title>
+  <rating>8.7</rating>
+  <year>2026</year>
+  <imdbid>tt39372998</imdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\Frieren Beyond Journey’s End (2023)\Season 02\tv-209867-S02E04-thumb.jpg</poster>
+  </art>
+  <showtitle>葬送的芙莉莲</showtitle>
+  <episode>4</episode>
+  <season>2</season>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>玛高必须领导一次看起来不可能成功的任务。丹妮尔想要再次登月，而戈登则在地球上的生活中苦苦挣扎。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:59</dateadded>
   <title>为全人类 S02E02</title>
+  <rating>6.8</rating>
+  <year>2021</year>
+  <imdbid>tt13417002</imdbid>
+  <tvdbid>8056246</tvdbid>
+  <tmdbid>2529602</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +18,21 @@
   <showtitle>为全人类</showtitle>
   <episode>2</episode>
   <season>2</season>
+  <aired>2021-02-25</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

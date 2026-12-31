@@ -1,9 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>过去与现在
+
+时间来到 1986 年。乌利希的弟弟麦兹失踪一个月了。过去与现在交织，情况混乱失序。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:54</dateadded>
   <title>暗黑 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.076</rating>
+  <year>2017</year>
+  <imdbid>tt7305820</imdbid>
+  <tvdbid>6347552</tvdbid>
+  <tmdbid>1375782</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +21,7 @@
   <showtitle>暗黑</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

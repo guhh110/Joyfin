@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>朱丽叶·尼科尔斯离开地堡寻找真相，留下的居民则因叛乱陷入混乱，地堡的历史与秘密逐渐浮出水面。</plot>
+  <outline>朱丽叶·尼科尔斯离开地堡寻找真相，留下的居民则因叛乱陷入混乱，地堡的历史与秘密逐渐浮出水面。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
+  <year>2024</year>
+  <tvdbid>2087050</tvdbid>
+  <tmdbid>404198</tmdbid>
+  <premiered>2024-11-14</premiered>
+  <releasedate>2024-11-14</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Silo (2023)\Season 02\poster.jpg</poster>

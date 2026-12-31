@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>团队对新入职的员工赫莉进行了宏观数据精检培训。马克请了一天假去见神秘的前同事。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:19</dateadded>
   <title>人生切割术 S01E02</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.3</rating>
+  <year>2022</year>
+  <imdbid>tt13393872</imdbid>
+  <tvdbid>8891222</tvdbid>
+  <tmdbid>3396429</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +19,21 @@
   <showtitle>人生切割术</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2022-02-16</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

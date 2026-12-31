@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>苏联将女性送上月球后，迪克不得不开始招募女宇航员。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:58</dateadded>
   <title>为全人类 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.3</rating>
+  <year>2019</year>
+  <imdbid>tt9814596</imdbid>
+  <tvdbid>7410976</tvdbid>
+  <tmdbid>1963374</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>为全人类</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2019-10-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

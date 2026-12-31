@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>总指挥冯布劳恩违抗尼克松总统的指令，因此面临严重后果。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:58</dateadded>
   <title>为全人类 S01E02</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.8</rating>
+  <year>2019</year>
+  <imdbid>tt9198018</imdbid>
+  <tvdbid>7359066</tvdbid>
+  <tmdbid>1896951</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +19,21 @@
   <showtitle>为全人类</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2019-10-31</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

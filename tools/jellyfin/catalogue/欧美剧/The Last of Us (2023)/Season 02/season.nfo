@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>在第一季发生的事件之后，经过五年的和平生活，乔尔和艾莉共同的过去再次找上门来，导致两人陷入相互冲突，把他们卷进了一个更加危险和不可预测的世界。</plot>
+  <outline>在第一季发生的事件之后，经过五年的和平生活，乔尔和艾莉共同的过去再次找上门来，导致两人陷入相互冲突，把他们卷进了一个更加危险和不可预测的世界。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
+  <year>2025</year>
+  <tvdbid>2172681</tvdbid>
+  <tmdbid>405376</tmdbid>
+  <premiered>2025-04-13</premiered>
+  <releasedate>2025-04-13</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\The Last of Us (2023)\Season 02\poster.jpg</poster>

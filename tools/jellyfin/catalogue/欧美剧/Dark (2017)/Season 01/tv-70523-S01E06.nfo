@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>乌利希探究过去以寻求解答，继而发掘出家族令人不安的秘密。约拿带著新工具挖掘洞穴的晦暗深处。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:55</dateadded>
   <title>暗黑 S01E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.609</rating>
+  <year>2017</year>
+  <imdbid>tt7313312</imdbid>
+  <tvdbid>6347555</tvdbid>
+  <tmdbid>1375785</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>6</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

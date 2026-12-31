@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>爱德在航天局的鲁莽行为动摇了鲍德温一家的根基。崔茜试图重新适应太空生活。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:00</dateadded>
   <title>为全人类 S02E05</title>
+  <rating>6.6</rating>
+  <year>2021</year>
+  <imdbid>tt13417004</imdbid>
+  <tvdbid>8056249</tvdbid>
+  <tmdbid>2529606</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>为全人类</showtitle>
   <episode>5</episode>
   <season>2</season>
+  <aired>2021-03-18</aired>
   <fileinfo>
     <streamdetails>
       <video>

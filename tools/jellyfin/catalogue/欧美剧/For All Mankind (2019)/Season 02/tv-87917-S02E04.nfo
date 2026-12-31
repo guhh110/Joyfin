@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>爱德在莫莉小小的帮助下打算改变事业规划。同时，他昔日在詹姆斯镇的队友戈登和丹妮尔遇到困难。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:00</dateadded>
   <title>为全人类 S02E04</title>
+  <rating>6.9</rating>
+  <year>2021</year>
+  <imdbid>tt12076928</imdbid>
+  <tvdbid>8056248</tvdbid>
+  <tmdbid>2529604</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>为全人类</showtitle>
   <episode>4</episode>
   <season>2</season>
+  <aired>2021-03-11</aired>
   <fileinfo>
     <streamdetails>
       <video>

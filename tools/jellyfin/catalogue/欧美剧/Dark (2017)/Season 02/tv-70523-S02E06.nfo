@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>约拿有了避免末日的计画后来到 2019 年。在尼尔森夫妇的结婚週年派对上，乌利希和汉娜悄悄溜走。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:57</dateadded>
   <title>暗黑 S02E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.878</rating>
+  <year>2019</year>
+  <imdbid>tt10454734</imdbid>
+  <tvdbid>7241880</tvdbid>
+  <tmdbid>1829347</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2019-06-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

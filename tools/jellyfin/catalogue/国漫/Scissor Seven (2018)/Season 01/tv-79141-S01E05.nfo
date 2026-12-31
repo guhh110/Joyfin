@@ -1,2 +1,58 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>伍六七 S01E05</title><season>1</season><episode>5</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>一个中年男人聘请伍六七去刺杀一个令人厌恶的阿婆，伍六七变身纸皮箱尾随阿婆，结果被阿婆各种虐待反杀想要逃走，但阿婆孙子认出之前剪坏他头发的人就是六七，阿婆勃然大怒，要取六七的命，六七居然完全不是对手。战斗中，六七突然发现要杀阿婆的中年男人，原来真实身份竟然是……当他不明白这是什么回事，就在这时，鸡大保放箭暗算啊婆，因为人类最大的弱点就是“情感”，然而六七居然出手相救。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:45</dateadded>
+  <title>伍六七 S01E05</title>
+  <rating>9.2</rating>
+  <year>2018</year>
+  <imdbid>tt11690406</imdbid>
+  <tvdbid>7005768</tvdbid>
+  <tmdbid>1501568</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Scissor Seven (2018)\Season 01\tv-79141-S01E05-thumb.jpg</poster>
+  </art>
+  <showtitle>伍六七</showtitle>
+  <episode>5</episode>
+  <season>1</season>
+  <aired>2018-05-15</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

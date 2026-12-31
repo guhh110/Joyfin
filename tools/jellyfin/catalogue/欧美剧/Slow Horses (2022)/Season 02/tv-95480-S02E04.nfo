@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>路易莎对帕什金采取行动。凯瑟琳在与一个阴险的陌生人下高风险国际象棋时采取了不同的策略。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:53</dateadded>
   <title>流人 S02E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.833</rating>
+  <year>2022</year>
+  <imdbid>tt13820754</imdbid>
+  <tvdbid>9446161</tvdbid>
+  <tmdbid>3987735</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>4</episode>
   <season>2</season>
+  <aired>2022-12-15</aired>
   <fileinfo>
     <streamdetails>
       <video>

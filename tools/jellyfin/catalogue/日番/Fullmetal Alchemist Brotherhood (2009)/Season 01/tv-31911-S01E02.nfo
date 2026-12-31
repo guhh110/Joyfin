@@ -8,6 +8,8 @@
   <rating>8.4</rating>
   <year>2009</year>
   <imdbid>tt1413327</imdbid>
+  <tvdbid>502421</tvdbid>
+  <tmdbid>761812</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,12 +19,21 @@
   <showtitle>钢之炼金术师FA</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2009-04-11</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

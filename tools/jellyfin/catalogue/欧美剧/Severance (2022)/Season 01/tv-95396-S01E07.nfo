@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>科贝尔对马克和其团队采取了新的安全措施。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:20</dateadded>
   <title>人生切割术 S01E07</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.7</rating>
+  <year>2022</year>
+  <imdbid>tt13424094</imdbid>
+  <tvdbid>8891227</tvdbid>
+  <tmdbid>3396434</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>7</episode>
   <season>1</season>
+  <aired>2022-03-23</aired>
   <fileinfo>
     <streamdetails>
       <video>

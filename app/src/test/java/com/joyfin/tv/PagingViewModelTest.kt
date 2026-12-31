@@ -52,6 +52,30 @@ class PagingViewModelTest {
     }
 
     @Test
+    fun filterAndSortSurviveLoadingFailureAndRetry() = runTest {
+        val repo = PagedFake()
+        val vm = LibraryViewModel(repo, SavedStateHandle(), LibraryId.Series)
+        runCurrent()
+        repo.queryFails = true
+        vm.selectFilter(LibraryFilter.HighRating)
+        assertEquals(LibraryFilter.HighRating, vm.uiState.value.filter)
+        assertEquals(3, vm.uiState.value.total)
+        assertTrue(vm.uiState.value is LibraryUiState.Loading)
+        vm.toggleSort()
+        assertTrue(vm.uiState.value.sortByRating)
+        runCurrent()
+        assertTrue(vm.uiState.value is LibraryUiState.Failed)
+        assertEquals(LibraryFilter.HighRating, vm.uiState.value.filter)
+        assertTrue(vm.uiState.value.sortByRating)
+        repo.queryFails = false
+        vm.retry()
+        runCurrent()
+        assertTrue(vm.uiState.value is LibraryUiState.Ready)
+        assertEquals(LibraryFilter.HighRating, vm.uiState.value.filter)
+        assertTrue(vm.uiState.value.sortByRating)
+    }
+
+    @Test
     fun aNewSearchCannotBeOverwrittenByOldResult() = runTest {
         val repo = PagedFake()
         val vm = SearchViewModel(repo, SavedStateHandle())
@@ -66,6 +90,7 @@ class PagingViewModelTest {
     private class PagedFake : MediaRepository {
         var failNext = false
         var slow = false
+        var queryFails = false
 
         override fun getMediaStream() = flowOf(emptyList<Media>())
 
@@ -77,6 +102,7 @@ class PagingViewModelTest {
             ratingSort: Boolean,
             offset: Int,
         ): MediaPage {
+            if (queryFails) error("Network")
             if (filter == "Unwatched") return MediaPage(listOf(item("filtered")), 1)
             if (offset > 0) {
                 if (slow) delay(1000)

@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>爱丽丝与丈夫共同守着一个秘密。随着1957年《沃尔芬登报告》发布，这个埋藏已久的秘密，或许终于不必再继续隐瞒下去。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:41</dateadded>
   <title>罗小黑战记 S01E04</title>
+  <rating>0</rating>
+  <year>2017</year>
+  <imdbid>tt7237228</imdbid>
+  <tmdbid>1348258</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>罗小黑战记</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2017-07-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

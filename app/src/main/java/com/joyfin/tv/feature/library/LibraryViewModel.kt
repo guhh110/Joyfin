@@ -9,18 +9,30 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
 sealed interface LibraryUiState {
-    data object Loading : LibraryUiState
+    val filter: LibraryFilter
+    val sortByRating: Boolean
+    val total: Int?
+
+    data class Loading(
+        override val filter: LibraryFilter = LibraryFilter.All,
+        override val sortByRating: Boolean = false,
+        override val total: Int? = null,
+    ) : LibraryUiState
 
     data class Ready(
         val media: List<Media>,
-        val filter: LibraryFilter,
-        val sortByRating: Boolean,
-        val total: Int = media.size,
+        override val filter: LibraryFilter,
+        override val sortByRating: Boolean,
+        override val total: Int = media.size,
         val loadingMore: Boolean = false,
         val pageError: Boolean = false,
     ) : LibraryUiState
 
-    data object Failed : LibraryUiState
+    data class Failed(
+        override val filter: LibraryFilter,
+        override val sortByRating: Boolean,
+        override val total: Int?,
+    ) : LibraryUiState
 }
 
 enum class LibraryFilter(val label: String) {
@@ -38,7 +50,7 @@ constructor(
     private val savedState: SavedStateHandle,
     @Assisted private val libraryId: LibraryId,
 ) : ViewModel() {
-    private val state = MutableStateFlow<LibraryUiState>(LibraryUiState.Loading)
+    private val state = MutableStateFlow<LibraryUiState>(LibraryUiState.Loading())
     val uiState = state.asStateFlow()
     private var job: Job? = null
     private var pageJob: Job? = null
@@ -55,15 +67,20 @@ constructor(
     fun retry() {
         pageJob?.cancel()
         job?.cancel()
+        val requestedFilter = filter
+        val requestedRating = rating
+        val previousTotal = state.value.total
+        state.value = LibraryUiState.Loading(requestedFilter, requestedRating, previousTotal)
         job = viewModelScope.launch {
-            state.value = LibraryUiState.Loading
             try {
-                val page = repository.getLibraryPage(libraryId, filter.name, rating, 0)
-                state.value = LibraryUiState.Ready(page.items, filter, rating, page.total)
+                val page =
+                    repository.getLibraryPage(libraryId, requestedFilter.name, requestedRating, 0)
+                state.value =
+                    LibraryUiState.Ready(page.items, requestedFilter, requestedRating, page.total)
             } catch (c: CancellationException) {
                 throw c
             } catch (_: Exception) {
-                state.value = LibraryUiState.Failed
+                state.value = LibraryUiState.Failed(requestedFilter, requestedRating, previousTotal)
             }
         }
     }

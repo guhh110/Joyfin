@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -22,16 +24,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
-import com.joyfin.tv.R
 import com.joyfin.tv.data.model.LibraryId
 import com.joyfin.tv.ui.components.CinemaButton
+import com.joyfin.tv.ui.components.CinemaIcon
 import com.joyfin.tv.ui.components.CinemaMuted
 import com.joyfin.tv.ui.components.ErrorContent
 import com.joyfin.tv.ui.components.MediaCard
@@ -51,10 +53,34 @@ fun LibraryRoute(
             creationCallback = { it.create(libraryId) }
         )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    LibraryScreen(
+        libraryName(libraryId),
+        state,
+        topRequest,
+        restoreContentFocus,
+        onOpen,
+        viewModel::selectFilter,
+        viewModel::toggleSort,
+        viewModel::retry,
+        viewModel::loadMore,
+    )
+}
+
+@Composable
+internal fun LibraryScreen(
+    label: String,
+    state: LibraryUiState,
+    topRequest: Int,
+    restoreContentFocus: Boolean,
+    onOpen: (String) -> Unit,
+    onFilter: (LibraryFilter) -> Unit,
+    onSort: () -> Unit,
+    onRetry: () -> Unit,
+    onLoadMore: () -> Unit,
+) {
     var focusId by rememberSaveable { mutableStateOf(LibraryFilter.All.name) }
     val grid = rememberLazyGridState()
     var handledTop by rememberSaveable { mutableStateOf(topRequest) }
-    val label = libraryName(libraryId)
     LaunchedEffect(topRequest) {
         if (topRequest != handledTop) {
             handledTop = topRequest
@@ -68,58 +94,74 @@ fun LibraryRoute(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(label, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-            (state as? LibraryUiState.Ready)?.let {
-                Text("${it.total} 部作品", fontSize = 11.sp, color = CinemaMuted)
+            state.total?.let {
+                Text("${it} 部作品", fontSize = 11.sp, color = CinemaMuted)
+            }
+        }
+        val currentMedia = (state as? LibraryUiState.Ready)?.media.orEmpty()
+        val restoreId =
+            focusId.takeIf { id ->
+                id == "sort" ||
+                    LibraryFilter.entries.any { it.name == id } ||
+                    currentMedia.any { it.id == id }
+            } ?: state.filter.name
+        Row(
+            Modifier.fillMaxWidth()
+                .testTag("library-filters")
+                .padding(start = 48.dp, top = 18.dp, end = 48.dp, bottom = 22.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            LibraryFilter.entries.forEach { filter ->
+                CinemaButton(
+                    {
+                        focusId = filter.name
+                        onFilter(filter)
+                        grid.requestScrollToItem(0)
+                    },
+                    Modifier.restoreFocus(restoreContentFocus && restoreId == filter.name)
+                        .onFocusChanged { if (it.isFocused) focusId = filter.name },
+                    primary = filter == state.filter,
+                    selected = filter == state.filter,
+                    pill = true,
+                    height = 27.dp,
+                    padding = PaddingValues(horizontal = 12.dp, vertical = 6.5.dp),
+                ) {
+                    if (filter == LibraryFilter.HighRating)
+                        CinemaIcon("star", Modifier.size(10.5.dp))
+                    Text(filter.label, fontSize = 11.sp)
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            CinemaButton(
+                {
+                    focusId = "sort"
+                    onSort()
+                    grid.requestScrollToItem(0)
+                },
+                Modifier.restoreFocus(restoreContentFocus && restoreId == "sort").onFocusChanged {
+                    if (it.isFocused) focusId = "sort"
+                },
+                pill = true,
+                height = 27.dp,
+                padding = PaddingValues(horizontal = 12.dp, vertical = 6.5.dp),
+            ) {
+                CinemaIcon("sort", Modifier.size(10.5.dp))
+                Text(
+                    if (state.sortByRating) "评分优先" else "最近添加",
+                    fontSize = 11.sp,
+                )
+                CinemaIcon("down", Modifier.size(10.5.dp))
             }
         }
         when (val current = state) {
-            LibraryUiState.Loading ->
-                Text(stringResource(R.string.loading), Modifier.padding(48.dp))
-            LibraryUiState.Failed ->
-                Column(Modifier.padding(48.dp)) { ErrorContent(viewModel::retry) }
+            is LibraryUiState.Loading ->
+                com.joyfin.tv.ui.components.CinemaLoadingScreen(
+                    com.joyfin.tv.ui.components.LoadingLayout.Library,
+                    Modifier.weight(1f),
+                )
+            is LibraryUiState.Failed ->
+                Column(Modifier.padding(48.dp)) { ErrorContent(onRetry, requestFocus = false) }
             is LibraryUiState.Ready -> {
-                val restoreId =
-                    focusId.takeIf { id ->
-                        id == "sort" ||
-                            LibraryFilter.entries.any { it.name == id } ||
-                            current.media.any { it.id == id }
-                    } ?: current.filter.name
-                Row(
-                    Modifier.fillMaxWidth()
-                        .padding(start = 48.dp, top = 18.dp, end = 48.dp, bottom = 22.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    LibraryFilter.entries.forEach { filter ->
-                        CinemaButton(
-                            {
-                                viewModel.selectFilter(filter)
-                                grid.requestScrollToItem(0)
-                            },
-                            Modifier.restoreFocus(restoreContentFocus && restoreId == filter.name)
-                                .onFocusChanged { if (it.isFocused) focusId = filter.name },
-                            primary = filter == current.filter,
-                            selected = filter == current.filter,
-                            pill = true,
-                        ) {
-                            Text(filter.label, fontSize = 11.sp)
-                        }
-                    }
-                    Spacer(Modifier.weight(1f))
-                    CinemaButton(
-                        {
-                            viewModel.toggleSort()
-                            grid.requestScrollToItem(0)
-                        },
-                        Modifier.restoreFocus(restoreContentFocus && restoreId == "sort")
-                            .onFocusChanged { if (it.isFocused) focusId = "sort" },
-                        pill = true,
-                    ) {
-                        Text(
-                            if (current.sortByRating) "↧  评分优先  ⌄" else "↧  最近添加  ⌄",
-                            fontSize = 11.sp,
-                        )
-                    }
-                }
                 if (current.media.isEmpty())
                     Box(
                         Modifier.fillMaxWidth().padding(top = 86.dp),
@@ -131,7 +173,7 @@ fun LibraryRoute(
                     LazyVerticalGrid(
                         GridCells.Fixed(4),
                         state = grid,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).testTag("library-grid"),
                         contentPadding =
                             PaddingValues(start = 57.dp, end = 57.dp, top = 9.dp, bottom = 36.dp),
                         horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -139,7 +181,7 @@ fun LibraryRoute(
                     ) {
                         items(current.media, key = { it.id }) { media ->
                             if (current.media.indexOf(media) >= current.media.size - 8)
-                                LaunchedEffect(media.id) { viewModel.loadMore() }
+                                LaunchedEffect(media.id) { onLoadMore() }
                             MediaCard(
                                 media,
                                 { onOpen(media.id) },
@@ -148,8 +190,19 @@ fun LibraryRoute(
                                     .onFocusChanged { if (it.isFocused) focusId = media.id },
                             )
                         }
-                        if (current.pageError)
-                            item { CinemaButton(viewModel::loadMore) { Text("加载失败，重试") } }
+                        if (current.pageError) item { CinemaButton(onLoadMore) { Text("加载失败，重试") } }
+                        if (current.loadingMore)
+                            item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(4) }) {
+                                Box(
+                                    Modifier.fillMaxWidth().padding(12.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    com.joyfin.tv.ui.components.CinemaLoadingIndicator(
+                                        "正在载入更多影片",
+                                        compact = true,
+                                    )
+                                }
+                            }
                     }
             }
         }

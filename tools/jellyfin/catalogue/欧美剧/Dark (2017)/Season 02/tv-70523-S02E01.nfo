@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>失踪人口案发生半年后，警方成立专案小组。2052 年，约拿得知温登的大半人口在末日灾难中丧生。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:56</dateadded>
   <title>暗黑 S02E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.01</rating>
+  <year>2019</year>
+  <imdbid>tt7787482</imdbid>
+  <tvdbid>7154358</tvdbid>
+  <tmdbid>1793851</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>1</episode>
   <season>2</season>
+  <aired>2019-06-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

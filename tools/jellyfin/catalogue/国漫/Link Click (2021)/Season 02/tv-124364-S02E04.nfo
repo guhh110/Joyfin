@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>时光代理人 S02E04</title><season>2</season><episode>4</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>当博伊德的状况变得越来越危险时，莎拉的回归让他陷入了困境；吉姆分享了一个令人不安的有关小镇的新理论。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:35</dateadded>
+  <title>时光代理人 S02E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.227</rating>
+  <year>2023</year>
+  <imdbid>tt19815570</imdbid>
+  <tvdbid>9553515</tvdbid>
+  <tmdbid>4267664</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Link Click (2021)\Season 02\tv-124364-S02E04-thumb.jpg</poster>
+  </art>
+  <showtitle>时光代理人</showtitle>
+  <episode>4</episode>
+  <season>2</season>
+  <aired>2023-05-13</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

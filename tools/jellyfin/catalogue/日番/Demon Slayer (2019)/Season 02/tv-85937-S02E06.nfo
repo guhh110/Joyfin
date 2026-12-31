@@ -8,6 +8,8 @@
   <rating>9.5</rating>
   <year>2021</year>
   <imdbid>tt15757628</imdbid>
+  <tvdbid>8747427</tvdbid>
+  <tmdbid>3274459</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>鬼灭之刃</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2021-11-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

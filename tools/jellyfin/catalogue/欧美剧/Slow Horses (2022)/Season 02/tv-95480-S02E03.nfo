@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>瑞弗在科茨沃尔德寻找潜伏特工时受到款待。明发现俄罗斯的喝酒游戏是最残酷的。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:53</dateadded>
   <title>流人 S02E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.193</rating>
+  <year>2022</year>
+  <imdbid>tt13820750</imdbid>
+  <tvdbid>9446160</tvdbid>
+  <tmdbid>3987734</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>3</episode>
   <season>2</season>
+  <aired>2022-12-08</aired>
   <fileinfo>
     <streamdetails>
       <video>

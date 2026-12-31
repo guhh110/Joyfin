@@ -1,12 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>在蝴蝶屋结束修业之后，炭治郎等人抵达了下一任务的地方“无限列车”。在那里，短时间内有四十多人失踪。带着祢豆子的炭治郎与善逸、伊之助一行人，与鬼杀队的最强剑士“柱”之一的炎柱炼狱杏寿郎会合了。在通向黑暗的无限列车中，他们将面对潜伏在此的鬼。</plot>
+  <outline>在蝴蝶屋结束修业之后，炭治郎等人抵达了下一任务的地方“无限列车”。在那里，短时间内有四十多人失踪。带着祢豆子的炭治郎与善逸、伊之助一行人，与鬼杀队的最强剑士“柱”之一的炎柱炼狱杏寿郎会合了。在通向黑暗的无限列车中，他们将面对潜伏在此的鬼。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
   <year>2021</year>
+  <tvdbid>1958690</tvdbid>
+  <tmdbid>181846</tmdbid>
+  <premiered>2021-10-10</premiered>
+  <releasedate>2021-10-10</releasedate>
   <studio />
-  <art />
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\Demon Slayer (2019)\season02-poster.jpg</poster>
+  </art>
   <seasonnumber>2</seasonnumber>
 </season>

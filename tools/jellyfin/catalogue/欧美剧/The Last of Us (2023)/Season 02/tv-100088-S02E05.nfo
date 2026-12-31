@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>华盛顿解放阵线发现危险的线索，且付出沉重代价。随后，艾莉必须决定是按原计划行动——冒着让迪娜陷入危险的风险，还是放弃对正义的追求。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:46</dateadded>
   <title>最后生还者 S02E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.421</rating>
+  <year>2025</year>
+  <imdbid>tt32550885</imdbid>
+  <tvdbid>10972143</tvdbid>
+  <tmdbid>5994271</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>5</episode>
   <season>2</season>
+  <aired>2025-05-10</aired>
   <fileinfo>
     <streamdetails>
       <video>

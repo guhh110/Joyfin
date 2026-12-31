@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>随着苏联于 1969 年率先登月，美国国家航空航天局陷入危机，一段架空的历史就此展开。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:57</dateadded>
   <title>为全人类 S01E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.773</rating>
+  <year>2019</year>
+  <imdbid>tt9198004</imdbid>
+  <tvdbid>6923960</tvdbid>
+  <tmdbid>1737903</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>为全人类</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2019-10-31</aired>
   <fileinfo>
     <streamdetails>
       <video>

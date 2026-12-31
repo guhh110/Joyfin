@@ -1,12 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>吉米成为了一场大规模集体诉讼的中心人物，这场诉讼给圣达菲一家著名公司带来了一个很好的工作机会。到了岔路口后，吉米会选择一条又直又窄的道路，找到一份安全的公司工作，还是会回到骗局的老路上？</plot>
+  <outline>吉米成为了一场大规模集体诉讼的中心人物，这场诉讼给圣达菲一家著名公司带来了一个很好的工作机会。到了岔路口后，吉米会选择一条又直又窄的道路，找到一份安全的公司工作，还是会回到骗局的老路上？</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 2 季</title>
   <year>2016</year>
+  <tvdbid>646672</tvdbid>
+  <tmdbid>72040</tmdbid>
+  <premiered>2016-02-15</premiered>
+  <releasedate>2016-02-15</releasedate>
   <studio />
-  <art />
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Better Call Saul (2015)\season02-poster.jpg</poster>
+  </art>
   <seasonnumber>2</seasonnumber>
 </season>

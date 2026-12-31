@@ -1,2 +1,60 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>绝命毒师 S02E03</title><season>2</season><episode>3</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>沃尔特在毒品交易中的所作所为差点被汉克发现，于是他想出了一个销赃灭迹的计策。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:03</dateadded>
+  <title>绝命毒师 S02E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8</rating>
+  <year>2009</year>
+  <imdbid>tt1232250</imdbid>
+  <tvdbid>438914</tvdbid>
+  <tmdbid>62094</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <tvrageid>692035</tvrageid>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Breaking Bad (2008)\Season 02\tv-1396-S02E03-thumb.jpg</poster>
+  </art>
+  <showtitle>绝命毒师</showtitle>
+  <episode>3</episode>
+  <season>2</season>
+  <aired>2009-03-21</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

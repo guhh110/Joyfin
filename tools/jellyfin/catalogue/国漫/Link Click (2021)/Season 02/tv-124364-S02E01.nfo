@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>时光代理人 S02E01</title><season>2</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>在博伊德警长不在的情况下，唐娜和肯尼努力要维持秩序。此时一辆巴士满载着不知情的新来者抵达了小镇；维多和泰贝莎穿越小镇下面梦魇般的地下迷宫，展开一场令人毛骨悚然的旅程。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:34</dateadded>
+  <title>时光代理人 S02E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.753</rating>
+  <year>2023</year>
+  <imdbid>tt19815552</imdbid>
+  <tvdbid>9553512</tvdbid>
+  <tmdbid>4153764</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\国漫\Link Click (2021)\Season 02\tv-124364-S02E01-thumb.jpg</poster>
+  </art>
+  <showtitle>时光代理人</showtitle>
+  <episode>1</episode>
+  <season>2</season>
+  <aired>2023-04-22</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

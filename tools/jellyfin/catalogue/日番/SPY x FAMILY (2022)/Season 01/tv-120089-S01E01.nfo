@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S01E01</title><season>1</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>西国情报局东国对策科“WISE”命令间谍“黄昏”前去调查企图推进东国战争计划的德斯蒙。“黄昏”假扮成了精神科医生劳埃德・福杰，为了能接触到与目标人物有关联的名门伊甸学园，“黄昏”收养了孤儿阿尼亚，并让她进入学园就读。实际上阿尼亚是能够读懂他人内心的超能力者。有一天，阿尼亚被盯着“黄昏”的黑手党组织掳走了，劳埃德考虑重新制定任务计划……</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:17</dateadded>
+  <title>间谍过家家 S01E01</title>
+  <originallanguage>ja</originallanguage>
+  <rating>8.4</rating>
+  <year>2022</year>
+  <imdbid>tt15818830</imdbid>
+  <tvdbid>8811841</tvdbid>
+  <tmdbid>2773451</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 01\tv-120089-S01E01-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>1</episode>
+  <season>1</season>
+  <aired>2022-04-08</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

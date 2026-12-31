@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>在一个荒凉的反乌托邦未来，人类在巨大的地堡深处苟延残喘。工程师朱丽叶·尼科尔斯受命调查一名同事的死亡之谜，却揭开了威胁他们封闭世界根基的惊人秘密。</plot>
+  <outline>在一个荒凉的反乌托邦未来，人类在巨大的地堡深处苟延残喘。工程师朱丽叶·尼科尔斯受命调查一名同事的死亡之谜，却揭开了威胁他们封闭世界根基的惊人秘密。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 1 季</title>
+  <year>2023</year>
+  <tvdbid>1928276</tvdbid>
+  <tmdbid>196076</tmdbid>
+  <premiered>2023-05-04</premiered>
+  <releasedate>2023-05-04</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Silo (2023)\Season 01\poster.jpg</poster>

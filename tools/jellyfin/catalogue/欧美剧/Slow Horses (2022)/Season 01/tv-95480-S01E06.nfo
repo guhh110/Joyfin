@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>泰维纳和斯劳部门的人尝试以各种手段找到绑匪和哈桑。何发现了有关希多的惊人秘密。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:52</dateadded>
   <title>流人 S01E06</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.206</rating>
+  <year>2022</year>
+  <imdbid>tt13660692</imdbid>
+  <tvdbid>8984465</tvdbid>
+  <tmdbid>3485342</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>6</episode>
   <season>1</season>
+  <aired>2022-04-28</aired>
   <fileinfo>
     <streamdetails>
       <video>

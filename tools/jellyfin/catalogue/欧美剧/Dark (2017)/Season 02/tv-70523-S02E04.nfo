@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>约拿和不祥的人物见面。几个孩子进洞穴找线索时，大人聚在地窖，讨论他们对时空旅人所知的一切。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:56</dateadded>
   <title>暗黑 S02E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.91</rating>
+  <year>2019</year>
+  <imdbid>tt10454726</imdbid>
+  <tvdbid>7241878</tvdbid>
+  <tmdbid>1829345</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>4</episode>
   <season>2</season>
+  <aired>2019-06-20</aired>
   <fileinfo>
     <streamdetails>
       <video>

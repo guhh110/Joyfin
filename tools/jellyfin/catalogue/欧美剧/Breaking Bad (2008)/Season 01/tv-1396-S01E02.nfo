@@ -8,21 +8,33 @@
   <rating>8.6</rating>
   <year>2008</year>
   <imdbid>tt1054724</imdbid>
+  <tvdbid>349233</tvdbid>
+  <tmdbid>62086</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
+  <tvrageid>637494</tvrageid>
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Breaking Bad (2008)\Season 01\tv-1396-S01E02-thumb.jpg</poster>
   </art>
   <showtitle>绝命毒师</showtitle>
   <episode>2</episode>
   <season>1</season>
+  <aired>2008-01-26</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

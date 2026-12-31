@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>因在月球某处探测到冰，爱德及组员决定改变阿波罗 15 号的着陆地点。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:58</dateadded>
   <title>为全人类 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.5</rating>
+  <year>2019</year>
+  <imdbid>tt9524520</imdbid>
+  <tvdbid>7439964</tvdbid>
+  <tmdbid>1978449</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>为全人类</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2019-11-14</aired>
   <fileinfo>
     <streamdetails>
       <video>

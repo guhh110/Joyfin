@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>在一名前间谍被发现死亡后，杰克逊兰姆处于高度警戒状态。明和路易莎被斯劳部门之外的一项任务吸引。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:52</dateadded>
   <title>流人 S02E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.881</rating>
+  <year>2022</year>
+  <imdbid>tt13660696</imdbid>
+  <tvdbid>9367340</tvdbid>
+  <tmdbid>3974226</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>1</episode>
   <season>2</season>
+  <aired>2022-12-01</aired>
   <fileinfo>
     <streamdetails>
       <video>

@@ -1,12 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>还只是一个小律师的吉米·麦吉尔正过着糊口的日子。</plot>
+  <outline>还只是一个小律师的吉米·麦吉尔正过着糊口的日子。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 1 季</title>
   <year>2015</year>
+  <tvdbid>529396</tvdbid>
+  <tmdbid>60223</tmdbid>
+  <premiered>2015-02-08</premiered>
+  <releasedate>2015-02-08</releasedate>
   <studio />
-  <art />
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Better Call Saul (2015)\season01-poster.jpg</poster>
+  </art>
   <seasonnumber>1</seasonnumber>
 </season>

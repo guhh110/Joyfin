@@ -27,6 +27,14 @@
         <forced>False</forced>
       </subtitle>
       <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>zho</language>

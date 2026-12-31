@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S02E01</title><season>2</season><episode>1</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>因〈花园〉的工作负伤的约尔，忍着疼痛回到了家中。劳埃德看到她的样子，误以为是自己惹约尔不高兴了！隔天，劳埃德为了讨好她，而邀约尔去约会，约尔也为了学着当个普通的妻子，卯足干劲接受了这项邀请。至于留下来看家的阿尼亚，则跟弗兰基一起前去跟踪约会中的两人。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:19</dateadded>
+  <title>间谍过家家 S02E01</title>
+  <originallanguage>ja</originallanguage>
+  <rating>7.6</rating>
+  <year>2023</year>
+  <imdbid>tt25134892</imdbid>
+  <tvdbid>10025174</tvdbid>
+  <tmdbid>4698644</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 02\tv-120089-S02E01-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>1</episode>
+  <season>2</season>
+  <aired>2023-10-06</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

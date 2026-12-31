@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>伦敦遭遇二战闪电战轰炸，弗雷德里克在一处意想不到的避难所活了下来，在这里找到属于自己的安全角落。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:41</dateadded>
   <title>罗小黑战记 S01E06</title>
+  <rating>0</rating>
+  <year>2017</year>
+  <imdbid>tt7237236</imdbid>
+  <tmdbid>1348261</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>罗小黑战记</showtitle>
   <episode>6</episode>
   <season>1</season>
+  <aired>2017-08-01</aired>
   <fileinfo>
     <streamdetails>
       <video>

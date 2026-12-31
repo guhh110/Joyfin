@@ -4,6 +4,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -37,16 +39,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import com.joyfin.tv.R
 import com.joyfin.tv.data.model.LibraryId
 import com.joyfin.tv.data.model.Media
-import com.joyfin.tv.ui.focus.initialFocus
+import com.joyfin.tv.ui.focus.restoreFocus
 import com.joyfin.tv.ui.theme.CinemaLayout
 import com.joyfin.tv.ui.theme.LocalFocusMotion
 
@@ -65,9 +67,9 @@ fun ContentColumn(modifier: Modifier = Modifier, content: @Composable ColumnScop
 }
 
 @Composable
-fun ErrorContent(onRetry: () -> Unit) {
+fun ErrorContent(onRetry: () -> Unit, requestFocus: Boolean = true) {
     Text(stringResource(R.string.load_error))
-    CinemaButton(onRetry, Modifier.initialFocus(), primary = true) {
+    CinemaButton(onRetry, Modifier.restoreFocus(requestFocus), primary = true) {
         Text(stringResource(R.string.retry))
     }
 }
@@ -81,7 +83,8 @@ fun CinemaButton(
     transparent: Boolean = false,
     pill: Boolean = false,
     fillOnFocus: Boolean = false,
-    padding: PaddingValues = PaddingValues(horizontal = 12.dp),
+    padding: PaddingValues = PaddingValues(horizontal = 17.dp),
+    height: androidx.compose.ui.unit.Dp = 34.dp,
     content: @Composable RowScope.() -> Unit,
 ) {
     val shape = if (pill) CircleShape else RoundedCornerShape(5.dp)
@@ -92,13 +95,13 @@ fun CinemaButton(
             transparent -> Color.Transparent
             else -> Color(0x16FFFFFF)
         }
-    Button(
-        onClick,
-        modifier.semantics { if (selected) this.selected = true },
-        scale = ButtonDefaults.scale(focusedScale = 1f),
-        shape = ButtonDefaults.shape(shape),
+    Surface(
+        onClick = onClick,
+        modifier = modifier.semantics { if (selected) this.selected = true },
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        shape = ClickableSurfaceDefaults.shape(shape),
         colors =
-            ButtonDefaults.colors(
+            ClickableSurfaceDefaults.colors(
                 containerColor = surface,
                 contentColor = if (primary) CinemaBackground else Color.White,
                 focusedContainerColor =
@@ -106,12 +109,21 @@ fun CinemaButton(
                 focusedContentColor = if (primary || fillOnFocus) CinemaBackground else Color.White,
             ),
         border =
-            ButtonDefaults.border(
-                focusedBorder = Border(BorderStroke(1.5.dp, Color.White), 2.dp, shape)
+            ClickableSurfaceDefaults.border(
+                focusedBorder = Border(BorderStroke(1.5.dp, Color.White), 2.5.dp, shape)
             ),
-        contentPadding = padding,
-        content = content,
-    )
+    ) {
+        Box(
+            Modifier.align(Alignment.Center).heightIn(min = height).padding(padding),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.5.dp),
+                content = content,
+            )
+        }
+    }
 }
 
 @Composable
@@ -163,12 +175,14 @@ fun HeroArt(image: String?, modifier: Modifier = Modifier, detail: Boolean = fal
                 .background(
                     Brush.verticalGradient(
                         0f to Color(0x400A0A0C),
-                        .35f to Color.Transparent,
+                        .28f to Color.Transparent,
+                        .4f to Color.Transparent,
+                        .8f to Color(0x6B0A0A0C),
                         1f to CinemaBackground,
                     )
                 )
         )
-        if (detail) Box(Modifier.matchParentSize().background(Color(0x450A0A0C)))
+        if (detail) Box(Modifier.matchParentSize().background(Color(0x5E000000)))
     }
 }
 
@@ -181,8 +195,13 @@ fun Badge(text: String, light: Boolean = false) {
         fontWeight = FontWeight.Bold,
         maxLines = 1,
         modifier =
-            Modifier.background(
-                    if (light) Color(0xFFE8E8EF) else Color(0x4518181D),
+            Modifier.border(
+                    if (light) 0.dp else .5.dp,
+                    if (light) Color.Transparent else Color(0x60FFFFFF),
+                    RoundedCornerShape(2.5.dp),
+                )
+                .background(
+                    if (light) Color(0xFFE8E8EF) else Color(0x0AF5F5FA),
                     RoundedCornerShape(3.dp),
                 )
                 .padding(horizontal = 5.dp, vertical = 2.dp),
@@ -196,10 +215,26 @@ fun MediaMetadata(media: Media, detail: Boolean = false) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (media.rating > 0)
-            Text("★ " + media.rating, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-        if (media.year > 0) Text(media.year.toString(), fontSize = 11.sp, color = CinemaMuted)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(3.5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CinemaIcon("star", Modifier.size(10.dp))
+                Text(
+                    "%.1f".format(media.rating),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        if (media.year > 0)
+            Text(media.year.toString(), fontSize = 11.sp, lineHeight = 16.5.sp, color = CinemaMuted)
         if (media.kind == "Series" && media.seasonCount > 0)
-            Text("${media.seasonCount} 季", fontSize = 11.sp, color = CinemaMuted)
+            Text(
+                "${media.seasonCount} 季",
+                fontSize = 11.sp,
+                lineHeight = 16.5.sp,
+                color = CinemaMuted,
+            )
         if (media.is4k) Badge("4K", light = true)
         media.quality?.let { Badge(it) }
         if (detail) media.audioDescription?.takeIf { it.isNotBlank() }?.let { Badge(it) }
@@ -272,7 +307,23 @@ fun ArtworkCard(
                     Modifier.align(if (badgeStart) Alignment.TopStart else Alignment.TopEnd)
                         .padding(8.dp)
                 ) {
-                    Badge(it, selected)
+                    Box(
+                        Modifier.background(
+                                if (selected) Color.White else Color(0xAA101012),
+                                RoundedCornerShape(2.5.dp),
+                            )
+                            .padding(horizontal = 4.5.dp, vertical = 3.dp)
+                    ) {
+                        if (it == "✓") CinemaIcon("check", Modifier.size(9.dp))
+                        else
+                            Text(
+                                it,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                letterSpacing = .5.sp,
+                                lineHeight = 13.sp,
+                            )
+                    }
                 }
             }
             if (focused && playIndicator)
@@ -282,9 +333,13 @@ fun ArtworkCard(
                         .background(Color(0x68101012), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("▶", fontSize = 11.sp)
+                    CinemaIcon("play", Modifier.size(10.5.dp))
                 }
-            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(11.dp)) {
+            Column(
+                Modifier.align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 11.dp, bottom = 11.5.dp)
+            ) {
                 Text(
                     title,
                     fontSize = if (caption == null) 14.sp else 12.sp,

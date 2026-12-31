@@ -157,6 +157,9 @@ fun JoyfinApp() {
                     },
                     onSettings = { settingsOrigin = it },
                     search = search,
+                    onHeaderFocus = { focused ->
+                        if (focused && current == Destination.Home) topRequest++
+                    },
                 )
             }
             CompositionLocalProvider(LocalFocusMotion provides focusMotion) {
@@ -250,7 +253,7 @@ fun JoyfinApp() {
 }
 
 @Composable
-private fun CinemaHeader(
+internal fun CinemaHeader(
     current: Destination,
     libraries: List<LibraryId>,
     rootFocus: FocusRequester,
@@ -262,22 +265,35 @@ private fun CinemaHeader(
     onSearch: () -> Unit,
     onSettings: (String) -> Unit,
     search: (@Composable RowScope.() -> Unit)?,
+    onHeaderFocus: (Boolean) -> Unit = {},
 ) {
     val solid = current is Destination.Library || current == Destination.Search
     Row(
         Modifier.fillMaxWidth()
+            .onFocusChanged { onHeaderFocus(it.hasFocus) }
+            .focusGroup()
             .height(CinemaLayout.headerHeight)
             .background(
                 if (solid) Brush.verticalGradient(listOf(Color(0xFF101012), Color(0xED101012)))
                 else Brush.verticalGradient(listOf(Color(0xA00A0A0C), Color.Transparent))
             )
             .padding(horizontal = CinemaLayout.horizontalInset),
-        horizontalArrangement = Arrangement.spacedBy(if (search == null) 24.dp else 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (search == null) 39.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CinemaButton({ onRoot(Destination.Home) }, transparent = true) {
+        CinemaButton(
+            { onRoot(Destination.Home) },
+            transparent = true,
+            padding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+            height = 22.dp,
+        ) {
             CinemaIcon("brand", Modifier.size(22.dp))
-            Text(" Joyfin", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                "Joyfin",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = (-.75).sp,
+            )
         }
         Row(
             Modifier.onFocusChanged { onNavFocus(it.hasFocus) }.focusGroup(),
@@ -290,23 +306,36 @@ private fun CinemaHeader(
                     if (destination == current) Modifier.focusRequester(rootFocus) else Modifier,
                     transparent = true,
                     selected = destination == current,
+                    padding =
+                        androidx.compose.foundation.layout.PaddingValues(
+                            horizontal = if (search == null) 10.5.dp else 8.dp,
+                            vertical = 6.5.dp,
+                        ),
+                    height = 0.dp,
                 ) {
                     Text(
                         if (destination is Destination.Library) libraryName(destination.libraryId)
                         else stringResource(R.string.home),
                         fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        color = if (destination == current) Color.White else Color(0xFFB1B1B7),
                     )
                 }
             }
         }
         if (search == null) Spacer(Modifier.weight(1f)) else search()
-        if (search == null)
-            HeaderAction(stringResource(R.string.search), "search", searchFocus, onSearch)
-        HeaderAction(stringResource(R.string.settings), "settings", settingsFocus) {
-            onSettings("settings")
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(if (search == null) 15.dp else 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (search == null)
+                HeaderAction(stringResource(R.string.search), "search", searchFocus, onSearch)
+            HeaderAction(stringResource(R.string.settings), "settings", settingsFocus) {
+                onSettings("settings")
+            }
+            if (search == null) CinemaClock()
+            HeaderAction("账号", "account", accountFocus) { onSettings("account") }
         }
-        if (search == null) CinemaClock()
-        HeaderAction("账号", "account", accountFocus) { onSettings("account") }
     }
 }
 
@@ -319,9 +348,10 @@ private fun HeaderAction(
 ) {
     CinemaButton(
         onClick,
-        Modifier.size(36.dp).focusRequester(requester).semantics { contentDescription = label },
+        Modifier.size(28.dp).focusRequester(requester).semantics { contentDescription = label },
         pill = true,
         padding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        height = 28.dp,
     ) {
         if (icon == "account") Text("J", fontSize = 12.sp)
         else CinemaIcon(icon, Modifier.size(15.dp))

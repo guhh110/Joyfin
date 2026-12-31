@@ -27,3 +27,8 @@ keystore.properties
 
 # The extracted prototype is versioned; retain the original archive locally.
 /Joyfin-TV-Prototype.zip
+
+# Scraper variants are reproducible; keep canonical poster/fanart/thumb images.
+/tools/jellyfin/catalogue/**/backdrop.jpg
+/tools/jellyfin/catalogue/**/landscape.jpg
+/tools/jellyfin/catalogue/**/logo.png

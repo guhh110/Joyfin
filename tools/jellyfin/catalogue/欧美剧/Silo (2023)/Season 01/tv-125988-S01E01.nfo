@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>在贝克尔警长的妻子遇到一名掌握有关筒仓信息的黑客后，他对未来的计划被彻底打乱了。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:39</dateadded>
   <title>羊毛战记 S01E01</title>
+  <rating>7.497</rating>
+  <year>2023</year>
+  <imdbid>tt14693272</imdbid>
+  <tvdbid>8440385</tvdbid>
+  <tmdbid>2964686</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>羊毛战记</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2023-05-03</aired>
   <fileinfo>
     <streamdetails>
       <video>

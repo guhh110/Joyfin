@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>汉娜迷恋乌利希，却做得太过头了。陌生人要蕾吉娜递送一个重要的包裹。玛莎在约拿和巴尔托斯之间难以抉择。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:55</dateadded>
   <title>暗黑 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.529</rating>
+  <year>2017</year>
+  <imdbid>tt7313308</imdbid>
+  <tvdbid>6347554</tvdbid>
+  <tmdbid>1375784</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>暗黑</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2017-11-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

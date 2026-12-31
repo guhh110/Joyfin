@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>历经千辛万苦长途跋涉横越荒凉的美国之后，乔尔与艾莉徒步穿越危机重重的堪萨斯城。随后，反抗军领袖凯瑟琳展开了一场追捕行动，她手下暴力的民兵令拯救世界的希望备受威胁。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:44</dateadded>
   <title>最后生还者 S01E04</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.611</rating>
+  <year>2023</year>
+  <imdbid>tt14500890</imdbid>
+  <tvdbid>9435213</tvdbid>
+  <tmdbid>4071041</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>4</episode>
   <season>1</season>
+  <aired>2023-02-04</aired>
   <fileinfo>
     <streamdetails>
       <video>

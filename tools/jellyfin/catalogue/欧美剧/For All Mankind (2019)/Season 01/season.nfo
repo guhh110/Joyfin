@@ -1,10 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <season>
-  <plot />
-  <outline />
+  <plot>探索一个令人向往的世界，在这个世界里，NASA和太空计划一直是我们希望和梦想的焦点，通过NASA宇航员、工程师及其家庭的生活展现出来。</plot>
+  <outline>探索一个令人向往的世界，在这个世界里，NASA和太空计划一直是我们希望和梦想的焦点，通过NASA宇航员、工程师及其家庭的生活展现出来。</outline>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:27:01</dateadded>
   <title>第 1 季</title>
+  <year>2019</year>
+  <tvdbid>788102</tvdbid>
+  <tmdbid>121100</tmdbid>
+  <premiered>2019-11-01</premiered>
+  <releasedate>2019-11-01</releasedate>
   <studio />
   <art>
     <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\For All Mankind (2019)\Season 01\poster.jpg</poster>

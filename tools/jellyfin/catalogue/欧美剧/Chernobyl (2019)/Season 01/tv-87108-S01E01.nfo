@@ -8,6 +8,8 @@
   <rating>9.4</rating>
   <year>2019</year>
   <imdbid>tt8162428</imdbid>
+  <tvdbid>7082952</tvdbid>
+  <tmdbid>1725580</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>切尔诺贝利</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2019-05-05</aired>
   <fileinfo>
     <streamdetails>
       <video>

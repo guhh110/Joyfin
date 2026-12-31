@@ -1,9 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>伯纳德制定计划，想将诺克斯、雪莉和沃克一网打尽。比林斯表明立场。索罗救了朱丽叶一命，希望得到回报。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:43</dateadded>
   <title>羊毛战记 S02E06</title>
+  <rating>6.454</rating>
+  <year>2024</year>
+  <imdbid>tt28100084</imdbid>
+  <tvdbid>10608315</tvdbid>
+  <tmdbid>5501101</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +18,7 @@
   <showtitle>羊毛战记</showtitle>
   <episode>6</episode>
   <season>2</season>
+  <aired>2024-12-18</aired>
   <fileinfo>
     <streamdetails>
       <video>

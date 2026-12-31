@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>1967年《性犯罪法》颁布，人们以为一切会就此彻底改观。但对于风度翩翩的杰基而言，现实远没有那么美好。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:41</dateadded>
   <title>罗小黑战记 S01E05</title>
+  <rating>0</rating>
+  <year>2017</year>
+  <imdbid>tt7237226</imdbid>
+  <tmdbid>1348260</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>罗小黑战记</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2017-08-01</aired>
   <fileinfo>
     <streamdetails>
       <video>

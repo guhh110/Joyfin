@@ -1,2 +1,59 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>间谍过家家 S01E04</title><season>1</season><episode>4</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>他们一直在准备的那一天终于到了！福杰一家已经做好了应对面试的充分准备。他们一进入校园，劳埃德就觉得有人在看着他们，所有的申请者都被学院的指导员暗中监视着。考试已经开始了，众议院议长亨德森将对他们的表现进行评分，他一直密切关注福杰一家的表现，看看他们是否真的配得上著名的伊甸学园。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:18</dateadded>
+  <title>间谍过家家 S01E04</title>
+  <originallanguage>ja</originallanguage>
+  <rating>8.2</rating>
+  <year>2022</year>
+  <imdbid>tt19873036</imdbid>
+  <tvdbid>9066748</tvdbid>
+  <tmdbid>3629227</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\日番\SPY x FAMILY (2022)\Season 01\tv-120089-S01E04-thumb.jpg</poster>
+  </art>
+  <showtitle>间谍过家家</showtitle>
+  <episode>4</episode>
+  <season>1</season>
+  <aired>2022-04-29</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

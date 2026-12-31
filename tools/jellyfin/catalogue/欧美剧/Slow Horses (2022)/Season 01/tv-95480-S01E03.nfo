@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>斯劳部门里竟然也能诞生秘密恋情，但当一次危险的遭遇闹出人命后，形势急转直下。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:51</dateadded>
   <title>流人 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.033</rating>
+  <year>2022</year>
+  <imdbid>tt13660680</imdbid>
+  <tvdbid>8984462</tvdbid>
+  <tmdbid>3485338</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>流人</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2022-04-07</aired>
   <fileinfo>
     <streamdetails>
       <video>

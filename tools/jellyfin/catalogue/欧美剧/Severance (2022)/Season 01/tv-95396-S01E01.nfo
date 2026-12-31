@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>马克升职成为部门主管。他所领导的团队中所有员工都接受了外科手术，致使工作和生活中的记忆一分为二。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:16</dateadded>
   <title>人生切割术 S01E01</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.2</rating>
+  <year>2022</year>
+  <imdbid>tt11650328</imdbid>
+  <tvdbid>8891221</tvdbid>
+  <tmdbid>1982925</tmdbid>
   <runtime>12</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,12 +19,21 @@
   <showtitle>人生切割术</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2022-02-16</aired>
   <fileinfo>
     <streamdetails>
       <subtitle>
         <codec>subrip</codec>
         <micodec>subrip</micodec>
         <language>eng</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+      <subtitle>
+        <codec>ass</codec>
+        <micodec>ass</micodec>
+        <language>zho</language>
         <scantype>progressive</scantype>
         <default>False</default>
         <forced>False</forced>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -77,6 +79,10 @@ fun DetailRoute(mediaId: String, restoreContentFocus: Boolean, onPlay: (String) 
     val operationError by viewModel.operationError.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize()) {
         when (val current = state) {
+            DetailUiState.Loading ->
+                com.joyfin.tv.ui.components.CinemaLoadingScreen(
+                    com.joyfin.tv.ui.components.LoadingLayout.Detail
+                )
             is DetailUiState.Ready ->
                 DetailScreen(
                     current,
@@ -88,7 +94,7 @@ fun DetailRoute(mediaId: String, restoreContentFocus: Boolean, onPlay: (String) 
             else ->
                 ContentColumn(Modifier.padding(top = CinemaLayout.headerHeight)) {
                     when (current) {
-                        DetailUiState.Loading -> Text(stringResource(R.string.loading))
+                        DetailUiState.Loading -> Unit
                         DetailUiState.Missing -> Text(stringResource(R.string.not_found))
                         DetailUiState.Failed -> ErrorContent(viewModel::retry)
                     }
@@ -109,7 +115,7 @@ fun DetailRoute(mediaId: String, restoreContentFocus: Boolean, onPlay: (String) 
 }
 
 @Composable
-private fun DetailScreen(
+internal fun DetailScreen(
     state: DetailUiState.Ready,
     onSeason: (String) -> Unit,
     onPlay: (String) -> Unit,
@@ -190,25 +196,33 @@ private fun DetailScreen(
                             .padding(bottom = 209.dp)
                     ) {
                         Column(
-                            Modifier.padding(horizontal = 48.dp).widthIn(max = 470.dp),
-                            verticalArrangement = Arrangement.spacedBy(11.dp),
+                            Modifier.padding(horizontal = 48.dp).widthIn(max = 415.dp),
+                            verticalArrangement = Arrangement.spacedBy(0.dp),
                         ) {
                             Text(
                                 media.originalTitle.uppercase(),
+                                Modifier.height(42.56.dp)
+                                    .wrapContentHeight(
+                                        Alignment.CenterVertically,
+                                        unbounded = true,
+                                    ),
                                 fontSize = 38.sp,
-                                lineHeight = 42.sp,
+                                lineHeight = 42.56.sp,
                                 letterSpacing = 2.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
+                            Spacer(Modifier.height(12.5.dp))
                             MediaMetadata(media, detail = true)
+                            Spacer(Modifier.height(10.5.dp))
                             Text(
                                 media.synopsis,
-                                fontSize = 12.sp,
-                                lineHeight = 19.sp,
+                                fontSize = 11.5.sp,
+                                lineHeight = 19.55.sp,
                                 color = CinemaMuted,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
+                            Spacer(Modifier.height(14.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                                 media.startEpisode?.let { episode ->
                                     val playingSeason =
@@ -223,6 +237,10 @@ private fun DetailScreen(
                                             .then(downToEpisodes),
                                         primary = true,
                                     ) {
+                                        com.joyfin.tv.ui.components.CinemaIcon(
+                                            "play",
+                                            Modifier.size(13.dp),
+                                        )
                                         Text(
                                             if (
                                                 media.resumeEpisode != null && playingSeason != null
@@ -241,6 +259,7 @@ private fun DetailScreen(
                                 CinemaButton(
                                     onFavorite,
                                     Modifier.focusRequester(favoriteFocus)
+                                        .size(34.dp)
                                         .restoreFocus(
                                             restoreContentFocus && restoreId == "favorite"
                                         )
@@ -251,8 +270,12 @@ private fun DetailScreen(
                                             if (season != null) right = seasonFocus
                                         },
                                     selected = media.favorite,
+                                    padding = PaddingValues(0.dp),
                                 ) {
-                                    Text(if (media.favorite) "✓" else "+", fontSize = 15.sp)
+                                    com.joyfin.tv.ui.components.CinemaIcon(
+                                        if (media.favorite) "check" else "plus",
+                                        Modifier.size(13.dp),
+                                    )
                                 }
                             }
                         }
@@ -265,7 +288,8 @@ private fun DetailScreen(
                         ) {
                             Row(
                                 Modifier.fillMaxWidth()
-                                    .padding(start = 48.dp, end = 48.dp, top = 14.dp),
+                                    .padding(start = 48.dp, end = 48.dp)
+                                    .height(32.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
@@ -283,9 +307,14 @@ private fun DetailScreen(
                                         .semantics { contentDescription = chooseLabel }
                                         .focusProperties { left = favoriteFocus },
                                     padding = PaddingValues(horizontal = 6.dp),
+                                    height = 32.dp,
                                 ) {
                                     PrototypeArt(season.poster, Modifier.size(16.dp, 24.dp))
-                                    Text("  第 ${season.number} 季  ⌄", fontSize = 12.sp)
+                                    Text("第 ${season.number} 季", fontSize = 12.sp)
+                                    com.joyfin.tv.ui.components.CinemaIcon(
+                                        "down",
+                                        Modifier.size(11.dp),
+                                    )
                                 }
                             }
                             key(season.id) {
@@ -296,7 +325,7 @@ private fun DetailScreen(
                                         PaddingValues(
                                             start = 58.dp,
                                             end = 58.dp,
-                                            top = 11.dp,
+                                            top = 15.5.dp,
                                             bottom = 12.dp,
                                         ),
                                     horizontalArrangement = Arrangement.spacedBy(24.dp),

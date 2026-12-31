@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>欧文和迪伦就伯特撒谎的事质问他。团队冒险进入走廊。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:19</dateadded>
   <title>人生切割术 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>8</rating>
+  <year>2022</year>
+  <imdbid>tt13424090</imdbid>
+  <tvdbid>8891225</tvdbid>
+  <tmdbid>3396432</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>5</episode>
   <season>1</season>
+  <aired>2022-03-09</aired>
   <fileinfo>
     <streamdetails>
       <video>

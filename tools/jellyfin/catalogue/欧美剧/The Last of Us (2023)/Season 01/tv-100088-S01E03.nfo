@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>末日生存者比尔准备好独自一人在末世生活，一名神秘的陌生人却打乱了他的计划。多年后，乔尔与艾莉试图寻求比尔的帮助，并发现他们站在了命运的十字路口。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:44</dateadded>
   <title>最后生还者 S01E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>7.046</rating>
+  <year>2023</year>
+  <imdbid>tt14500888</imdbid>
+  <tvdbid>9435212</tvdbid>
+  <tmdbid>4071040</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2023-01-28</aired>
   <fileinfo>
     <streamdetails>
       <video>

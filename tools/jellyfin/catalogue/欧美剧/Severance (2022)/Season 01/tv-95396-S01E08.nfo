@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>团队制定了一个计划。马克参加德文和里肯的派对。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:20</dateadded>
   <title>人生切割术 S01E08</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.8</rating>
+  <year>2022</year>
+  <imdbid>tt13424096</imdbid>
+  <tvdbid>8891228</tvdbid>
+  <tmdbid>3396435</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>人生切割术</showtitle>
   <episode>8</episode>
   <season>1</season>
+  <aired>2022-03-30</aired>
   <fileinfo>
     <streamdetails>
       <video>

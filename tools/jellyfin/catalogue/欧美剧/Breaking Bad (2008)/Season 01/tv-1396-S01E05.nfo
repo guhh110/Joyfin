@@ -1,2 +1,60 @@
-<?xml version='1.0' encoding='utf-8'?>
-<episodedetails><title>绝命毒师 S01E05</title><season>1</season><episode>5</episode><tag>Joyfin synthetic test video</tag></episodedetails>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot>沃尔特和斯凯勒参加了一位前同事的聚会。杰西试图摆脱毒品，而斯凯勒则组织干预。</plot>
+  <lockdata>false</lockdata>
+  <dateadded>2026-12-30 07:25:02</dateadded>
+  <title>绝命毒师 S01E05</title>
+  <originallanguage>en</originallanguage>
+  <rating>8.1</rating>
+  <year>2008</year>
+  <imdbid>tt1054727</imdbid>
+  <tvdbid>349238</tvdbid>
+  <tmdbid>62089</tmdbid>
+  <runtime>1</runtime>
+  <studio />
+  <tag>Joyfin synthetic test video</tag>
+  <tvrageid>637646</tvrageid>
+  <art>
+    <poster>D:\JellyfinTest\media\joyfin-seed-v1\欧美剧\Breaking Bad (2008)\Season 01\tv-1396-S01E05-thumb.jpg</poster>
+  </art>
+  <showtitle>绝命毒师</showtitle>
+  <episode>5</episode>
+  <season>1</season>
+  <aired>2008-02-23</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <micodec>h264</micodec>
+        <width>1280</width>
+        <height>720</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>5</framerate>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+        <duration>1</duration>
+        <durationinseconds>60</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>192000</bitrate>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>48000</samplingrate>
+        <default>False</default>
+        <forced>False</forced>
+      </audio>
+      <subtitle>
+        <codec>subrip</codec>
+        <micodec>subrip</micodec>
+        <language>zho</language>
+        <scantype>progressive</scantype>
+        <default>False</default>
+        <forced>False</forced>
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

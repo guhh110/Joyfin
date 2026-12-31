@@ -1,9 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>迪娜透漏关键信息后，艾莉带着内心尚未愈合的伤疤，准备向议会请愿。西雅图外围，一支教派试图逃离战火，使前方挑战显得更加不明朗。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:24:46</dateadded>
   <title>最后生还者 S02E03</title>
+  <originallanguage>en</originallanguage>
+  <rating>6.157</rating>
+  <year>2025</year>
+  <imdbid>tt32550882</imdbid>
+  <tvdbid>10972141</tvdbid>
+  <tmdbid>5994269</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +19,7 @@
   <showtitle>最后生还者</showtitle>
   <episode>3</episode>
   <season>2</season>
+  <aired>2025-04-26</aired>
   <fileinfo>
     <streamdetails>
       <video>

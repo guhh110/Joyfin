@@ -8,6 +8,8 @@
   <rating>8.5</rating>
   <year>2023</year>
   <imdbid>tt23861604</imdbid>
+  <tvdbid>9350138</tvdbid>
+  <tmdbid>3946240</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -17,6 +19,7 @@
   <showtitle>葬送的芙莉莲</showtitle>
   <episode>1</episode>
   <season>1</season>
+  <aired>2023-09-28</aired>
   <fileinfo>
     <streamdetails>
       <video>

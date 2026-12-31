@@ -1,9 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <episodedetails>
-  <plot />
+  <plot>1987，艾滋病危机登上各大新闻头条。演员菲尔长期饱受角色定型的困扰，一个全新剧本，似乎将彻底改变他的人生。</plot>
   <lockdata>false</lockdata>
   <dateadded>2026-12-30 07:25:40</dateadded>
   <title>罗小黑战记 S01E03</title>
+  <rating>6</rating>
+  <year>2017</year>
+  <imdbid>tt7237216</imdbid>
+  <tmdbid>1348256</tmdbid>
   <runtime>1</runtime>
   <studio />
   <tag>Joyfin synthetic test video</tag>
@@ -13,6 +17,7 @@
   <showtitle>罗小黑战记</showtitle>
   <episode>3</episode>
   <season>1</season>
+  <aired>2017-07-31</aired>
   <fileinfo>
     <streamdetails>
       <video>
