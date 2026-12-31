@@ -58,7 +58,7 @@
 以下为逐步落地的职责位置，不一次性创建空类和空目录。
 
 ```text
-app/src/main/java/com/joyfin/tv/
+app/src/main/java/com/guhh/joyfin/
 ├── JoyfinApplication.kt
 ├── MainActivity.kt
 ├── app/

@@ -8,6 +8,9 @@
 
 ## 当前实现
 
+应用标识已统一为 `com.guhh.joyfin`：namespace、applicationId、Kotlin 源码/测试包与目录一起迁移，文档路径同步。远程 `origin` 为 https://github.com/guhh110/Joyfin.git，使用本机代理只读确认默认分支 main；未推送或覆盖远程历史。包名变更在 Android 上属于独立应用，旧包数据不自动迁移，模拟器旧包保留。
+本次清理 app 旧 Hilt 生成缓存后，Debug 构建、15 项 JVM 测试和全部 13 项 TV 测试通过，Lint 0 错误、35 警告、3 提示。APK 应用 ID 与启动 Activity 已检查；新包已安装、登录并启动。此轮未重跑 Release 构建，未新增 Git 提交。
+
 首页主视觉试调（用户授权偏离原型尺寸）：高度从 316dp 增至 352dp，首页专用遮罩减弱，图片垂直裁切偏移从 -0.26 调至 -0.12；详情页视觉保持原参数。骨架使用相同高度。1920×1080 固定数据截图中首排卡片起点由 709px 移至 781px，底部仍完整可见；5 项 TV 布局/焦点测试通过，Debug 构建及 Lint 通过（0 错误、48 警告、3 提示）。截图 build/home-spacious.png，已覆盖安装并启动，未新增 Git 提交；此轮未重跑 JVM 和播放测试。
 
 播放器 D-pad 点按/长按跳转已实现，支持隐藏控制栏或进度条焦点下的 10 秒点按、长按加速、松键停止、跳转反馈及操作结束回写。15 项 JVM 和 7 项真实服务 TV 集成测试通过，Debug/Lint 通过。规则与验证见 [D-pad 跳转](dpad-seek.md)。
@@ -43,7 +46,7 @@ PowerShell：只在当前终端设置 JAVA_HOME=D:/And/AndroidStudio/Rabbit/jbr�
 
 - ./gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 - ./gradlew.bat :app:connectedDebugAndroidTest，使用 instrumentation 参数提供测试用户名与密码。
-- app/src/main/java/com/joyfin/tv/app：根导航和会话 ViewModel。
+- app/src/main/java/com/guhh/joyfin/app：根导航和会话 ViewModel。
 - data/remote：SDK 连接、网络模型映射；data/repository：内容、用户、偏好和播放契约。
 - playback：前台播放引擎、状态和生命周期；feature：页面及 UI 状态。
 - APK：app/build/outputs/apk/debug/app-debug.apk。模拟器服务器地址：http://10.0.2.2:8096/。

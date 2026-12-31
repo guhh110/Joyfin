@@ -6,10 +6,10 @@ plugins {
     alias(libs.plugins.hilt)
 }
 android {
-    namespace = "com.joyfin.tv"
+    namespace = "com.guhh.joyfin"
     compileSdk = 37
     defaultConfig {
-        applicationId = "com.joyfin.tv"
+        applicationId = "com.guhh.joyfin"
         minSdk = 26
         targetSdk = 37
         versionCode = 2
