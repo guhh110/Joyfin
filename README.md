@@ -23,3 +23,5 @@ Joyfin 不提供影视内容。开发测试库使用真实作品元数据与静�
 构建检查：bash ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 
 本地打包：bash ./build.sh
+
+GitHub 只保留 Release 工作流：main 推送和 PR 自动构建检查；手动模式 check 执行无密钥检查，verify 验证正式签名但不发布，publish 发布已存在且与应用版本一致的 vX.Y.Z 标签。手动默认 check；verify/publish 仅允许从 main 运行。推送 vX.Y.Z 标签仍会自动发布。
