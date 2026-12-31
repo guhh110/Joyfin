@@ -278,6 +278,13 @@ class JellyfinIntegrationTest {
             compose.onAllNodesWithText("Synthetic test subtitle").fetchSemanticsNodes().isNotEmpty()
         }
         screenshot("subtitle")
+        activateDescription("字幕")
+        compose.onNodeWithTag("subtitle-track-2").performSemanticsAction(SemanticsActions.OnClick) {
+            it()
+        }
+        compose.waitUntil(10000) { runtime().contains("subtitle=2") }
+        compose.waitUntil(10000) { position() in 2000..8000 }
+        screenshot("jellyfin-ass")
         activateDescription("暂停")
         repeat(3) { activateDescription("快进10秒") }
         compose.waitUntil(10000) { position() >= 30000 }
@@ -328,6 +335,70 @@ class JellyfinIntegrationTest {
         activateDescription("倍速")
         activate("1.5×")
         compose.waitUntil(10000) { runtime().contains("speed=1.5") }
+        back()
+        back()
+    }
+
+    @Test
+    fun dpadTapAndHoldSeekWithoutStealingPanelNavigation() {
+        activateDescription("搜索")
+        compose.onNodeWithContentDescription("搜索电影、剧集").performTextInput("肖申克")
+        activateDescription("搜索作品")
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithText("肖申克的救赎").fetchSemanticsNodes().isNotEmpty()
+        }
+        activate("肖申克的救赎")
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithText("播放").fetchSemanticsNodes().isNotEmpty()
+        }
+        activate("播放")
+        compose.waitUntil(30000) {
+            compose.onAllNodesWithTag("player-runtime").fetchSemanticsNodes().isNotEmpty() &&
+                runtime().contains("frame=true")
+        }
+        activateDescription("暂停")
+        repeat(72) { activateDescription("快退10秒") }
+        compose.waitUntil(10000) { position() < 1000 }
+        back() // hide controls
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.waitUntil(10000) { position() in 9900..10100 }
+        org.junit.Assert.assertTrue(runtime().contains("paused=true"))
+        val down = android.os.SystemClock.uptimeMillis()
+        fun send(action: Int, repeat: Int, offset: Long) {
+            instrumentation.sendKeySync(
+                KeyEvent(down, down + offset, action, KeyEvent.KEYCODE_DPAD_RIGHT, repeat)
+            )
+            compose.waitForIdle()
+        }
+        send(KeyEvent.ACTION_DOWN, 0, 0)
+        send(KeyEvent.ACTION_DOWN, 1, 500)
+        send(KeyEvent.ACTION_DOWN, 2, 2000)
+        send(KeyEvent.ACTION_DOWN, 3, 5000)
+        compose.waitUntil(10000) { position() in 119900..120100 }
+        compose.onNodeWithTag("seek-feedback").assertIsDisplayed()
+        screenshot("dpad-hold-seek")
+        send(KeyEvent.ACTION_UP, 0, 5100)
+        compose.waitUntil(5000) {
+            compose.onAllNodesWithTag("seek-feedback").fetchSemanticsNodes().isEmpty()
+        }
+        org.junit.Assert.assertTrue(position() in 119900..120100)
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_LEFT)
+        compose.waitUntil(10000) { position() in 109900..110100 }
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_UP)
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("播放进度").performSemanticsAction(
+            SemanticsActions.RequestFocus
+        ) {
+            it()
+        }
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_LEFT)
+        compose.waitUntil(10000) { position() in 99900..100100 }
+        activateDescription("倍速")
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_LEFT)
+        compose.waitForIdle()
+        org.junit.Assert.assertTrue(position() in 99900..100100)
+        back()
         back()
         back()
     }

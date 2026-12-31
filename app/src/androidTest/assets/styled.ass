@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Roboto,40,&H0000FFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,30,30,36,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:29.00,Default,,0,0,0,,{\an7\pos(60,50)\c&H00FF00&}JOYFIN ASS / 字幕测试 日本語
+Dialogue: 0,0:00:00.00,0:00:29.00,Default,,0,0,0,,{\an2\pos(640,650)}Synthetic subtitle / 合成测试
+Dialogue: 1,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an7\move(60,250,900,250,0,20000)\c&HFF8800&\fad(300,300)}MOVING ASS
+Dialogue: 2,0:00:00.00,0:00:20.00,Default,,0,0,0,,{\an7\pos(60,400)\t(0,15000,\fscx150\fscy150)}{\kf400}KARA{\kf400}OKE {\kf400}TEST

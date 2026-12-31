@@ -114,6 +114,9 @@ constructor(private val api: JellyfinConnection, private val media: MediaReposit
                     JSONArray()
                         .put(JSONObject().put("Format", "srt").put("Method", "External"))
                         .put(JSONObject().put("Format", "ass").put("Method", "External"))
+                        .put(JSONObject().put("Format", "ssa").put("Method", "External"))
+                        .put(JSONObject().put("Format", "ass").put("Method", "Embed"))
+                        .put(JSONObject().put("Format", "ssa").put("Method", "Embed"))
                         .put(JSONObject().put("Format", "subrip").put("Method", "Embed")),
                 )
         val info =

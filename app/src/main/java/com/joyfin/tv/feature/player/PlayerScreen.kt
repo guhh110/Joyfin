@@ -12,9 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
@@ -34,6 +34,7 @@ import com.joyfin.tv.ui.components.*
 import com.joyfin.tv.ui.focus.restoreFocus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.delay
 
 @HiltViewModel
 class PlayerViewModel
@@ -81,6 +82,51 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
     val focus = remember { mutableMapOf<String, FocusRequester>() }
     val hidden = remember { FocusRequester() }
     val plan = state.plan
+    val seekController =
+        remember(session, plan?.itemId) {
+            val itemId = plan?.itemId
+            DpadSeekController(
+                {
+                    if (session.uiState.value.plan?.itemId == itemId)
+                        session.seek(it, report = false)
+                    else null
+                },
+                { if (session.uiState.value.plan?.itemId == itemId) session.finishSeek() },
+            )
+        }
+    val seekFeedback by seekController.feedback.collectAsState()
+    DisposableEffect(seekController) { onDispose { seekController.cancel() } }
+    LifecycleStartEffect(seekController) {
+        onStopOrDispose { seekController.cancel() }
+    }
+    LaunchedEffect(controls, panel, state.error) { seekController.cancel() }
+    LaunchedEffect(seekFeedback) {
+        if (seekFeedback?.holding == false) {
+            delay(900)
+            seekController.clearFeedback()
+        }
+    }
+    fun handleSeek(event: KeyEvent): Boolean {
+        val direction =
+            when (event.key) {
+                Key.DirectionLeft -> -1
+                Key.DirectionRight -> 1
+                else -> return false
+            }
+        if (state.error != null || plan == null) return false
+        if (event.nativeKeyEvent.isCanceled) {
+            seekController.cancel()
+            return true
+        }
+        if (event.type == KeyEventType.KeyDown) {
+            seekController.down(
+                direction,
+                event.nativeKeyEvent.repeatCount,
+                event.nativeKeyEvent.eventTime,
+            )
+        } else if (event.type == KeyEventType.KeyUp) seekController.up(direction)
+        return true
+    }
     BackHandler(controls && panel == null) { controls = false }
     LaunchedEffect(controls, panel, restore, state.error) {
         if (!controls) hidden.requestFocus()
@@ -104,6 +150,7 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
             }
             .onPreviewKeyEvent { event ->
                 if (panel != null) return@onPreviewKeyEvent false
+                if (!controls && handleSeek(event)) return@onPreviewKeyEvent true
                 val toggle =
                     event.key == Key.MediaPlayPause ||
                         event.key == Key.Spacebar ||
@@ -114,14 +161,6 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                     true
                 } else if (!controls && event.type == KeyEventType.KeyDown)
                     when (event.key) {
-                        Key.DirectionLeft -> {
-                            session.seek(-10)
-                            true
-                        }
-                        Key.DirectionRight -> {
-                            session.seek(10)
-                            true
-                        }
                         Key.DirectionUp,
                         Key.DirectionDown -> {
                             controls = true
@@ -137,29 +176,50 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                 if (maxWidth / maxHeight > state.aspectRatio)
                     Modifier.fillMaxHeight().aspectRatio(state.aspectRatio)
                 else Modifier.fillMaxWidth().aspectRatio(state.aspectRatio)
-            PlayerSurface(session.player, videoModifier.testTag("player-surface"))
-        }
-        Column(
-            Modifier.align(Alignment.BottomCenter)
-                .padding(bottom = if (controls) 170.dp else 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            state.cues.forEach { cue ->
-                cue.text?.let {
-                    Text(
-                        it.toString(),
-                        Modifier.background(Color(0x99000000))
-                            .padding(horizontal = 5.dp, vertical = 2.dp),
-                        fontSize = 20.sp,
-                        color = Color.White,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    )
+            Box(videoModifier) {
+                key(session.runtime) {
+                    PlayerSurface(session.player, Modifier.fillMaxSize().testTag("player-surface"))
+                    SubtitleLayer(session.runtime, state.cues, Modifier.fillMaxSize())
                 }
-                cue.bitmap?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null) }
             }
         }
-        if (!controls) Box(Modifier.fillMaxSize().focusRequester(hidden).focusable())
-        if (state.buffering && state.error == null)
+        if (!controls)
+            Box(
+                Modifier.fillMaxSize()
+                    .focusRequester(hidden)
+                    .onFocusChanged { if (!it.isFocused) seekController.cancel() }
+                    .focusable()
+            )
+        seekFeedback?.let { feedback ->
+            Row(
+                Modifier.align(Alignment.Center)
+                    .testTag("seek-feedback")
+                    .background(
+                        Color(0xDD141417),
+                        androidx.compose.foundation.shape.RoundedCornerShape(9.dp),
+                    )
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CinemaIcon(
+                    if (feedback.direction < 0) "rewind" else "forward",
+                    Modifier.size(22.dp),
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        (if (feedback.direction < 0) "快退" else "快进") + " ${feedback.stepSeconds} 秒",
+                        fontSize = 14.sp,
+                    )
+                    Text(
+                        timecode(feedback.targetMs) + " / " + timecode(state.duration),
+                        fontSize = 11.sp,
+                        color = CinemaMuted,
+                    )
+                }
+            }
+        }
+        if (state.buffering && state.error == null && seekFeedback == null)
             CinemaLoadingIndicator(
                 if (plan == null) "正在准备播放" else "正在缓冲",
                 Modifier.align(Alignment.Center),
@@ -254,15 +314,8 @@ private fun PlayerScreen(session: PlaybackSession, state: SessionState) {
                         Modifier.weight(1f)
                             .height(17.dp)
                             .semantics { contentDescription = "播放进度" }
-                            .onPreviewKeyEvent { event ->
-                                if (
-                                    event.type == KeyEventType.KeyDown &&
-                                        event.key in listOf(Key.DirectionLeft, Key.DirectionRight)
-                                ) {
-                                    session.seek(if (event.key == Key.DirectionLeft) -10 else 10)
-                                    true
-                                } else false
-                            }
+                            .onPreviewKeyEvent(::handleSeek)
+                            .onFocusChanged { if (!it.isFocused) seekController.cancel() }
                             .focusable(),
                         contentAlignment = Alignment.CenterStart,
                     ) {

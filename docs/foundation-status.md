@@ -8,6 +8,13 @@
 
 ## 当前实现
 
+播放器 D-pad 点按/长按跳转已实现，支持隐藏控制栏或进度条焦点下的 10 秒点按、长按加速、松键停止、跳转反馈及操作结束回写。15 项 JVM 和 7 项真实服务 TV 集成测试通过，Debug/Lint 通过。规则与验证见 [D-pad 跳转](dpad-seek.md)。
+
+顶栏困焦修正：首页/片库顶栏各按钮明确指定向下进入当前页面内容。4 项焦点/加载 TV 测试、12 项 JVM 测试与 Debug/Lint 检查通过；说明见 [焦点与加载态](home-focus-loading.md)。
+
+ASS 已接入 libass-android 0.5.1 / OpenGL 叠加层，Media3 保持 1.9.0；普通字幕改用 SubtitleView，暂停跳转同步和原生资源释放已处理。具体运行证据与 Release/真机边界见 [ASS 接入记录](ass-subtitle-status.md)。
+最新 ASS 轮次 Debug/R8 Release 构建、12 项 JVM 和 11 项 TV 测试通过，Lint 0 错误、50 警告、3 提示；Jellyfin 外挂 ASS 已截图确认。Release 运行与 ARM 真机尚未通过验收。
+
 片库加载区域补充：筛选/排序栏固定保留，仅媒体网格进入加载态，失败重试不抢焦点。最新 Debug 构建、12 项 JVM 测试及 3 项相关 TV 测试通过，Lint 0 错误、45 警告、3 提示；此轮未重跑真实播放集成测试。详见 [焦点与加载态](home-focus-loading.md)。
 
 - Kotlin、Compose for TV、单 Activity、app 单模块，Hilt/KSP2、Navigation 3、生命周期感知 StateFlow。

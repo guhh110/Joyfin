@@ -1,0 +1,22 @@
+Joyfin ASS subtitle rendering uses libass-android 0.5.1 (MIT):
+https://github.com/peerless2012/libass-android/tree/v0.5.1
+Artifacts: io.github.peerless2012:ass-media, ass-kt, ass.
+
+Native libass includes additional components. Exact upstream revisions and
+their corresponding license files are listed in ass-native-sources.json.
+libass: ISC; HarfBuzz: its permissive license; FreeType: FreeType License;
+Fontconfig and Expat: permissive licenses; libunibreak: zlib-style license;
+FriBidi: LGPL 2.1 or later. Do not describe the entire native dependency as MIT.
+
+This software uses the FreeType Project (https://freetype.org).
+
+The build recipes and matching source can be retrieved from the libass-android
+v0.5.1 tag and its pinned libass-cmake submodule, recursively including the
+revisions recorded here. No modifications to those native components are made
+by Joyfin. For distribution, retain the license notices and provide the matching
+source/build and any required relinking materials for the LGPL component.
+This notice alone is not a complete distribution compliance bundle.
+
+Production includes no bundled fonts. The synthetic instrumentation-test MKV
+contains a Roboto font from the Android emulator, Copyright 2011 Google Inc.,
+under Apache License 2.0; its license is included only with test assets.

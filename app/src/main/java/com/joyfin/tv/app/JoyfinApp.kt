@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -100,6 +101,7 @@ fun JoyfinApp() {
                 }
             val current = navigator.current
             val rootFocus = remember { FocusRequester() }
+            val contentFocus = remember { FocusRequester() }
             val searchFocus = remember { FocusRequester() }
             val settingsFocus = remember { FocusRequester() }
             val accountFocus = remember { FocusRequester() }
@@ -160,6 +162,7 @@ fun JoyfinApp() {
                     onHeaderFocus = { focused ->
                         if (focused && current == Destination.Home) topRequest++
                     },
+                    contentFocus = if (isRoot) contentFocus else FocusRequester.Default,
                 )
             }
             CompositionLocalProvider(LocalFocusMotion provides focusMotion) {
@@ -219,11 +222,13 @@ fun JoyfinApp() {
                             )
                         }
                     }
-                    NavDisplay(
-                        entries = requireNotNull(entries[root]),
-                        modifier = Modifier.fillMaxSize(),
-                        onBack = onBack,
-                    )
+                    Box(Modifier.fillMaxSize().focusRequester(contentFocus).focusGroup()) {
+                        NavDisplay(
+                            entries = requireNotNull(entries[root]),
+                            modifier = Modifier.fillMaxSize(),
+                            onBack = onBack,
+                        )
+                    }
                     if (current != Destination.Search && current !is Destination.Player)
                         header(null)
                     if (sessionError != null && libraries.isEmpty())
@@ -266,6 +271,7 @@ internal fun CinemaHeader(
     onSettings: (String) -> Unit,
     search: (@Composable RowScope.() -> Unit)?,
     onHeaderFocus: (Boolean) -> Unit = {},
+    contentFocus: FocusRequester = FocusRequester.Default,
 ) {
     val solid = current is Destination.Library || current == Destination.Search
     Row(
@@ -283,6 +289,7 @@ internal fun CinemaHeader(
     ) {
         CinemaButton(
             { onRoot(Destination.Home) },
+            Modifier.focusProperties { down = contentFocus },
             transparent = true,
             padding = androidx.compose.foundation.layout.PaddingValues(0.dp),
             height = 22.dp,
@@ -303,7 +310,8 @@ internal fun CinemaHeader(
             roots.forEach { destination ->
                 CinemaButton(
                     { onRoot(destination) },
-                    if (destination == current) Modifier.focusRequester(rootFocus) else Modifier,
+                    (if (destination == current) Modifier.focusRequester(rootFocus) else Modifier)
+                        .focusProperties { down = contentFocus },
                     transparent = true,
                     selected = destination == current,
                     padding =
@@ -329,12 +337,23 @@ internal fun CinemaHeader(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (search == null)
-                HeaderAction(stringResource(R.string.search), "search", searchFocus, onSearch)
-            HeaderAction(stringResource(R.string.settings), "settings", settingsFocus) {
+                HeaderAction(
+                    stringResource(R.string.search),
+                    "search",
+                    searchFocus,
+                    contentFocus,
+                    onSearch,
+                )
+            HeaderAction(
+                stringResource(R.string.settings),
+                "settings",
+                settingsFocus,
+                contentFocus,
+            ) {
                 onSettings("settings")
             }
             if (search == null) CinemaClock()
-            HeaderAction("账号", "account", accountFocus) { onSettings("account") }
+            HeaderAction("账号", "account", accountFocus, contentFocus) { onSettings("account") }
         }
     }
 }
@@ -344,11 +363,15 @@ private fun HeaderAction(
     label: String,
     icon: String,
     requester: FocusRequester,
+    contentFocus: FocusRequester,
     onClick: () -> Unit,
 ) {
     CinemaButton(
         onClick,
-        Modifier.size(28.dp).focusRequester(requester).semantics { contentDescription = label },
+        Modifier.size(28.dp)
+            .focusRequester(requester)
+            .focusProperties { down = contentFocus }
+            .semantics { contentDescription = label },
         pill = true,
         padding = androidx.compose.foundation.layout.PaddingValues(0.dp),
         height = 28.dp,

@@ -2,9 +2,11 @@ package com.joyfin.tv.playback
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.media3.common.*
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
 import com.joyfin.tv.data.repository.*
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -30,15 +32,17 @@ data class SessionState(
 /** Foreground destination owns this runtime. Engine callbacks are the playback truth. */
 @androidx.annotation.OptIn(UnstableApi::class)
 class PlaybackSession(
-    context: Context,
+    private val context: Context,
     private val repository: PlaybackRepository,
     private val scope: CoroutineScope,
 ) {
-    val player =
-        ExoPlayer.Builder(context)
-            .setSeekBackIncrementMs(10000)
-            .setSeekForwardIncrementMs(10000)
-            .build()
+    var runtime by mutableStateOf(SubtitlePlaybackRuntime(context))
+        private set
+
+    val player
+        get() = runtime.player
+
+    private var opened = false
     private val state = MutableStateFlow(SessionState())
     val uiState = state.asStateFlow()
     private var load: Job? = null
@@ -56,6 +60,16 @@ class PlaybackSession(
     }
 
     init {
+        observePlayer()
+        scope.launch {
+            while (isActive) {
+                delay(500)
+                update()
+            }
+        }
+    }
+
+    private fun observePlayer() {
         player.addListener(
             object : Player.Listener {
                 override fun onEvents(player: Player, events: Player.Events) {
@@ -92,12 +106,6 @@ class PlaybackSession(
                 }
             }
         )
-        scope.launch {
-            while (isActive) {
-                delay(500)
-                update()
-            }
-        }
     }
 
     fun preferences(value: PlaybackPreferences) {
@@ -111,6 +119,14 @@ class PlaybackSession(
         load = scope.launch {
             stopReport()
             player.stop()
+            if (opened) {
+                val playbackParameters = player.playbackParameters
+                runtime.close()
+                runtime = SubtitlePlaybackRuntime(context)
+                player.playbackParameters = playbackParameters
+                observePlayer()
+            }
+            opened = true
             state.value = SessionState()
             try {
                 val plan = repository.resolve(id, original)
@@ -120,7 +136,7 @@ class PlaybackSession(
                         .filter { it.url != null }
                         .map { t ->
                             MediaItem.SubtitleConfiguration.Builder(Uri.parse(t.url))
-                                .setId(t.id)
+                                .setId("joyfin-external-${t.index}")
                                 .setLabel(t.title)
                                 .setMimeType(
                                     if (t.codec in listOf("ass", "ssa")) MimeTypes.TEXT_SSA
@@ -196,14 +212,18 @@ class PlaybackSession(
         scope.launch { reportProgress() }
     }
 
-    fun seek(seconds: Int) {
-        player.seekTo(
-            (player.currentPosition + seconds * 1000L).coerceIn(
-                0,
-                player.duration.takeIf { it > 0 } ?: Long.MAX_VALUE,
-            )
-        )
-        scope.launch { reportProgress() }
+    fun seek(seconds: Int, report: Boolean = true): Long? {
+        if (closed || !player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM))
+            return null
+        val duration = player.duration.takeIf { it > 0 } ?: return null
+        val target = (player.currentPosition + seconds * 1000L).coerceIn(0, duration)
+        player.seekTo(target)
+        if (report) finishSeek()
+        return target
+    }
+
+    fun finishSeek() {
+        if (!closed) scope.launch { reportProgress() }
     }
 
     fun step(direction: Int) {
@@ -269,7 +289,7 @@ class PlaybackSession(
         val plan = state.value.plan
         val position = player.currentPosition
         val paused = !player.playWhenReady
-        player.release()
+        runtime.close()
         if (plan != null)
             scope.launch(NonCancellable + Dispatchers.IO) {
                 try {

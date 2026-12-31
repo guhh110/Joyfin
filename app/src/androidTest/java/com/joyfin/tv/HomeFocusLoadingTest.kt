@@ -2,11 +2,13 @@ package com.joyfin.tv
 
 import android.view.KeyEvent
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -42,15 +44,18 @@ class HomeFocusLoadingTest {
                 JoyfinTheme {
                     var topRequest by remember { mutableIntStateOf(0) }
                     val requesters = remember { List(4) { FocusRequester() } }
+                    val contentFocus = remember { FocusRequester() }
                     Box(Modifier.fillMaxSize()) {
-                        HomeScreen(
-                            media,
-                            HomeFeed(media.take(4), media.take(4), media, media.reversed()),
-                            {},
-                            {},
-                            topRequest,
-                            true,
-                        )
+                        Box(Modifier.fillMaxSize().focusRequester(contentFocus).focusGroup()) {
+                            HomeScreen(
+                                media,
+                                HomeFeed(media.take(4), media.take(4), media, media.reversed()),
+                                {},
+                                {},
+                                topRequest,
+                                true,
+                            )
+                        }
                         CinemaHeader(
                             Destination.Home,
                             LibraryId.entries,
@@ -64,6 +69,7 @@ class HomeFocusLoadingTest {
                             {},
                             null,
                             onHeaderFocus = { if (it) topRequest++ },
+                            contentFocus = contentFocus,
                         )
                     }
                 }
@@ -102,6 +108,85 @@ class HomeFocusLoadingTest {
         compose.onNodeWithText("首页").assertIsFocused()
         assertHeroVisible()
         screenshot("home-header-restored")
+        // Move across unselected tabs without activating them, then leave the header.
+        repeat(3) { press(KeyEvent.KEYCODE_DPAD_RIGHT) }
+        compose.onNodeWithText("欧美剧").assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_DOWN)
+        compose.onNodeWithText("欧美剧").assertIsNotFocused()
+        compose.onNodeWithTag("home-content").onChildren().assertAny(hasAnyDescendant(isFocused()))
+        for (label in listOf("首页", "日番", "国漫", "欧美剧")) {
+            compose.onNodeWithText(label).performSemanticsAction(SemanticsActions.RequestFocus) {
+                it()
+            }
+            press(KeyEvent.KEYCODE_DPAD_DOWN)
+            compose.onNodeWithText(label).assertIsNotFocused()
+            compose
+                .onNodeWithTag("home-content")
+                .onChildren()
+                .assertAny(hasAnyDescendant(isFocused()))
+        }
+    }
+
+    @Test
+    fun headerCanExitToLibraryDuringLoadingEmptyFailureAndReady() {
+        val media = runBlocking { DemoMediaRepository().getMediaStream().first() }
+        var state by mutableStateOf<LibraryUiState>(LibraryUiState.Loading())
+        compose.activityRule.scenario.onActivity { activity ->
+            activity.setContent {
+                JoyfinTheme {
+                    val requesters = remember { List(4) { FocusRequester() } }
+                    val content = remember { FocusRequester() }
+                    Box(Modifier.fillMaxSize()) {
+                        Box(Modifier.fillMaxSize().focusRequester(content).focusGroup()) {
+                            LibraryScreen("测试片库", state, 0, true, {}, {}, {}, {}, {})
+                        }
+                        CinemaHeader(
+                            Destination.Library(LibraryId.Series),
+                            LibraryId.entries,
+                            requesters[0],
+                            requesters[1],
+                            requesters[2],
+                            requesters[3],
+                            {},
+                            {},
+                            {},
+                            {},
+                            null,
+                            contentFocus = content,
+                        )
+                    }
+                }
+            }
+        }
+        for (next in
+            listOf(
+                LibraryUiState.Loading(),
+                LibraryUiState.Ready(emptyList(), LibraryFilter.All, false),
+                LibraryUiState.Failed(LibraryFilter.All, false, null),
+                LibraryUiState.Ready(media, LibraryFilter.All, false),
+            )) {
+            compose.runOnIdle { state = next }
+            for (label in listOf("首页", "日番", "国漫", "欧美剧")) {
+                compose.onNodeWithText(label).performSemanticsAction(
+                    SemanticsActions.RequestFocus
+                ) {
+                    it()
+                }
+                press(KeyEvent.KEYCODE_DPAD_DOWN)
+                compose.onNodeWithText(label).assertIsNotFocused()
+                compose.onNodeWithTag("library-filters").assert(hasAnyDescendant(isFocused()))
+            }
+            for (label in listOf("搜索", "设置", "账号")) {
+                compose.onNodeWithContentDescription(label).performSemanticsAction(
+                    SemanticsActions.RequestFocus
+                ) {
+                    it()
+                }
+                press(KeyEvent.KEYCODE_DPAD_DOWN)
+                compose.onNodeWithContentDescription(label).assertIsNotFocused()
+                compose.onNodeWithTag("library-filters").assert(hasAnyDescendant(isFocused()))
+            }
+        }
     }
 
     @Test

@@ -17,6 +17,12 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -30,6 +36,10 @@ dependencies {
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.hls)
     implementation(libs.media3.compose)
+    implementation(libs.media3.ui)
+    implementation(libs.media3.effect)
+    implementation(libs.libass.media)
+    implementation(libs.libass.kt)
     implementation(libs.datastore)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.ui)
