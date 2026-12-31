@@ -190,6 +190,12 @@ jobs:
         version = json.load(open("dist/output-metadata.json"))["elements"][0]["versionName"]
         with open(os.environ["GITHUB_OUTPUT"], "a") as output: output.write("tag=v" + version + chr(10))
         PY
+    - name: Prepare matching native sources
+      if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && github.ref == 'refs/heads/main')
+      shell: bash
+      run: |
+        python3 tools/release/prepare-native-sources.py --output dist
+        cp RELEASE_NOTES.md dist/RELEASE_NOTES.md
     - name: Pass verified files to publisher
       if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && github.ref == 'refs/heads/main')
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -202,6 +208,9 @@ jobs:
           dist/SHA256SUMS.txt
           dist/SIGNING-CERT-SHA256.txt
           dist/output-metadata.json
+          dist/Joyfin-libass-0.5.1-sources.tar.gz
+          dist/SOURCE-SHA256SUMS.txt
+          dist/RELEASE_NOTES.md
     - name: Remove signing material
       if: always()
       shell: bash
@@ -236,7 +245,8 @@ jobs:
           exit 1
         fi
         gh release create "$JOYFIN_RELEASE_TAG" \
-          --verify-tag --draft --generate-notes --title "Joyfin $JOYFIN_RELEASE_TAG" \
+          --verify-tag --draft --notes-file dist/RELEASE_NOTES.md --title "Joyfin $JOYFIN_RELEASE_TAG" \
           "dist/Joyfin-${JOYFIN_RELEASE_TAG#v}.apk" \
-          dist/SHA256SUMS.txt dist/SIGNING-CERT-SHA256.txt dist/output-metadata.json
+          dist/SHA256SUMS.txt dist/SIGNING-CERT-SHA256.txt dist/output-metadata.json \
+          dist/Joyfin-libass-0.5.1-sources.tar.gz dist/SOURCE-SHA256SUMS.txt
         gh release edit "$JOYFIN_RELEASE_TAG" --draft=false
