@@ -39,6 +39,13 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        if (providers.gradleProperty("joyfin.releaseCheck").isPresent) {
+            create("releaseCheck") {
+                initWith(getByName("release"))
+                applicationIdSuffix = ".releasecheck"
+                matchingFallbacks += "release"
+            }
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -4,9 +4,8 @@
 
 - 架构建议、等级和适用条件：[docs/android-architecture.md](docs/android-architecture.md)。
 - 当前基础结构方案及实施阶段：[docs/foundation-plan.md](docs/foundation-plan.md)。
-- 最新产品原型：[Joyfin-TV-Prototype/README.txt](Joyfin-TV-Prototype/README.txt)，以及同目录 HTML、JS、CSS 和 `assets/`。以最新目录的交互代码、样式和素材为依据。
-- 最新原型审阅：[docs/prototype-review.md](docs/prototype-review.md)。
-- 已实现范围与验证命令：[docs/foundation-status.md](docs/foundation-status.md)。
+- 项目介绍与构建命令：[README.md](README.md)。
+- 原型目录和历史实施记录已由用户清理；需要历史设计依据时从 Git 历史读取，不自动恢复删除文件。
 
 ## 开发原则
 
@@ -17,7 +16,7 @@
 - 遵循原型的 D-pad 与逐层返回语义，不恢复已删除的旧首页，不新增原型未定义的退出确认。
 - 使用 `.agents/skills` 中与任务相关的官方技能，并读取其要求的参考文档。依赖版本以项目配置和兼容性验证为准。
 - 新增类型按职责命名，Repository 实现优先表达行为，测试替身使用 `Fake` 前缀；具体命名约定参见架构文档。
-- 保留原型、文档和已安装技能；实施代码时同步更新方案的完成状态。不要将计划、演示能力或文件存在描述成已完成的运行验证。
+- 保留现有文档和已安装技能，尊重用户确认的文件清理；不要将计划、演示能力或文件存在描述成已完成的运行验证。
 
 ## 验证
 

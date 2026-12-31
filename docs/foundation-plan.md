@@ -1,10 +1,10 @@
 # Joyfin TV 基础结构搭建方案
 
-状态：已实现真实 Jellyfin 浏览与 Media3 播放链路。当前范围及限制以 [实现与验证](foundation-status.md) 和 [实施审查](implementation-review.md) 为准。本文保留最初设计依据，历史“待接入”段落不再代表当前状态。
+状态：已实现真实 Jellyfin 浏览与 Media3 播放链路。本文保留最初设计依据，历史“待接入”段落不再代表当前状态；历史实施记录已由用户清理，可从 Git 历史查阅。当前入口见 [README](../README.md)。
 
 本轮采用用户确认的调整：顶栏随真实媒体库；新增首次登录；测试库含真实作品元数据及合成可播放文件；仅接入已有内嵌/外挂字幕，在线字幕与字幕包不交付。数据、会话和焦点边界继续遵循本文约定。
 
-本文以 `Joyfin-TV-Prototype/README.txt`、`index.html`、完整的 `cinema.js`、`cinema.css` 和 `assets/` 为当前产品依据，结合 [Android 架构规范](android-architecture.md) 制定。核验范围和进一步的状态边界见 [最新原型审阅](prototype-review.md)。旧版 `joyfin-cinema` 不再作为实施入口，不恢复已删除的旧首页。
+本文最初以 Joyfin-TV-Prototype 的交互、样式和素材为设计依据，结合 [Android 架构规范](android-architecture.md) 制定。原型与审阅文档已由用户清理，按需查阅 Git 历史，不恢复已删除的旧首页。
 
 ## 1. 原型范围与阅读结论
 

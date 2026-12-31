@@ -1,0 +1,66 @@
+{
+  "assMediaVersion": "0.5.1",
+  "components": [
+    {
+      "name": "libass-android",
+      "repository": "https://github.com/peerless2012/libass-android",
+      "revision": "504f64a325059ab5188c4c9d0eddc99c9356a23a",
+      "destination": "libass-android"
+    },
+    {
+      "name": "libass-cmake",
+      "repository": "https://github.com/peerless2012/libass-cmake",
+      "revision": "d3f00a43ca66e42a2c34de964b1a7dbbfa9dbc8b",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake"
+    },
+    {
+      "name": "ass",
+      "repository": "https://github.com/libass/libass",
+      "revision": "bbb3c7f1570a4a021e52683f3fbdf74fe492ae84",
+      "license": "libass-ISC.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/ass"
+    },
+    {
+      "name": "expat",
+      "repository": "https://github.com/libexpat/libexpat",
+      "revision": "f9a3eeb3e09fbea04b1c451ffc422ab2f1e45744",
+      "license": "expat.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/expat"
+    },
+    {
+      "name": "fontconfig",
+      "repository": "https://github.com/fontconfig/fontconfig",
+      "revision": "daa175d234b8a362eedd4c18c33537cc2d19cd98",
+      "license": "fontconfig.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/fontconfig"
+    },
+    {
+      "name": "freetype",
+      "repository": "https://github.com/freetype/freetype",
+      "revision": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+      "license": "freetype-FTL.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/freetype"
+    },
+    {
+      "name": "fribidi",
+      "repository": "https://github.com/fribidi/fribidi",
+      "revision": "68162babff4f39c4e2dc164a5e825af93bda9983",
+      "license": "fribidi-LGPL.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/fribidi"
+    },
+    {
+      "name": "harfbuzz",
+      "repository": "https://github.com/harfbuzz/harfbuzz",
+      "revision": "c3fcbffa651cea70400552f2a8bd695ad11023c1",
+      "license": "harfbuzz.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/harfbuzz"
+    },
+    {
+      "name": "unibreak",
+      "repository": "https://github.com/adah1972/libunibreak",
+      "revision": "304585d8e2d63187507368d612c3d5fff1486368",
+      "license": "libunibreak.txt",
+      "destination": "libass-android/lib_ass/src/main/cpp/libass-cmake/src/unibreak"
+    }
+  ]
+}

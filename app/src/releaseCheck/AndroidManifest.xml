@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="Joyfin Release Check" android:networkSecurityConfig="@xml/release_check_network" tools:replace="android:label" />
+</manifest>

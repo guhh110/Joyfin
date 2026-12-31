@@ -17,6 +17,11 @@ by Joyfin. For distribution, retain the license notices and provide the matching
 source/build and any required relinking materials for the LGPL component.
 This notice alone is not a complete distribution compliance bundle.
 
+Joyfin includes a pinned source manifest and archive preparation tool under
+tools/release/ in its source repository. The archive expands pinned upstream
+source trees into their original nested build layout. Complete native rebuild
+and modified-library replacement have not yet been verified by Joyfin.
+
 Production includes no bundled fonts. The synthetic instrumentation-test MKV
 contains a Roboto font from the Android emulator, Copyright 2011 Google Inc.,
 under Apache License 2.0; its license is included only with test assets.
